@@ -8,7 +8,7 @@
 
 \title{底数 \(2\) 的 Artin 原根精确密度猜想：\\一项 Lean 形式化研究进展\\[3pt]
 \large Artin's Exact Primitive-Root Density Conjecture at Base Two:\\A Lean Formalization in Progress}
-\author{作者信息待补\\Author information to be completed}
+\author{Quanzhi Wang\\\href{mailto:mrhwrn120504@gmail.com}{mrhwrn120504@gmail.com}}
 \date{研究稿 / Working draft \quad 2026 年 12 月 14 日}
 
 \begin{document}
@@ -28,7 +28,7 @@ N_2(x)\sim A\Li(x),\qquad
 A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
 \Li(x)=\int_2^x\frac{dt}{\log t}.
 \]
-形式化路线将 Hooley 的条件性证明拆为有限 Kummer 筛、ERH 尾项和密度换算。条件性 Hooley 链已编译；截至最近记录，最终依赖图的 1093 个模块中有 946 个具备匹配源码摘要的成功编译记录，完整构建与内核重放未完成。
+形式化路线将 Hooley 的条件性证明拆为有限 Kummer 筛、ERH 尾项和密度换算。条件性 Hooley 链已编译。此前快照记录 946/1093 个模块成功；当前重启后的源码与依赖摘要核验于 2026 年 12 月 14 日 21:50 达到 626/1093，构建仍在继续，完整内核重放未完成。
 
 \medskip
 \textbf{English.}
@@ -38,7 +38,7 @@ N_2(x)\sim A\Li(x),\qquad
 A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
 \Li(x)=\int_2^x\frac{dt}{\log t}.
 \]
-The formal route decomposes Hooley's conditional argument into a finite Kummer sieve, an ERH tail estimate, and a density-to-count conversion. The conditional Hooley chain has compiled. In the latest recorded snapshot, 946 of 1,093 modules have successful source-matched build records; the full build and kernel replay remain incomplete.
+The formal route decomposes Hooley's conditional argument into a finite Kummer sieve, an ERH tail estimate, and a density-to-count conversion. The conditional Hooley chain has compiled. An earlier snapshot recorded 946/1,093 successful modules; a fresh source-and-dependency digest check reached 626/1,093 at 21:50 on 14 December 2026 and was still running. Full kernel replay remains incomplete.
 \end{abstract}
 
 \section{目标与条件性归约 / Target and conditional reduction}
@@ -70,9 +70,9 @@ The proof chain is the finite Kummer sieve (H1) plus the ERH tail bound (H2), yi
 
 The project pins Lean 4.34.1, Mathlib commit \texttt{d13f23b7}, and OpenAI's ERH source at \texttt{0a7d702b}. The independent MIT check concerns those upstream ERH modules only, not this project's Artin theorem. Full revisions are recorded in the repository provenance file.
 
-本地快照中，1093 个目标模块有 946 个成功编译记录，147 个待本地编译。9 个核心 Artin 模块已编译；ERH 特化接口、最终组装与顶层无条件定理仍待完成。缓存模块的内核重放只记录到 33 个通过，随后中断。因此目前只有条件性中间结果和部分构建记录。
+此前 21:00 快照记录 946/1093 个成功编译模块。本轮依当前源码与依赖摘要重新核验，21:50 达到 626/1093；匹配的旧产物被复用，不匹配者重新编译，任务当时正在处理 Lean 模块 \\texttt{BcfEvalRingHom}。此前内核重放只记录到 33/946，随后中断；当前依赖闭包的完整重放仍待执行。最终组装与顶层无条件定理尚未完成。
 
-Thus, only conditional intermediate results and a partial build are established locally.
+The earlier 21:00 snapshot recorded 946/1,093 successful modules. A fresh check against the current source and dependency digests reached 626/1,093 at 21:50; valid old artifacts were reused and stale ones recompiled. The run was processing the Lean module \\texttt{BcfEvalRingHom}. The earlier kernel replay stopped at 33/946; a full replay of the current dependency closure remains pending. The final assembly and unconditional theorem are incomplete.
 
 \section{结论与后续验证 / Conclusion and remaining checks}
 

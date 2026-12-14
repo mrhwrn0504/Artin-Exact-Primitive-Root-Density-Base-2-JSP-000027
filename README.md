@@ -20,13 +20,13 @@ where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo
 - `docs/BUILD_STATUS.md` — dated local build and verification status.
 - `docs/PROVENANCE.md` — source, revision, and attribution notes.
 - `scripts/` — dependency-ordered build and kernel-replay helpers.
-- `paper/main.tex` — concise bilingual LaTeX research-progress draft; it does not claim the theorem is complete.
+- `paper/main.tex` and `paper/main.pdf` — bilingual LaTeX draft and its compiled reading copy; neither claims the theorem is complete.
 
 The source tree is unpacked from the pinned snapshot. Generated build outputs, Mathlib checkout/cache files, and machine-specific logs are excluded. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
 
 ## Current verification status
 
-At the snapshot documented in [the build status](docs/BUILD_STATUS.md), 946 of 1,093 project modules had successful, source-stamped compiler outputs. The remaining modules were still being built. The conditional Hooley chain had compiled. The final unconditional theorem and full dependency-closure kernel replay had not yet completed locally.
+The earlier 21:00 snapshot recorded 946 of 1,093 successful module builds. A fresh source-and-dependency digest check reached 626 of 1,093 at 21:50 on 2026-12-14 and was still running, reusing matching outputs and rebuilding stale ones. See [the build status](docs/BUILD_STATUS.md). The conditional Hooley chain has compiled; the final unconditional theorem and full dependency-closure kernel replay remain incomplete.
 
 An independent external verification page reports successful checks of the pinned OpenAI ERH module family. That supports the upstream ERH component; it does not verify this repository's final Artin assembly. See [the provenance notes](docs/PROVENANCE.md).
 

@@ -24,3 +24,7 @@ The count refers to successful cached compiler outputs matching the recorded sou
 4. Audit that the final statement counts exactly primes \(p\le x\) with \(\operatorname{ord}_p(2)=p-1\) and uses the specified Artin constant and offset logarithmic integral.
 
 The scripts in `../scripts/` implement the dependency-ordered compiler run and source-stamped kernel-replay checks in the original Linux/WSL setup.
+
+## Fresh resumed run
+
+At 2026-12-14 21:50 Asia/Shanghai, a resumed source-and-dependency digest check had reached 626 / 1,093 successful or reused modules. The runner was still active, compiling `OAI.Probability.Perceptron.Variational.BcfEvalRingHom`. It began by reusing current matching artifacts and rebuilding modules whose stamps did not match. This supersedes the 946 / 1,093 historical snapshot as the current verification status. The earlier kernel replay stopped at 33 / 946; a full replay against the current dependency closure remains pending.
