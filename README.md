@@ -1,4 +1,4 @@
-# JSP-000027 — Artin primitive-root density for base 2
+# Artin 原根精确密度猜想（底数 2）：Lean 形式化研究进展 / Artin's Exact Primitive-Root Density Conjecture at Base Two: A Lean Formalization in Progress
 
 **Status: work in progress. The unconditional exact-density theorem has not yet completed its local full build and kernel replay.**
 
@@ -15,13 +15,14 @@ where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo
 
 ## Repository layout
 
-- `formalization-source.zip` — pinned Lean source snapshot, including the Artin modules, the ERH dependency tree, and project configuration.
+- `formalization/` — unpacked, browsable Lean source tree with local Artin and upstream OAI modules.
 - `docs/MODULE_MAP.md` — proof-chain map for the local Artin modules.
 - `docs/BUILD_STATUS.md` — dated local build and verification status.
 - `docs/PROVENANCE.md` — source, revision, and attribution notes.
 - `scripts/` — dependency-ordered build and kernel-replay helpers.
+- `paper/main.tex` — concise bilingual LaTeX research-progress draft; it does not claim the theorem is complete.
 
-The source archive excludes generated build outputs, Mathlib checkout/cache files, and machine-specific logs. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
+The source tree is unpacked from the pinned snapshot. Generated build outputs, Mathlib checkout/cache files, and machine-specific logs are excluded. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
 
 ## Current verification status
 
