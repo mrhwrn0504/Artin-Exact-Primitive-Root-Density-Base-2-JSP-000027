@@ -1,0 +1,9 @@
+.lake/
+lake-packages/
+build/
+logs/
+*.olean
+*.ilean
+*.trace
+__pycache__/
+*.py[cod]

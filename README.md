@@ -1,37 +1,42 @@
 # JSP-000027 — Artin primitive-root density for base 2
 
-**Status: work in progress. This repository does not contain a completed proof of the exact density conjecture.**
+**Status: work in progress. The unconditional exact-density theorem has not yet completed its local full build and kernel replay.**
 
 ## Target
 
-The target is the unconditional asymptotic
+Prove the base-two case of Artin's primitive-root conjecture,
+
 \[
-N_2(x) \sim A\operatorname{Li}(x),\qquad
+N_2(x) \sim A\,\operatorname{Li}(x), \qquad
 A=\prod_{q\ \mathrm{prime}}\left(1-\frac{1}{q(q-1)}\right),
 \]
-where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo \(p\).
 
-## What this snapshot contains
+where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo \(p\), and \(\operatorname{Li}(x)=\int_2^x dt/\log t\).
 
-`formalization-source.zip` contains the Lean sources from the local project snapshot: the ArtinTwo modules, the ERH/Hooley source tree, and the top-level bridge and project files. Build outputs, local Mathlib checkout, caches, and machine-specific logs are excluded.
+## Repository layout
 
-The local project has a conditional Hooley chain and a bridge from a universal ERH statement. The final density result still depends on completing and checking the full ERH-to-Hooley integration. The final unconditional theorem has **not** been verified as a complete Lean build in this snapshot. A theorem declaration in source or a partial module build is not evidence that the whole target theorem is complete.
+- `formalization-source.zip` — pinned Lean source snapshot, including the Artin modules, the ERH dependency tree, and project configuration.
+- `docs/MODULE_MAP.md` — proof-chain map for the local Artin modules.
+- `docs/BUILD_STATUS.md` — dated local build and verification status.
+- `docs/PROVENANCE.md` — source, revision, and attribution notes.
+- `scripts/` — dependency-ordered build and kernel-replay helpers.
 
-## Reproduction status
+The source archive excludes generated build outputs, Mathlib checkout/cache files, and machine-specific logs. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
 
-The source snapshot includes the local `lakefile.lean` and `lean-toolchain`, but its Lake configuration refers to a local Mathlib checkout that is not bundled here. A clean, pinned, standalone Lake setup and full kernel replay remain to be completed. Please treat this repository as research material, not as a verified formal proof.
+## Current verification status
 
-The local integrated build had not reached a confirmed full build of all 1,093 jobs at the time this snapshot was assembled. Separately, the conditional Hooley modules were reported built, with their stated Hooley hypothesis still assumed.
+At the snapshot documented in [the build status](docs/BUILD_STATUS.md), 946 of 1,093 project modules had successful, source-stamped compiler outputs. The remaining modules were still being built. The conditional Hooley chain had compiled. The final unconditional theorem and full dependency-closure kernel replay had not yet completed locally.
+
+An independent external verification page reports successful checks of the pinned OpenAI ERH module family. That supports the upstream ERH component; it does not verify this repository's final Artin assembly. See [the provenance notes](docs/PROVENANCE.md).
+
+Please do not describe this repository as a completed, locally verified proof until the complete build, kernel replay, axiom report, and statement audit have passed.
+
+## Reproduction notes
+
+The project pins Lean 4.34.1 and the Mathlib revision recorded in the source manifest. The build helper expects a Linux/WSL workspace with the source tree and Mathlib dependencies staged. See [scripts/README.md](scripts/README.md). This repository does not bundle Mathlib or compiled artifacts.
 
 ## Scope and attribution
 
-This is a Lean formalization effort for the **density** statement at base 2. It is separate from the infinitude-form submission in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970), which points to a different repository and author. No authorship or verification status from that submission is claimed here.
+This is a formalization effort for the **exact density** statement at base 2. It is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSun/awards/pull/4970). No authorship or verification status from that submission is claimed here.
 
-The archive includes upstream OAI Lean sources and adapted/project files. Preserve all source-file notices and verify the applicable upstream licenses before redistribution. This repository does not assert a single license over all included material.
-
-## Next verification milestones
-
-1. Provide a clean Lake configuration with pinned dependencies and documented upstream provenance.
-2. Complete the integrated build for every required module.
-3. Replay the final theorem through Lean's kernel and record its axioms.
-4. Audit the exact target statement and every dependency assumption.
+The archive contains upstream OAI Lean sources and adapted project sources. Source-file notices and applicable upstream licenses remain in force. This repository does not assert a single license over all included material.
