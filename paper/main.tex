@@ -6,8 +6,8 @@
 \newcommand{\Li}{\operatorname{Li}}
 \newcommand{\ord}{\operatorname{ord}}
 
-\title{底数 \(2\) 的 Artin 原根精确密度猜想：\\一项 Lean 形式化研究进展\\[3pt]
-\large Artin's Exact Primitive-Root Density Conjecture at Base Two:\\A Lean Formalization in Progress}
+\title{Artin's Exact Primitive-Root Density Conjecture at Base Two\\[3pt]
+\large JSP-000027}
 \author{Quanzhi Wang\\\href{mailto:mrhwrn120504@gmail.com}{mrhwrn120504@gmail.com}}
 \date{研究稿 / Working draft \quad 2026 年 12 月 14 日}
 
@@ -28,7 +28,7 @@ N_2(x)\sim A\Li(x),\qquad
 A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
 \Li(x)=\int_2^x\frac{dt}{\log t}.
 \]
-形式化路线将 Hooley 的条件性证明拆为有限 Kummer 筛、ERH 尾项和密度换算。条件性 Hooley 链已编译。此前快照记录 946/1093 个模块成功；当前重启后的源码与依赖摘要核验于 2026 年 12 月 14 日 21:50 达到 626/1093，构建仍在继续，完整内核重放未完成。
+形式化路线将 Hooley 的条件性证明拆为有限 Kummer 筛、ERH 尾项和密度换算。条件性 Hooley 链已编译。此前快照记录 946/1093 个模块成功；当前重启后的源码与依赖摘要核验于 2026 年 12 月 14 日 21:59 达到 758/1093，构建仍在继续，完整内核重放未完成。
 
 \medskip
 \textbf{English.}
@@ -38,7 +38,7 @@ N_2(x)\sim A\Li(x),\qquad
 A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
 \Li(x)=\int_2^x\frac{dt}{\log t}.
 \]
-The formal route decomposes Hooley's conditional argument into a finite Kummer sieve, an ERH tail estimate, and a density-to-count conversion. The conditional Hooley chain has compiled. An earlier snapshot recorded 946/1,093 successful modules; a fresh source-and-dependency digest check reached 626/1,093 at 21:50 on 14 December 2026 and was still running. Full kernel replay remains incomplete.
+The formal route decomposes Hooley's conditional argument into a finite Kummer sieve, an ERH tail estimate, and a density-to-count conversion. The conditional Hooley chain has compiled. An earlier snapshot recorded 946/1,093 successful modules; a fresh source-and-dependency digest check reached 758/1,093 at 21:59 on 14 December 2026 and was still running. Full kernel replay remains incomplete.
 \end{abstract}
 
 \section{目标与条件性归约 / Target and conditional reduction}
@@ -70,9 +70,9 @@ The proof chain is the finite Kummer sieve (H1) plus the ERH tail bound (H2), yi
 
 The project pins Lean 4.34.1, Mathlib commit \texttt{d13f23b7}, and OpenAI's ERH source at \texttt{0a7d702b}. The independent MIT check concerns those upstream ERH modules only, not this project's Artin theorem. Full revisions are recorded in the repository provenance file.
 
-此前 21:00 快照记录 946/1093 个成功编译模块。本轮依当前源码与依赖摘要重新核验，21:50 达到 626/1093；匹配的旧产物被复用，不匹配者重新编译，任务当时正在处理 Lean 模块 \\texttt{BcfEvalRingHom}。此前内核重放只记录到 33/946，随后中断；当前依赖闭包的完整重放仍待执行。最终组装与顶层无条件定理尚未完成。
+此前 21:00 快照记录 946/1093 个成功编译模块。本轮依当前源码与依赖摘要重新核验，21:59 达到 758/1093；匹配的旧产物被复用，不匹配者重新编译，任务当时正在处理 Lean 模块 \texttt{StableCascade}。此前内核重放只记录到 33/946，随后中断；当前依赖闭包的完整重放仍待执行。最终组装与顶层无条件定理尚未完成。
 
-The earlier 21:00 snapshot recorded 946/1,093 successful modules. A fresh check against the current source and dependency digests reached 626/1,093 at 21:50; valid old artifacts were reused and stale ones recompiled. The run was processing the Lean module \\texttt{BcfEvalRingHom}. The earlier kernel replay stopped at 33/946; a full replay of the current dependency closure remains pending. The final assembly and unconditional theorem are incomplete.
+The earlier 21:00 snapshot recorded 946/1,093 successful modules. A fresh check against the current source and dependency digests reached 758/1,093 at 21:59; valid old artifacts were reused and stale ones recompiled. The run was processing the Lean module \texttt{StableCascade}. The earlier kernel replay stopped at 33/946; a full replay of the current dependency closure remains pending. The final assembly and unconditional theorem are incomplete.
 
 \section{结论与后续验证 / Conclusion and remaining checks}
 

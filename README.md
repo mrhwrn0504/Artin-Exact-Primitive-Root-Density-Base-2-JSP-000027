@@ -1,4 +1,4 @@
-# Artin 原根精确密度猜想（底数 2）：Lean 形式化研究进展 / Artin's Exact Primitive-Root Density Conjecture at Base Two: A Lean Formalization in Progress
+# Artin's Exact Primitive-Root Density Conjecture at Base Two (JSP-000027)
 
 **Status: work in progress. The unconditional exact-density theorem has not yet completed its local full build and kernel replay.**
 
@@ -26,7 +26,7 @@ The source tree is unpacked from the pinned snapshot. Generated build outputs, M
 
 ## Current verification status
 
-The earlier 21:00 snapshot recorded 946 of 1,093 successful module builds. A fresh source-and-dependency digest check reached 626 of 1,093 at 21:50 on 2026-12-14 and was still running, reusing matching outputs and rebuilding stale ones. See [the build status](docs/BUILD_STATUS.md). The conditional Hooley chain has compiled; the final unconditional theorem and full dependency-closure kernel replay remain incomplete.
+The earlier 21:00 snapshot recorded 946 of 1,093 successful module builds. A fresh source-and-dependency digest check reached 758 of 1,093 at 21:59 on 2026-12-14 and was still running, reusing matching outputs and rebuilding stale ones. See [the build status](docs/BUILD_STATUS.md). The conditional Hooley chain has compiled; the final unconditional theorem and full dependency-closure kernel replay remain incomplete.
 
 An independent external verification page reports successful checks of the pinned OpenAI ERH module family. That supports the upstream ERH component; it does not verify this repository's final Artin assembly. See [the provenance notes](docs/PROVENANCE.md).
 
