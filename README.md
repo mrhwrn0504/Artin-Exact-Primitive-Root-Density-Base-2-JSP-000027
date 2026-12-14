@@ -37,6 +37,6 @@ The project pins Lean 4.34.1 and the Mathlib revision recorded in the source man
 
 ## Scope and attribution
 
-This is a formalization effort for the **exact density** statement at base 2. It is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSun/awards/pull/4970). No authorship or verification status from that submission is claimed here.
+This is a formalization effort for the **exact density** statement at base 2. It is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
 
 The archive contains upstream OAI Lean sources and adapted project sources. Source-file notices and applicable upstream licenses remain in force. This repository does not assert a single license over all included material.
