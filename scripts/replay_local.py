@@ -6,6 +6,8 @@ import os
 import re
 import subprocess as sp
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
 
 BASE = Path(os.getenv("ARTIN_BUILD_ROOT", "/root/artin-4341")).resolve()
 SRC = BASE / "src"
@@ -60,8 +62,8 @@ def load(module: str) -> None:
         imports = IMPORT.findall(raw.decode())
     parents = tuple(
         dep for dep in imports
-        if dep.startswith(("OAI.", "ArtinTwo.", "ArtinFormalVerification"))
-        or dep == "ArtinTwo"
+        if dep.startswith(("OAI.", "ArtinTwo.", "ArtinAllBases.", "ArtinFormalVerification"))
+        or dep in ("ArtinTwo", "ArtinAllBases")
     )
     parents_by_module[module] = parents
     for dep in parents:
@@ -82,6 +84,8 @@ roots = sys.argv[1:] or [
     "ArtinFormalVerification",
     "ArtinTwo.Assembly",
     "ArtinTwo",
+    "ArtinAllBases",
+    "ArtinAllBases.Examples",
 ]
 for root in roots:
     load(root)
@@ -131,14 +135,54 @@ for module in digests:
             "universal_erh_implies_hooley_hypothesis_two",
         "ArtinTwo.Assembly": "ArtinTwo.explicit_from_inputs",
         "ArtinTwo": "ArtinTwo.artin_two_explicit",
+        "ArtinAllBases": "ArtinAllBases.artin_all_valid_bases",
     }.get(module)
     if expected_decl is not None:
         assert expected_decl in report, f"missing axiom report for {expected_decl}"
         assert "depends on axioms:" in report, f"missing #print axioms output: {module}"
 
-print("Replaying complete dependency closure", len(digests), flush=True)
-for index, module in enumerate(digests, 1):
-    sp.run(["leanchecker", "-v", module], check=True)
-    print("PASS", index, "/", len(digests), module, flush=True)
+jobs = int(os.getenv("ARTIN_REPLAY_JOBS", "1"))
+if jobs < 1:
+    raise ValueError("ARTIN_REPLAY_JOBS must be at least 1")
+
+print("Replaying complete dependency closure", len(digests), "with", jobs,
+      "checker process(es)", flush=True)
+
+state_path = LOGS / "kernel-replay-passed.tsv"
+failure_path = LOGS / "kernel-replay-failures.log"
+previously_passed: set[str] = set()
+if state_path.is_file():
+    for line in state_path.read_text(errors="replace").splitlines():
+        module, sep, digest = line.partition("\t")
+        if sep and module in digests and digest == digests[module]:
+            previously_passed.add(module)
+pending = [module for module in digests if module not in previously_passed]
+print("Resuming with", len(previously_passed), "source-matched prior passes;",
+      len(pending), "modules remain", flush=True)
+state_lock = Lock()
+
+def replay_one(module: str) -> tuple[str, int, str]:
+    proc = sp.run(["leanchecker", "-v", module], capture_output=True, text=True)
+    return module, proc.returncode, proc.stdout + proc.stderr
+
+completed = len(previously_passed)
+with ThreadPoolExecutor(max_workers=jobs) as pool:
+    futures = [pool.submit(replay_one, module) for module in pending]
+    for future in as_completed(futures):
+        module, returncode, report = future.result()
+        if returncode != 0:
+            with state_lock, failure_path.open("a", encoding="utf-8") as failure_log:
+                failure_log.write(f"{module}\treturncode={returncode}\n{report}\n")
+                failure_log.flush()
+                os.fsync(failure_log.fileno())
+            print(f"FAIL {module}: leanchecker exit {returncode}", file=sys.stderr, flush=True)
+            print(report, file=sys.stderr, flush=True)
+            raise sp.CalledProcessError(returncode, ["leanchecker", "-v", module])
+        with state_lock, state_path.open("a", encoding="utf-8") as state_log:
+            state_log.write(f"{module}\t{digests[module]}\n")
+            state_log.flush()
+            os.fsync(state_log.fileno())
+        completed += 1
+        print("PASS", completed, "/", len(digests), module, flush=True)
 
 print("Replay complete", len(digests), "modules", flush=True)

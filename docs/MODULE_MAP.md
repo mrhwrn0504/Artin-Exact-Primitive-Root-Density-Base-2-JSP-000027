@@ -1,6 +1,6 @@
 # Artin base-two proof-chain map
 
-The local files below are arranged by role. The exact theorem statements and imports are in `formalization-source.zip`.
+The local files below are arranged by role. The theorem statements and imports are in the corresponding files under `formalization/`.
 
 | Module | Role |
 | --- | --- |
@@ -16,9 +16,19 @@ The local files below are arranged by role. The exact theorem statements and imp
 | `ArtinTwo/Assembly.lean` | Generic assembly theorem parameterized by H1, H2, ERH, and the prime-number asymptotic |
 | `ArtinTwo/Conditional.lean` | Exact-density checkpoint under the Hooley hypothesis |
 | `ArtinTwo.lean` | Intended unconditional base-two theorem and explicit target statement |
+| `ArtinAllBases/Definitions.lean` | Signed squarefree part, maximal odd power, exact density coefficient, and general count |
+| `ArtinAllBases/BaseDecomposition.lean` | Degenerate cases, canonical decomposition, and positivity of the general density |
+| `ArtinAllBases/KummerGeneral.lean` | General Kummer degree and signed cyclotomic quadratic criterion |
+| `ArtinAllBases/FiniteGeneral.lean` | Finite-level density, marked sieve, entanglement correction, and limiting Euler product |
+| `ArtinAllBases/TailGeneral.lean` | General-base small, middle, and large Hooley tail bounds |
+| `ArtinAllBases/CountingGeneral.lean` | General relative-density to `Li(x)` asymptotic conversion |
+| `ArtinAllBases.lean` | Candidate all-valid-integer-base exact-density theorem and specializations |
+| `ArtinAllBases/Examples.lean` | Concrete checks for positive, negative, power, and degenerate bases |
 
 ## Logical chain
 
 `Finite + Tail → Hooley conditional density`; the universal ERH theorem supplies Hooley's hypothesis; the prime-number asymptotic and logarithmic-integral estimates convert relative density to the requested count asymptotic.
+
+For all valid integer bases, `BaseDecomposition + KummerGeneral + FiniteGeneral + TailGeneral + CountingGeneral → ArtinAllBases`. These files are now in the main source tree. The integrated main target and examples module have compiled and report only the standard Lean axioms; the combined dependency-closure replay is still in progress.
 
 A successful compile of a single module does not by itself establish that the entire chain builds or that the final statement matches the intended mathematical claim. See [BUILD_STATUS.md](BUILD_STATUS.md).

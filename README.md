@@ -1,6 +1,6 @@
-# Artin's Exact Primitive-Root Density Conjecture at Base Two (JSP-000027)
+# Artin's Exact Primitive-Root Density Conjecture (JSP-000027)
 
-**Status: work in progress. The unconditional exact-density theorem has not yet completed its local full build and kernel replay.**
+**Status: work in progress. The target dependency closure compiles; full local kernel replay is still underway.**
 
 ## Target
 
@@ -26,11 +26,11 @@ The source tree is unpacked from the pinned snapshot. Generated build outputs, M
 
 ## Current verification status
 
-The earlier 21:00 snapshot recorded 946 of 1,093 successful module builds. A fresh source-and-dependency digest check reached 758 of 1,093 at 21:59 on 2026-12-14 and was still running, reusing matching outputs and rebuilding stale ones. See [the build status](docs/BUILD_STATUS.md). The conditional Hooley chain has compiled; the final unconditional theorem and full dependency-closure kernel replay remain incomplete.
+The latest build and replay counts, source stamps, theorem audit, and remaining verification gates are maintained in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). Do not describe this repository as a completed, locally verified proof until the full replay and final audit pass.
 
-An independent external verification page reports successful checks of the pinned OpenAI ERH module family. That supports the upstream ERH component; it does not verify this repository's final Artin assembly. See [the provenance notes](docs/PROVENANCE.md).
+See [the provenance notes](docs/PROVENANCE.md) for upstream source pins, attribution, and the scope of external ERH checks.
 
-Please do not describe this repository as a completed, locally verified proof until the complete build, kernel replay, axiom report, and statement audit have passed.
+An all-valid-integer-base extension is included in `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`. Its build, axiom, and replay status is tracked in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). `formalization/ArtinTwo/GeneralBase.lean` remains an earlier generic-constant experiment.
 
 ## Reproduction notes
 
@@ -38,6 +38,6 @@ The project pins Lean 4.34.1 and the Mathlib revision recorded in the source man
 
 ## Scope and attribution
 
-This is a formalization effort for the **exact density** statement at base 2. It is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
+The original target is the **exact density** statement at base 2; the repository now also contains an all-admissible-integer-base extension. The all-base target is compiled, while the combined dependency replay remains in progress. This project is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
 
 The archive contains upstream OAI Lean sources and adapted project sources. Source-file notices and applicable upstream licenses remain in force. This repository does not assert a single license over all included material.

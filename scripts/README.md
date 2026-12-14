@@ -17,9 +17,11 @@ From the staged source directory:
 
 ```sh
 python3 scripts/build_proofs.py ArtinTwo --threads 3
-python3 scripts/replay_local.py ArtinTwo
+ARTIN_REPLAY_JOBS=2 python3 scripts/replay_local.py ArtinTwo
 ```
 
 The first command compiles the selected dependency closure in dependency order. The second checks source stamps, scans recorded reports for `sorry` and unexpected axioms, then replays each module with `leanchecker`.
+
+`ARTIN_REPLAY_JOBS` controls the number of independent `leanchecker` processes. The replay script first validates the full dependency closure and its exact source stamps, then records each pass in `logs/kernel-replay-passed.tsv` with its dependency digest. A rerun skips only source-matched passes. Failures are recorded in `logs/kernel-replay-failures.log`. Use a modest worker count appropriate for available memory.
 
 Do not treat a successful partial run as completion. Record the full module count, final theorem's axiom output, and the replay completion line.

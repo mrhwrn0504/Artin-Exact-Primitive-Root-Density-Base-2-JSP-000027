@@ -39,7 +39,7 @@ def load(m):
         imports=desc["imports"]
     else:
         imports=re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?([^\s/-]+)",raw.decode(),re.M)
-    parents=tuple(d for d in imports if d.startswith(("OAI.","ArtinTwo.","ArtinFormalVerification")) or d=="ArtinTwo")
+    parents=tuple(d for d in imports if d.startswith(("OAI.","ArtinTwo.","ArtinAllBases.","ArtinFormalVerification")) or d in ("ArtinTwo", "ArtinAllBases"))
     for d in parents: load(d)
     graph[m]=parents
     digests[m]=hashlib.sha256(commit.encode()+b"d13f23b723b8a846827a245b89c10fc7d3f11612"+raw+

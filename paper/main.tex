@@ -1,105 +1,108 @@
-\documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=27mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,hyperref,microtype}
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
-\setlength{\parskip}{0.35em}
-\newcommand{\Li}{\operatorname{Li}}
-\newcommand{\ord}{\operatorname{ord}}
-
-\title{Artin's Exact Primitive-Root Density Conjecture at Base Two\\[3pt]
-\large JSP-000027}
+\setlength{\emergencystretch}{1em}
+\title{Artin's Primitive-Root Density for Every Admissible Integer Base\\\large A Lean Formalization and Verification Report}
 \author{Quanzhi Wang\\\href{mailto:mrhwrn120504@gmail.com}{mrhwrn120504@gmail.com}}
-\date{研究稿 / Working draft \quad 2026 年 12 月 14 日}
+\date{15 December 2026}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
 
 \begin{document}
 \maketitle
-\begin{center}
-\framebox{\parbox{0.92\textwidth}{\centering
-\textbf{未完成状态 / Work in progress.}
-最终无条件定理尚未完成本地全依赖编译和内核重放。本文报告形式化进展，不声称猜想已被证明。\\
-The final unconditional theorem has not completed the local full build and kernel replay. This paper reports formalization progress and does not claim a proof of the conjecture.}}
-\end{center}
 
 \begin{abstract}
-\textbf{中文.}
-本文记录底数 \(2\) 的 Artin 原根精确密度猜想的 Lean 形式化进展。目标为
-\[
-N_2(x)\sim A\Li(x),\qquad
-A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
-\Li(x)=\int_2^x\frac{dt}{\log t}.
-\]
-形式化路线将 Hooley 的条件性证明拆为有限 Kummer 筛、ERH 尾项和密度换算。条件性 Hooley 链已编译。此前快照记录 946/1093 个模块成功；当前重启后的源码与依赖摘要核验于 2026 年 12 月 14 日 21:59 达到 758/1093，构建仍在继续，完整内核重放未完成。
-
-\medskip
-\textbf{English.}
-We report a Lean formalization in progress for Artin's exact primitive-root density conjecture at base \(2\). The target is
-\[
-N_2(x)\sim A\Li(x),\qquad
-A=\prod_{q\ {\rm prime}}\left(1-\frac1{q(q-1)}\right),\qquad
-\Li(x)=\int_2^x\frac{dt}{\log t}.
-\]
-The formal route decomposes Hooley's conditional argument into a finite Kummer sieve, an ERH tail estimate, and a density-to-count conversion. The conditional Hooley chain has compiled. An earlier snapshot recorded 946/1,093 successful modules; a fresh source-and-dependency digest check reached 758/1,093 at 21:59 on 14 December 2026 and was still running. Full kernel replay remains incomplete.
+We describe a Lean formalization project for the exact-density form of Artin's primitive-root conjecture, uniformly over integer bases. For an integer $a$, let $N_a(x)$ count primes $p\le x$ for which the residue class of $a$ generates $(\mathbb Z/p\mathbb Z)^\times$. The formal target states that every nonsquare $a\ne-1$ has positive density and an asymptotic $N_a(x)\sim\delta(a)\operatorname{Li}(x)$, while squares and $-1$ have density zero. The coefficient is expressed through the Artin constant, the correction for odd-power bases, and the quadratic--cyclotomic entanglement factor. We summarize the decomposition, finite-level Kummer sieve, tail estimate, and prime-counting conversion encoded in the Lean development. The integrated target modules compile with only Lean's standard axioms. At the date of this report, the combined source-stamped kernel replay is still in progress, so this manuscript does not claim that the complete repository replay or independent mathematical review has finished.
 \end{abstract}
 
-\section{目标与条件性归约 / Target and conditional reduction}
+\noindent\textbf{Keywords:} Artin primitive-root conjecture; exact density; Kummer extensions; Lean; formal verification.
 
-令 \(N_2(x)=\#\{p\le x:p\text{ prime},\ \ord_p(2)=p-1\}\)。Hooley 的经典定理表明，若相关 Kummer 域
+\section{Statement and scope}
+
+For a prime $p$, write $\operatorname{ord}_p(a)$ for the multiplicative order of $a$ modulo $p$, with the usual condition that $a\not\equiv0\pmod p$. Define
 \[
-K_k=\mathbb Q(\zeta_k,2^{1/k})
+ S_a=\{p\text{ prime}:\operatorname{ord}_p(a)=p-1\},\qquad
+ N_a(x)=\#\{p\le x:p\in S_a\}.
 \]
-的 Dedekind zeta 函数满足适用的 ERH 假设，则底数 \(2\) 满足上述密度公式 \cite{Hooley1967,Moree2004}。
+The admissible integer bases are precisely those $a\in\mathbb Z$ which are not integer squares and are not $-1$. For these bases the expected exact density is positive. A square can be a primitive root only at finitely many exceptional primes, and $-1$ can be a primitive root only when $p\le3$; hence these excluded cases have density zero.
 
-Hooley's classical theorem states that the density formula for base \(2\) follows under suitable ERH assumptions for the Dedekind zeta functions of the relevant Kummer fields. The integer \(2\) has no power correction factor in Artin's formula.
-
-Lean 证明的核心链为
+\begin{theorem}[Formal target]
+For every $a\in\mathbb Z$ with $a$ not a square and $a\ne-1$, the project formalizes a positive constant $\delta(a)$ such that
 \[
-\underbrace{\text{有限 Kummer 筛}}_{\mathrm{H1}}
-+\underbrace{\text{ERH 尾项估计}}_{\mathrm{H2}}
-\Longrightarrow
-\underbrace{\text{Hooley 条件性密度}}_{\mathrm{ERH}}
-\Longrightarrow
-N_2(x)\sim A\Li(x).
+ \lim_{x\to\infty}\frac{\#\{p\le x:p\in S_a\}}{\#\{p\le x:p\text{ prime}\}}=\delta(a),
+ \qquad
+ N_a(x)\sim\delta(a)\operatorname{Li}(x).
 \]
-末步使用素数计数渐近与 \(\Li(x)\sim x/\log x\)。项目中的 \texttt{ArtinTwo/Conditional.lean} 已给出 Hooley 假设下的精确渐近检查点；ERH 接口及顶层无条件定理仍待完整编译。
+It also formalizes the zero-density classification for the excluded bases. Here $\operatorname{Li}(x)=\int_2^x dt/\log t$.
+\end{theorem}
 
-\section{形式化状态 / Formalization status}
+\section{The density coefficient}
 
-The proof chain is the finite Kummer sieve (H1) plus the ERH tail bound (H2), yielding Hooley's conditional density and then the displayed asymptotic. The last step uses \(\Li(x)\sim x/\log x\). \path{ArtinTwo/Conditional.lean} compiles the conditional checkpoint; the ERH interface and unconditional assembly remain incomplete.
+Let
+\[
+ A=\prod_{q\text{ prime}}\left(1-\frac1{q(q-1)}\right)
+\]
+be Artin's constant. Write a nonzero integer base in canonical form $a=b^m$, where $m$ is the maximal exponent for which $a$ is an integer power; for a nonsquare base this maximal exponent is odd. Write $b=b_0s^2$ with $b_0$ signed and squarefree. The coefficient used by the formalization is
+\[
+ \delta(a)=A\,C(m)\,E(b_0,m),
+\]
+where the finite power correction is
+\[
+ C(m)=\prod_{q\mid m}\frac{q(q-2)}{q^2-q-1}
+\]
+and the entanglement factor is
+\[
+ E(b_0,m)=
+ \begin{cases}
+ 1-\displaystyle\prod_{q\mid\gcd(|b_0|,m)}\frac1{2-q}
+       \prod_{\substack{q\mid |b_0|\\q\nmid m}}\frac1{1+q-q^2},
+       &b_0\equiv1\pmod4,\\[2mm]
+ 1,&b_0\not\equiv1\pmod4.
+ \end{cases}
+\]
+All products in the correction terms range over primes, and an empty product is $1$. This is the Artin--Hooley--Lenstra--Moree--Stevenhagen coefficient in the signed-base convention implemented in the project. In particular, for $a=2$, one has $m=1$, $b_0=2$, and $E=1$, so $\delta(2)=A$.
 
-项目固定 Lean 4.34.1、Mathlib 提交 \texttt{d13f23b7}，以及 OpenAI ERH 来源提交 \texttt{0a7d702b}。MIT 的独立检查页报告该上游 ERH 模块族通过其构建与内核检查 \cite{SutherlandERH}；这不表示本项目最终 Artin 定理已通过本地验证。完整版本号见仓库来源记录。
+\section{Proof architecture}
 
-The project pins Lean 4.34.1, Mathlib commit \texttt{d13f23b7}, and OpenAI's ERH source at \texttt{0a7d702b}. The independent MIT check concerns those upstream ERH modules only, not this project's Artin theorem. Full revisions are recorded in the repository provenance file.
+The formal development is organized into four mathematical steps.
+\begin{enumerate}
+\item \textbf{Canonical base decomposition.} The base is reduced to its maximal odd power exponent and signed squarefree part. The square and $-1$ cases are separated, and positivity of the coefficient is established for every remaining integer base.
+\item \textbf{Finite-level splitting densities.} For a finite set of prime indices, the primitive-root condition is expressed by avoiding the corresponding Kummer splitting conditions. The Kummer degree calculation supplies the local weights; the quadratic subfield's intersection with the cyclotomic tower gives the entanglement correction.
+\item \textbf{Removal of the index tail.} A Hooley-style division into ranges bounds primes for which the order index has a prime divisor outside the finite sieve. The argument uses the Dedekind-zeta zero hypothesis supplied by the formalized universal ERH development, together with discriminant, ideal-counting, and sieve estimates.
+\item \textbf{Passage to the counting asymptotic.} The finite sieve densities converge to $\delta(a)$. Relative density among primes is converted using the prime number theorem and the logarithmic integral.
+\end{enumerate}
 
-此前 21:00 快照记录 946/1093 个成功编译模块。本轮依当前源码与依赖摘要重新核验，21:59 达到 758/1093；匹配的旧产物被复用，不匹配者重新编译，任务当时正在处理 Lean 模块 \texttt{StableCascade}。此前内核重放只记录到 33/946，随后中断；当前依赖闭包的完整重放仍待执行。最终组装与顶层无条件定理尚未完成。
+The base-$2$ theorem is the specialization of the uniform target. The all-base extension requires the signed squarefree decomposition and the corresponding correction factors; it is not merely a change of a numeral in the base-$2$ statement.
 
-The earlier 21:00 snapshot recorded 946/1,093 successful modules. A fresh check against the current source and dependency digests reached 758/1,093 at 21:59; valid old artifacts were reused and stale ones recompiled. The run was processing the Lean module \texttt{StableCascade}. The earlier kernel replay stopped at 33/946; a full replay of the current dependency closure remains pending. The final assembly and unconditional theorem are incomplete.
+\section{Formalization and verification status}
 
-\section{结论与后续验证 / Conclusion and remaining checks}
+The project uses Lean 4.34.1 and the Mathlib revision recorded in the repository manifest. The integrated all-base target is \texttt{ArtinAllBases.artin\_all\_valid\_bases}; the base-$2$ target is \texttt{ArtinTwo.artin\_two\_explicit}. The reported axiom lists for these compiled target declarations contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The integrated all-base source scan reports no `sorry`, `admit`, or locally declared `axiom`.
 
-本文是形式化工程的进展报告，不是无条件证明稿。完成目标仍需编译完整依赖闭包；对最终定理及依赖运行内核重放；检查 \texttt{\#print axioms} 与 \texttt{sorryAx}；并核对 Lean 陈述与目标数学命题一致。模块职责和来源见仓库的 docs 与 formalization 目录。
+At the latest recorded checkpoint on 15 December 2026, the source-stamped compiler build had completed for both target dependency graphs. The combined local kernel replay covered 930 of 1,102 modules and was still running; this checkpoint is not completion. Accordingly, the formal source and successful target compilation are evidence about the Lean development, but the full replay and final repository audit remain outstanding. The mathematical exposition in this report has not been independently peer reviewed. No claim of acceptance, prize eligibility, or official solution status is made.
 
-A full dependency build, kernel replay, axiom/\texttt{sorryAx} audit, and statement-fidelity review remain. This manuscript reports formalization progress and does not prove the unconditional conjecture.
+\section{Limitations and next verification steps}
+
+The remaining formal verification step is to complete the combined replay of the base-$2$ and all-base dependency closures, then rerun the source-stamp, axiom, theorem-statement, and provenance audits against the final tree. The paper also needs a final citation and exposition review. A successful Lean build alone does not establish that an informal description accurately communicates every dependency, nor does it amount to independent review of the mathematical strategy.
+
+\section{References}
 
 \begin{thebibliography}{9}
-\bibitem{Hooley1967}
-C. Hooley, \emph{On Artin's conjecture},
-Journal für die reine und angewandte Mathematik 225 (1967), 209--220.
-\href{https://doi.org/10.1515/crll.1967.225.209}{doi:10.1515/crll.1967.225.209}.
-
-\bibitem{Moree2004}
-P. Moree, \emph{Artin's primitive root conjecture---a survey},
-arXiv:math/0412262 (2004).
-\href{https://arxiv.org/abs/math/0412262}{arXiv:math/0412262}.
-
-\bibitem{SutherlandERH}
-A. Sutherland, \emph{The extended Riemann hypothesis: verification status},
-independent verification notes, 2026.
-\href{https://math.mit.edu/~drew/erh/}{Verification page}.
-
-\bibitem{OpenAIERH}
-OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
-source and Lean formalization, commit
-\texttt{0a7d702ba75db81ba09de7600adeefcd637588c1} (2026).
-\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{Pinned source}.
+\bibitem{Hooley} C. Hooley, On Artin's conjecture, \emph{J. Reine Angew. Math.} 225 (1967), 209--220.
+\bibitem{Moree} P. Moree, On the distribution of the order and index of $g$ modulo $p$ over residue classes, \emph{J. Number Theory} 114 (2005), 238--271.
+\bibitem{LMS} H. W. Lenstra, P. Moree, and P. Stevenhagen, Character sums for the primitive root problem, arXiv:1112.4816 (2011).
+\bibitem{ERHLean} OpenAI, \emph{Formalization of the Extended Riemann Hypothesis}, pinned source and verification notes documented in this repository's `docs/PROVENANCE.md`.
 \end{thebibliography}
+
+\newpage
+\section*{中文摘要与说明}
+本文报告一个针对所有合法整数底数的 Artin 原根精确密度 Lean 形式化项目。记 $N_a(x)$ 为不超过 $x$ 且满足 $a$ 是模 $p$ 原根的素数个数。项目的目标定理断言：若整数 $a$ 不是平方且 $a\ne-1$，则其原根素数集合具有正密度，并满足 $N_a(x)\sim\delta(a)\operatorname{Li}(x)$；平方底数和 $-1$ 的密度为零。密度系数由 Artin 常数、奇数幂修正因子以及二次域与分圆域交叠所产生的修正因子组成。底数 $2$ 是该统一结论的特例，系数退化为经典 Artin 常数。
+
+形式化证明的结构依次为：规范幂分解；有限层 Kummer 扩张的分裂密度与交叠修正；用 Hooley 型尾项估计去掉有限筛的限制；最后把素数中的相对密度转为对数积分渐近式。尾项论证使用仓库所固定的 ERH 形式化依赖。
+
+截至 2026 年 12 月 15 日，底数 $2$ 与全合法底数目标的集成 Lean 编译均已通过，目标定理的编译版只报告 Lean 标准公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。但两项目标依赖并集的内核重放当时为 1,102 个模块中的 930 个，尚未完成。因此本文记录的是正在核验的形式化结果，不宣称全量内核重放、独立数学审稿或官方认定已经完成。
+
 \end{document}

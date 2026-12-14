@@ -11,3 +11,5 @@ lean_lib OAI where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 @[default_target] lean_lib ArtinTwo
+
+lean_lib ArtinAllBases

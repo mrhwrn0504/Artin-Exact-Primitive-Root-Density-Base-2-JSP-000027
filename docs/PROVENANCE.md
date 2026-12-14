@@ -4,7 +4,7 @@
 
 The ERH source tree was collected from `openai/math` at commit `0a7d702ba75db81ba09de7600adeefcd637588c1`. The source manifest `erh-deps.json` pins the imported modules and Git blob hashes. The local runner also pins Lean 4.34.1 and Mathlib revision `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
-Andrew Sutherland's independent [ERH verification page](https://math.mit.edu/~drew/erh/) reports successful checks of the OpenAI ERH challenge modules and their dependencies at the same Lean and Mathlib revisions. This is independent support for that upstream ERH component. It does not verify this repository's Artin statement, Hooley integration, or final theorem assembly.
+Andrew Sutherland's [MIT verification page](https://math.mit.edu/~drew/erh/) and Michael Rubinstein's [Waterloo independent check](https://mrubinst.github.io/openai-erh-lean-check/) report successful checks of the pinned OpenAI ERH development. Rubinstein records compilation and kernel replay of all 1,083 upstream modules, the three standard Lean axioms for the target theorems, successful Comparator checks, and a manual read of the target statements. These checks support the upstream formal ERH component; they do not verify this repository's Artin statement, Hooley integration, or final theorem assembly.
 
 ## Artin statement and Hooley inputs
 
@@ -12,6 +12,12 @@ The Artin statement and base definitions were adapted from the [Google DeepMind 
 
 ## Scope
 
-The target here is the exact density at base 2. OpenAI's separate Artin-related infinitude result is not the exact-density theorem. This project assembles the exact-density route from the conditional Hooley theorem and the ERH dependency, subject to successful local compilation and kernel replay.
+The original local target was the exact density at base 2. An all-valid-integer-base formalization candidate has since been added under `formalization/ArtinAllBases*`, reusing the pinned ERH dependency and generalizing the Kummer, entanglement, and tail arguments. The candidate's separate source build/replay logs passed; integrated Lean files are byte-identical, and the integrated `ArtinAllBases` main target has compiled with only standard axioms. The combined repository's all-base dependency-closure replay remains pending. OpenAI's separate Artin-related infinitude result is not this exact-density theorem.
+
+## JSP-000027 submission scope (checked 2026-12-15)
+
+The official [JSP participation rules](https://www.hejustinsun.com/prize/participation) accept only complete solutions to the original problem and complete Lean proofs; they explicitly exclude special cases and partial progress. The current [JSP-000027 catalog entry](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0001-0100.md#L646-L664) asks for infinitude for every fixed integer base other than \(-1\) and perfect squares. It records an OpenAI complete-solution claim, independent mathematical review pending, `Lean proof: No`, and `Eligible to claim: No`; the catalog review says the sharper density formula is not established or credited as solved.
+
+The base-2 theorem alone does not satisfy the original all-admissible-base JSP-000027 statement. The integrated all-base candidate now states the required wider scope, but it must pass the combined repository build, source-stamped full dependency replay, target/axiom audit, and official review requirements before it can be presented as a completed JSP-000027 solution. The human-readable candidate proof is still subject to mathematical review; a successful Lean kernel replay checks the encoded theorem and dependencies, not the accuracy or completeness of prose outside Lean.
 
 No blanket license is asserted over the combined archive. Preserve each source file's notice and review applicable licenses before redistribution.
