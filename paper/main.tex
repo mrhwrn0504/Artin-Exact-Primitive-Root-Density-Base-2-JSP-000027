@@ -4,7 +4,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlength{\emergencystretch}{1em}
-\title{Artin's Primitive-Root Density for Every Admissible Integer Base\\\large A Lean Formalization and Verification Report}
+\title{Artin's Primitive-Root Density for Every Admissible Integer Base\\\large A Detailed Proof and Lean Formalization}
 \author{Quanzhi Wang\\\href{mailto:mrhwrn120504@gmail.com}{mrhwrn120504@gmail.com}}
 \date{15 December 2026}
 
@@ -16,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-We describe a Lean formalization project for the exact-density form of Artin's primitive-root conjecture, uniformly over integer bases. For an integer $a$, let $N_a(x)$ count primes $p\le x$ for which the residue class of $a$ generates $(\mathbb Z/p\mathbb Z)^\times$. The formal target states that every nonsquare $a\ne-1$ has positive density and an asymptotic $N_a(x)\sim\delta(a)\operatorname{Li}(x)$, while squares and $-1$ have density zero. The coefficient is expressed through the Artin constant, the correction for odd-power bases, and the quadratic--cyclotomic entanglement factor. We summarize the decomposition, finite-level Kummer sieve, tail estimate, and prime-counting conversion encoded in the Lean development. The integrated target modules compile with only Lean's standard axioms. At the date of this report, the combined source-stamped kernel replay is still in progress, so this manuscript does not claim that the complete repository replay or independent mathematical review has finished.
+We give a detailed account of a Lean formalization of the exact-density form of Artin's primitive-root conjecture, uniformly over integer bases. For an integer $a$, let $N_a(x)$ count primes $p\le x$ for which the residue class of $a$ generates $(\mathbb Z/p\mathbb Z)^\times$. The formal target states that every nonsquare $a\ne-1$ has positive density and an asymptotic $N_a(x)\sim\delta(a)\operatorname{Li}(x)$, while squares and $-1$ have density zero. The coefficient is expressed through the Artin constant, the correction for odd-power bases, and the quadratic--cyclotomic entanglement factor. We explain the canonical decomposition, the finite Kummer sieve and its entanglement correction, the three-range estimate for omitted prime indices, and the passage from relative prime density to the logarithmic-integral asymptotic. The tail argument specializes a pinned universal Dedekind-zeta ERH theorem from the imported Lean development. The integrated target modules compile with only Lean's standard axioms; the combined source-stamped kernel replay is still in progress, and the exposition has not yet received independent mathematical review.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Artin primitive-root conjecture; exact density; Kummer extensions; Lean; formal verification.
@@ -64,25 +64,219 @@ and the entanglement factor is
  1,&b_0\not\equiv1\pmod4.
  \end{cases}
 \]
-All products in the correction terms range over primes, and an empty product is $1$. This is the Artin--Hooley--Lenstra--Moree--Stevenhagen coefficient in the signed-base convention implemented in the project. In particular, for $a=2$, one has $m=1$, $b_0=2$, and $E=1$, so $\delta(2)=A$.
+All products in the correction terms range over primes, and an empty product is $1$. This is the Artin--Hooley--Lenstra--Moree--Stevenhagen coefficient in the signed-base convention implemented in the project; its character-sum and entanglement interpretation is discussed in \cite{LMS,Moree}. In particular, for $a=2$, one has $m=1$, $b_0=2$, and $E=1$, so $\delta(2)=A$.
 
-\section{Proof architecture}
+\section{Arithmetic reduction and exceptional bases}
 
-The formal development is organized into four mathematical steps.
-\begin{enumerate}
-\item \textbf{Canonical base decomposition.} The base is reduced to its maximal odd power exponent and signed squarefree part. The square and $-1$ cases are separated, and positivity of the coefficient is established for every remaining integer base.
-\item \textbf{Finite-level splitting densities.} For a finite set of prime indices, the primitive-root condition is expressed by avoiding the corresponding Kummer splitting conditions. The Kummer degree calculation supplies the local weights; the quadratic subfield's intersection with the cyclotomic tower gives the entanglement correction.
-\item \textbf{Removal of the index tail.} A Hooley-style division into ranges bounds primes for which the order index has a prime divisor outside the finite sieve. The argument uses the Dedekind-zeta zero hypothesis supplied by the formalized universal ERH development, together with discriminant, ideal-counting, and sieve estimates.
-\item \textbf{Passage to the counting asymptotic.} The finite sieve densities converge to $\delta(a)$. Relative density among primes is converted using the prime number theorem and the logarithmic integral.
-\end{enumerate}
+We first isolate the finite exceptional cases. If $a=r^2$ and $p>2$, then the nonzero residue $a\bmod p$ is a square in the cyclic group $(\mathbb Z/p\mathbb Z)^\times$, whereas a generator of a cyclic group of even order is not a square. The only possible prime exception is $p=2$. For $a=-1$, the residue has order at most $2$, so it can generate only when $p-1\le2$, that is, $p\le3$. Thus the primitive-root prime set is finite for every square and for $-1$; its relative density is zero.
 
-The base-$2$ theorem is the specialization of the uniform target. The all-base extension requires the signed squarefree decomposition and the corresponding correction factors; it is not merely a change of a numeral in the base-$2$ statement.
+Now suppose $a$ is not a square and $a\ne-1$. Then $a\ne0$ and $|a|>1$. Let $m$ be the largest positive integer for which $a=b^m$ for some $b\in\mathbb Z$. The formal construction searches the finite interval $1\le m\le |a|$ and proves that the maximal exponent is odd: an even exponent would write $a$ as a square. Maximality also implies that $b$ is not a proper integer power. Taking the signed squarefree part of $b$ gives
+\[
+ a=b^m,\qquad b=b_0s^2,\qquad m\text{ odd},\qquad b_0\text{ signed squarefree}.
+\]
+The signed convention means $b_0=\operatorname{sgn}(b)\,\operatorname{sqf}(|b|)$. If $b_0=1$, then $a=(s b^{(m-1)/2})^2$, contradicting the assumption that $a$ is not a square. Hence $b_0\ne1$. These facts are formalized by \texttt{canonical\_decomposition}, and the parity and non-power consequences are extracted as separate lemmas so that the Kummer and tail arguments can use them independently.
+
+For a prime $q\nmid m$, the base $a$ cannot be a $q$-th power in $\mathbb Z$. Indeed, if $a=c^q$, then coprimality of $q$ and $m$ applied to $|b|^m=|c|^q$ forces $|b|$ to be a proper $q$-th power; the signs are compatible because $m$ and $q$ are odd. This contradicts the choice of $b$. This arithmetic fact is the exact input needed in the prime-index tail estimate.
+
+\section{Finite Kummer sieve}
+
+\subsection{The primitive-root criterion}
+
+For a prime $p$ with $p\nmid a$, the group $(\mathbb Z/p\mathbb Z)^\times$ is cyclic of order $p-1$. In a cyclic group, an element $g$ is a generator if and only if
+\[
+ g^{(p-1)/q}\ne1\quad\text{for every prime }q\mid p-1.
+\]
+Thus for a finite set $P$ of prime indices we define the sifted set
+\[
+ F_P(a)=\left\{p:\ p\text{ prime},\ p\nmid a,\quad
+ a^{(p-1)/q}\not\equiv1\pmod p\text{ whenever }q\in P,\ q\mid p-1\right\}.
+\]
+The true primitive-root set $S_a$ is contained in $F_P(a)$. Any prime in $F_P(a)\setminus S_a$ has a witnessing prime index $q\notin P$ with $q\mid p-1$ and $a^{(p-1)/q}\equiv1\pmod p$. The entire proof is therefore reduced to (i) computing the density of $F_P(a),$ and (ii) proving that the set of these omitted witnesses has relative prime density tending to zero as $P$ increases.
+
+\subsection{Splitting fields and their degrees}
+
+For squarefree $k$, let
+\[
+ K_k(a)=\mathbb Q(\zeta_k,a^{1/k}),
+\]
+the splitting field of $X^k-a$. For primes not dividing the fixed ramification data, the simultaneous failure conditions indexed by the prime divisors of $k$ are equivalent to complete splitting in $K_k(a)$. The formal development proves the required prime-density statement for these splitting conditions and then calculates the field degree. In the Lean files the field is represented as the splitting field of $X^k-C(a)$, so this identification is part of the encoded construction rather than an untracked informal convention.
+
+The key degree identity is
+\[
+ [K_k(a):\mathbb Q],M(a,k)=k\varphi(k),
+\]
+where $M(a,k)$ is the finite Kummer correction recording which prime powers of $a$ already occur in the cyclotomic field $\mathbb Q(\zeta_k)$. For squarefree $k$, the formal definition of $M(a,k)$ is the product of those primes $q\mid k$ for which either $q=2$ and $a$ has a square root in $\mathbb Q(\zeta_k)$, or $q$ is odd and $a$ is an integer $q$-th power. The second alternative is excluded for the canonical base $b$ when $q\nmid m$, by the preceding non-power lemma.
+
+The only nontrivial quadratic intersection is detected by
+\[
+ \sqrt{a}\in\mathbb Q(\zeta_k)
+ \quad\Longleftrightarrow\quad
+ b_0\equiv1\pmod4\ \text{ and }\ |b_0|\mid k,
+\]
+under the squarefree hypotheses used in the theorem. The proof factors the signed squarefree integer into primes and uses the quadratic characters of roots of unity; the converse constructs the square root in the cyclotomic field. This criterion is formalized in \texttt{exists\_sq\_cyclotomicField\_iff}. In particular, the exceptional quadratic factor appears only when $b_0\equiv1\pmod4$.
+
+For a finite set $P$ of prime indices, put $k=\prod_{q\in P}q$. Since $k$ is squarefree, $k\varphi(k)=\prod_{q\in P}q(q-1)$. Define
+\[
+ w_q(m)=\begin{cases}
+ \dfrac1{q-1},&q\mid m,\\[1mm]
+ \dfrac1{q(q-1)},&q\nmid m.
+ \end{cases}
+\]
+The degree identity and the quadratic-intersection criterion yield the exact reciprocal-degree formula
+\[
+ \frac1{[K_k(a):\mathbb Q]}=
+ \left(\mathbf 1_{\{b_0\equiv1\ (4),\ |b_0|\mid k,\ 2\in P\}}\,2
+       +\mathbf 1_{\text{complement}}\right)\prod_{q\in P}w_q(m).
+\]
+Equivalently, the prefactor is $2$ in the entangled case and $1$ otherwise. This identity is theorem \texttt{degree\_weight\_general}; it explains both the local sieve weights and why one cannot simply multiply independent local probabilities in the entangled case.
+
+\subsection{Inclusion--exclusion and the entanglement factor}
+
+Chebotarev splitting densities give the density of every finite intersection of failure conditions. Inclusion--exclusion then gives the finite sieve density. If $b_0\not\equiv1\pmod4$, the quadratic exceptional intersection never occurs and the answer is simply
+\[
+ d_P(a)=\prod_{q\in P}(1-w_q(m)).
+\]
+When $b_0\equiv1\pmod4$, the degree formula has an extra factor $2$ exactly for index sets containing $2$ and all prime divisors of $|b_0|$. A marked inclusion--exclusion argument separates those index sets from the ordinary ones. It produces a second signed product, whose ratio to the ordinary product is
+\[
+ -\prod_{q\mid\gcd(|b_0|,m)}\frac1{2-q}
+   \prod_{\substack{q\mid |b_0|\\q\nmid m}}\frac1{1+q-q^2}.
+\]
+Consequently, for all sufficiently large finite sets $P$ (large enough to contain the fixed prime divisors of $2|b_0|$),
+\[
+ d_P(a)=\left(\prod_{q\in P}(1-w_q(m))\right)E(b_0,m).
+\]
+The sign in the displayed ratio is absorbed into the definition
+$E=1-\prod(2-q)^{-1}\prod(1+q-q^2)^{-1}$. The formal proof is split into \texttt{markedSieve}, which handles the finite set algebra, and \texttt{correction\_general}, which reduces the marked product to the stated prime products. This also makes the entanglement computation explicit rather than assuming independence.
+
+As $P$ increases through finite prime sets,
+\[
+ 1-w_q(m)=
+ \left(1-\frac1{q(q-1)}\right)
+ \begin{cases}
+ \dfrac{q(q-2)}{q^2-q-1},&q\mid m,\\[1mm]
+ 1,&q\nmid m.
+ \end{cases}
+\]
+There are only finitely many prime divisors of $m$. Therefore
+\[
+ \lim_P\prod_{q\in P}(1-w_q(m))=A\prod_{q\mid m}\frac{q(q-2)}{q^2-q-1}=A C(m).
+\]
+This is the limit theorem \texttt{tendsto\_finite\_density\_general}. Combined with the finite-level calculation, it gives the coefficient $\delta(a)=A C(m)E(b_0,m)$.
+
+\section{Removing the omitted prime-index tail}
+
+\subsection{Witness primes and the ERH input}
+
+For a prime $q$ and $x\ge2$, let
+\[
+ W_{a,q}(x)=\{p\le x:p\text{ prime},\ p\nmid a,\ q\mid p-1,
+                    a^{(p-1)/q}\equiv1\pmod p\}.
+\]
+If $q\nmid m$, then $a$ is not a $q$-th power in $\mathbb Z$. In this case the Kummer degree is exactly $q(q-1)$, and the Kummer discriminant bound in the Lean development is
+\[
+ |\operatorname{disc}K_q(a)|\le(q^2|a|)^{q(q-1)}.
+\]
+Applying the uniform prime-ideal counting estimate under the Dedekind-zeta ERH for $K_q(a)$, then using the exact order of the Kummer field and its discriminant bound, gives a constant $C_a>0$ such that for $4\le\log x$, $|a|\le x$, and prime $q\le x$ with $q\nmid m$,
+\[
+ \#W_{a,q}(x)\log x
+ \le \frac{16}{3}\frac{x}{q(q-1)}
+       +C_a\sqrt{x}(\log x)^3. \tag{1}
+\]
+The first term has the expected reciprocal-degree size; the second is the uniform analytic error. The estimate is formalized as \texttt{witnessPrimes\_bound\_of\_not\_pow}. Its hypotheses are discharged for every squarefree Kummer index by specializing the pinned universal ERH theorem to $K_q(a)$.
+
+\subsection{Three ranges}
+
+Write $L=\log x$ and use the cutoffs
+\[
+ y_-(x)=\frac{\sqrt{x}}{(\log x)^5},\qquad
+ y_+(x)=\sqrt{x}(\log x)^2.
+\]
+The tail is divided into small indices $q\le y_-(x)$, middle indices $y_-(x)<q\le y_+(x)$, and large indices $q>y_+(x)$.
+
+\paragraph{Small indices.}
+Fix the finite sieve set $P$. Sum (1) over primes $q\le y_-(x)$ not in $P$. The main terms are bounded by the tail of the convergent series $\sum_q 1/(q(q-1))$, which can be made arbitrarily small by enlarging $P$. The error terms are at most
+\[
+ C_a\sqrt{x}L^3\,\#\{q\le y_-(x):q\text{ prime}\}
+ \le C_a\sqrt{x}L^3 y_-(x)=C_a\frac{x}{L^2}.
+\]
+After multiplying the total count by $L$, this error is $O_a(x/L^2)$ and is $o(x)$. Thus the small-index contribution, normalized by $x/L$, can be made arbitrarily small. The Lean theorem \texttt{small\_range\_sum\_general} carries out this summation and the quantifiers in the order needed for the density argument: first choose $P$, then take $x$ sufficiently large.
+
+\paragraph{Middle indices.}
+For primes $q$ in the middle range, the Brun--Titchmarsh bound gives
+\[
+ \#\{p\le x:p\equiv1\pmod q\}
+ \le \frac{20000x}{\varphi(q)\log(x/q)}.
+\]
+The chosen cutoffs imply $\log(x/q)\ge L/4$ for all sufficiently large $x$, while $\varphi(q)=q-1\ge q/2$. Hence each progression contributes at most $160000x/(qL)$. A dyadic decomposition of the prime reciprocal sum gives
+\[
+ \sum_{y_-(x)<q\le y_+(x)}\frac1q
+ \le384\frac{\log\log x}{\log x},
+\]
+and therefore
+\[
+ \sum_{y_-(x)<q\le y_+(x)}\#\{p\le x:p\equiv1\pmod q\}
+ \le61{,}440{,}000\frac{x\log\log x}{(\log x)^2}=o\!\left(\frac{x}{\log x}\right). \tag{2}
+\]
+This is \texttt{middle\_estimate}; the proof explicitly checks the cutoff inequalities before invoking the progression estimate.
+
+\paragraph{Large indices.}
+Let $\mathcal L_a(x)$ be the set of primes $p\le x$ having a witness $q>y_+(x)$. For such a witness put $r=(p-1)/q$. Then $r\le\sqrt{x}/(\log x)^2$. The congruence says $p\mid a^r-1$. Grouping the distinct witness primes according to $r$, multiplying the corresponding divisibility bounds, and using $|a^r-1|\le(2|a|)^r$ yields
+\[
+ \#\mathcal L_a(x)\log2
+ \le \frac{x\log(2|a|)}{(\log x)^4}. \tag{3}
+\]
+Since the prime-counting function satisfies $\pi(x)\gg x/\log x$, (3) is $o(\pi(x))$. The implemented result is \texttt{largeRange\_bound} followed by \texttt{largeRange\_relative}.
+
+There are also at most $\sqrt{x}$ primes below $\sqrt{x}$, a negligible number relative to $\pi(x)$. Combining this observation with the small-index estimate, (2), and (3) proves that the omitted witness set has relative prime density zero. This is the content of \texttt{tail\_relative\_general} and \texttt{tail\_partialDensity\_general}. No estimate here assumes a uniform lower bound on the density coefficient; the tail is controlled directly relative to all primes.
+
+\section{Sieve limit, positivity, and prime counting}
+
+For each finite $P$, the prime-root criterion gives $S_a\subseteq F_P(a)$, and the difference is contained in the omitted witness set just estimated. The finite-sieve and tail strategy follows Hooley's conditional argument \cite{Hooley}.
+
+The abstract relative-sieve theorem in \texttt{FiniteGeneral.\allowbreak relative\_sieve\_eventually} formalizes this squeeze: if the finite sifted sets have densities $d_P$, if $d_P\to d$, and if the omitted sets have upper relative density tending to zero, then $S_a$ has relative density $d$. Applying the finite-density formula and its limit proves
+\[
+ \lim_{x\to\infty}\frac{\#(S_a\cap[1,x])}{\pi(x)}
+ =A C(m)E(b_0,m)=\delta(a).
+\]
+
+We also need $\delta(a)>0$ to conclude the usual asymptotic equivalence and infinitude. The Artin constant is positive. Because $m$ is odd, each factor in $C(m)$ is positive: every prime $q\mid m$ satisfies $q\ge3$, and both $q(q-2)$ and $q^2-q-1$ are positive. If $b_0\not\equiv1\pmod4$, then $E=1$. If $b_0\equiv1\pmod4$, all prime divisors of $|b_0|$ are at least $3$. The factors in the first product of the entanglement correction have absolute value at most $1$. If the second product is nonempty, one of its factors has absolute value at most $1/5$, so the full correction has absolute value at most $1/5$. If it is empty, squarefreeness and the congruence condition leave a short exceptional case analysis: either a prime $q\ge5$ occurs in the first product, bounding its magnitude by $1/3$, or $|b_0|=3$ and $3\mid m$, where the first product equals $-1$ and $E=2$. In every case $E>0$. This establishes the positivity lemma \texttt{artinDensity\_pos} and also shows why excluding $a=-1$ and squares is necessary for the positivity classification.
+
+Finally, if a set of primes has relative density $d$, its counting function divided by $\pi(x)$ tends to $d$. The prime number theorem gives $\pi(x)\sim x/\log x$, and the logarithmic integral satisfies $\operatorname{Li}(x)\sim x/\log x$. Therefore
+\[
+ N_a(x)\sim d\,\pi(x)\sim d\,\operatorname{Li}(x).
+\]
+The formal conversion in \texttt{CountingGeneral} handles the floor in the inclusive count $p\le x$ and the endpoint convention explicitly, and proves the asymptotic in the real variable $x$.
+
+\section{The base-two specialization}
+
+For $a=2$, the maximal exponent is $m=1$, the signed squarefree part is $b_0=2$, and $b_0\not\equiv1\pmod4$. Thus $C(1)=1$ and $E(2,1)=1$, giving $\delta(2)=A$. The all-base theorem specializes to
+\[
+ \#\{p\le x:\operatorname{ord}_p(2)=p-1\}
+ \sim A\operatorname{Li}(x),
+ \qquad
+ A=\prod_{q\text{ prime}}\left(1-\frac1{q(q-1)}\right).
+\]
+In the base-two files, \texttt{two\_\allowbreak not\_\allowbreak power}, \texttt{two\_\allowbreak squarefree}, and \texttt{two\_\allowbreak mod\_\allowbreak four} discharge the elementary hypotheses. \texttt{ArtinTwo.\allowbreak hooley\_\allowbreak hypothesis} specializes universal ERH to each Kummer splitting field; \texttt{conditional\_two} assembles finite sieve and tail; and \texttt{ArtinTwo.\allowbreak artin\_\allowbreak two\_\allowbreak explicit} converts the density to the displayed inclusive count.
+
+\section{The analytic hypothesis as a formal theorem}
+
+The tail estimate requires ERH for the Dedekind zeta functions of the Kummer fields. This project does not leave that statement as a parameter of the final Artin theorem. The imported source defines a Dedekind-zeta continuation for a number field $K$ to be a function $Z:\mathbb C\to\mathbb C$ that is differentiable on $\mathbb C\setminus\{1\}$ and agrees with the Dedekind-zeta Dirichlet series on $\operatorname{Re}(s)>1$. It then states ERH as
+\[
+ \forall Z\; (Z\text{ is such a continuation})\;\forall s\in\mathbb C,
+ \quad 0<\operatorname{Re}(s)<1\ \wedge\ Z(s)=0
+ \quad\Longrightarrow\quad \operatorname{Re}(s)=\tfrac12.
+\]
+The universal theorem quantifies over every number field. Its Lean proof realizes the field in $\mathbb C$, applies the upstream critical-line theorem to the image field, and proves that any continuation satisfying the definition agrees away from $1$ with the meromorphic continuation used there. The agreement follows from the analytic identity theorem after the two functions are matched on $\operatorname{Re}(s)>1$. The theorem is named \texttt{OAI.\allowbreak NumberTheory.\allowbreak ERH.\allowbreak extended\_\allowbreak riemann\_\allowbreak hypothesis} in the pinned source.
+
+\texttt{ArtinTwo.\allowbreak FromERH} proves that the local Hooley-hypothesis definition and the upstream ERH definition are definitionally equivalent, then specializes the universal theorem to each splitting field $K_k(a)$. Consequently \texttt{ArtinTwo.\allowbreak hooley\_\allowbreak hypothesis} is a theorem, not a hypothesis supplied by the user, and the Artin target has no ERH parameter. The logged \texttt{\#print axioms} output for the upstream theorem and the final base-two target lists only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. These are the standard Lean logical axioms; no \texttt{sorryAx} or nonstandard axiom is reported. This axiom output is checked again after the full replay.
+
+The dependency is pinned to an immutable OpenAI/math commit, and the source hashes are recorded in \texttt{erh-deps.json}. Independent reports from MIT and Waterloo describe checks of the upstream ERH development, but those checks do not replace this repository's replay of the local Artin assembly. Nor does a Lean axiom audit constitute independent peer review of the upstream mathematical proof. This paper records the scope of the imported theorem and its formal dependency boundary so that the use of ERH is explicit and auditable.
 
 \section{Formalization and verification status}
 
-The project uses Lean 4.34.1 and the Mathlib revision recorded in the repository manifest. The integrated all-base target is \texttt{ArtinAllBases.artin\_all\_valid\_bases}; the base-$2$ target is \texttt{ArtinTwo.artin\_two\_explicit}. The reported axiom lists for these compiled target declarations contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The integrated all-base source scan reports no `sorry`, `admit`, or locally declared `axiom`.
+The project uses Lean 4.34.1 and the Mathlib revision recorded in the repository manifest. The integrated all-base target is \texttt{ArtinAllBases.artin\_all\_valid\_bases}; the base-$2$ target is \texttt{ArtinTwo.\allowbreak artin\_\allowbreak two\_\allowbreak explicit}. The reported axiom lists for these compiled target declarations contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The integrated all-base source scan reports no \texttt{sorry}, \texttt{admit}, or locally declared \texttt{axiom}.
 
-At the latest recorded checkpoint on 15 December 2026, the source-stamped compiler build had completed for both target dependency graphs. The combined local kernel replay covered 930 of 1,102 modules and was still running; this checkpoint is not completion. Accordingly, the formal source and successful target compilation are evidence about the Lean development, but the full replay and final repository audit remain outstanding. The mathematical exposition in this report has not been independently peer reviewed. No claim of acceptance, prize eligibility, or official solution status is made.
+At the latest recorded checkpoint on 15 December 2026, the source-stamped compiler build had completed for both target dependency graphs. The combined local kernel replay covered 935 of 1,102 modules and was still running; this checkpoint is not completion. Accordingly, the formal source and successful target compilation are evidence about the Lean development, but the full replay and final repository audit remain outstanding. The mathematical exposition in this report has not been independently peer reviewed. No claim of acceptance, prize eligibility, or official solution status is made.
 
 \section{Limitations and next verification steps}
 
@@ -92,9 +286,11 @@ The remaining formal verification step is to complete the combined replay of the
 
 \begin{thebibliography}{9}
 \bibitem{Hooley} C. Hooley, On Artin's conjecture, \emph{J. Reine Angew. Math.} 225 (1967), 209--220.
-\bibitem{Moree} P. Moree, On the distribution of the order and index of $g$ modulo $p$ over residue classes, \emph{J. Number Theory} 114 (2005), 238--271.
-\bibitem{LMS} H. W. Lenstra, P. Moree, and P. Stevenhagen, Character sums for the primitive root problem, arXiv:1112.4816 (2011).
-\bibitem{ERHLean} OpenAI, \emph{Formalization of the Extended Riemann Hypothesis}, pinned source and verification notes documented in this repository's `docs/PROVENANCE.md`.
+\bibitem{Moree} P. Moree, On the distribution of the order and index of $g\pmod p$ over residue classes I, \emph{J. Number Theory} 114 (2005), 238--271.
+\bibitem{LMS} H. W. Lenstra Jr., P. Stevenhagen, and P. Moree, Character sums for primitive root densities, \emph{Math. Proc. Cambridge Philos. Soc.} 157 (2014), no. 3, 489--511; arXiv:1112.4816.
+\bibitem{ERHLean} OpenAI, \emph{Formalization of the Extended Riemann Hypothesis}, pinned source: \url{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}.
+\bibitem{ERHMIT} A. Sutherland, ERH Lean verification report, \url{https://math.mit.edu/~drew/erh/}.
+\bibitem{ERHWaterloo} M. Rubinstein, independent ERH Lean check, \url{https://mrubinst.github.io/openai-erh-lean-check/}.
 \end{thebibliography}
 
 \newpage
@@ -103,6 +299,6 @@ The remaining formal verification step is to complete the combined replay of the
 
 形式化证明的结构依次为：规范幂分解；有限层 Kummer 扩张的分裂密度与交叠修正；用 Hooley 型尾项估计去掉有限筛的限制；最后把素数中的相对密度转为对数积分渐近式。尾项论证使用仓库所固定的 ERH 形式化依赖。
 
-截至 2026 年 12 月 15 日，底数 $2$ 与全合法底数目标的集成 Lean 编译均已通过，目标定理的编译版只报告 Lean 标准公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。但两项目标依赖并集的内核重放当时为 1,102 个模块中的 930 个，尚未完成。因此本文记录的是正在核验的形式化结果，不宣称全量内核重放、独立数学审稿或官方认定已经完成。
+截至 2026 年 12 月 15 日，底数 $2$ 与全合法底数目标的集成 Lean 编译均已通过，目标定理的编译版只报告 Lean 标准公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。但两项目标依赖并集的内核重放当时为 1,102 个模块中的 935 个，尚未完成。因此本文记录的是正在核验的形式化结果，不宣称全量内核重放、独立数学审稿或官方认定已经完成。
 
 \end{document}

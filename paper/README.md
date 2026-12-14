@@ -10,4 +10,4 @@ Compile with Tectonic (XeTeX engine), or XeLaTeX:
 tectonic -r 2 -k -o . main.tex
 ```
 
-The manuscript uses the standard `ctexart` class; the current PDF has five A4 pages. arXiv does not require a dedicated mathematical-paper template. Before submission, finish the formal verification, update the replay checkpoint, check citations, and inspect the generated PDF.
+The manuscript uses the standard `ctexart` class; the current PDF has eleven A4 pages. arXiv does not require a dedicated mathematical-paper template. Before submission, finish the formal verification, update the replay checkpoint, check citations, and inspect the generated PDF.
