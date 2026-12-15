@@ -10,7 +10,7 @@ Latest observed checkpoint: 2026-12-15 Asia/Shanghai.
 - Successful source-stamped compiler outputs: 1,093 / 1,093; build exit code 0.
 - A fresh byte comparison found all 17 local Lean files other than the experimental `ArtinTwo/GeneralBase.lean` identical to their staged replay copies. `GeneralBase.lean` is outside the compiled dependency closure.
 - The final `ArtinTwo.artin_two_explicit` statement compiled. The target's axiom report lists only `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` appeared.
-- The combined base-2 and all-base dependency-closure replay is running with 950 / 1,102 source-matched checkpoint passes; 152 modules remain and no failure log is present. It resumed from the prior base-2 checkpoints.
+- The combined base-2 and all-base dependency-closure replay is running with 953 / 1,102 source-matched checkpoint passes; 149 modules remain and no failure log is present. It resumed from the prior base-2 checkpoints.
 - The all-base candidate has been copied into `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`; all eight local Lean source files are byte-identical to the separately compiled and replayed candidate. The integrated main build compiled all 1,098 modules in its dependency graph: 1,090 matching outputs were reused, all 8 newly integrated modules compiled successfully, and there were 0 failures. The main target's axiom report lists only `[propext, Classical.choice, Quot.sound]`; the Examples root reports the same three axioms. An integrated source scan found no `sorry`, `admit`, or declared `axiom`.
 - No full local claim of “proof verified” is made until the replay completes and the final audit is rechecked.
 
