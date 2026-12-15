@@ -89,23 +89,33 @@ def main() -> int:
         "--root",
         type=Path,
         default=Path("/root/artin-4341/mathlib"),
-        help="staged Mathlib checkout containing lake-manifest.json",
+        help="staged Mathlib checkout or formalization/ directory containing lake-manifest.json",
     )
     args = parser.parse_args()
     root = args.root.resolve()
     manifest_path = root / "lake-manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    if (root / ".lake" / "packages" / "mathlib").is_dir():
+        packages_dir = root / ".lake" / "packages"
+        mathlib_root = packages_dir / "mathlib"
+        extra_allowed = set()
+    else:
+        packages_dir = root / ".lake" / "packages"
+        mathlib_root = root
+        extra_allowed = ALLOWED_MATHLIB_EXTRAS
     ok, _ = audit_tree(
         "mathlib4",
-        root,
+        mathlib_root,
         "leanprover-community/mathlib4",
         MATHLIB_REV,
-        ALLOWED_MATHLIB_EXTRAS,
+        extra_allowed,
     )
     for package in manifest["packages"]:
+        if package["name"] == "mathlib":
+            continue
         parsed = urlparse(package["url"])
         repo = parsed.path.strip("/").removesuffix(".git")
-        package_root = root / ".lake" / "packages" / package["name"]
+        package_root = packages_dir / package["name"]
         package_ok, _ = audit_tree(
             package["name"],
             package_root,

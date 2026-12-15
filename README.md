@@ -1,6 +1,6 @@
 # Artin's Exact Primitive-Root Density Conjecture (JSP-000027)
 
-**Status: work in progress. The target dependency closure compiles; full local kernel replay is still underway.**
+**Status: All 1,102 modules in the selected dependency closure compiled and passed source-stamped kernel replay in `/root/artin-4341`; standard `Lake` manifest reproduction (`lake exe cache get` + `lake build`) is configured and tested in a clean checkout. Independent JSP mathematical review remains pending.**
 
 ## Target
 
@@ -26,18 +26,18 @@ The source tree is unpacked from the pinned snapshot. Generated build outputs, M
 
 ## Current verification status
 
-The latest build and replay counts, source stamps, theorem audit, and remaining verification gates are maintained in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). Do not describe this repository as a completed, locally verified proof until the full replay and final audit pass.
+The 1,102-module combined dependency closure passed source-stamped kernel replay (`scripts/replay_local.py --check-only`), and all target theorems list only the three standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). A clean-checkout `Lake` reproduction path using the pinned Git Mathlib manifest and `lake exe cache get` has also been configured and tested; remaining details are maintained in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md).
 
 See [the provenance notes](docs/PROVENANCE.md) for upstream source pins, attribution, and the scope of external ERH checks.
 
-An all-valid-integer-base extension is included in `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`. Its build, axiom, and replay status is tracked in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). `formalization/ArtinTwo/GeneralBase.lean` remains an earlier generic-constant experiment.
+An all-valid-integer-base extension is included in `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`. Its build, axiom, and replay status is tracked in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). `formalization/ArtinTwo/GeneralBase.lean` remains an earlier generic-constant experiment outside the replay closure.
 
 ## Reproduction notes
 
-The project pins Lean 4.34.1 and the Mathlib revision recorded in the source manifest. The build helper expects a Linux/WSL workspace with the source tree and Mathlib dependencies staged. See [scripts/README.md](scripts/README.md). This repository does not bundle Mathlib or compiled artifacts.
+The project pins Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` in [`formalization/lakefile.lean`](formalization/lakefile.lean) and [`formalization/lake-manifest.json`](formalization/lake-manifest.json). From `formalization/`, a clean checkout can run `lake exe cache get` followed by `lake build` (building `ArtinFormalVerification`, `ArtinTwo`, and `ArtinAllBases` as default targets without recompiling Mathlib). See [scripts/README.md](scripts/README.md). This repository does not bundle Mathlib or compiled artifacts.
 
 ## Scope and attribution
 
-The original target is the **exact density** statement at base 2; the repository now also contains an all-admissible-integer-base extension. The all-base target is compiled, while the combined dependency replay remains in progress. This project is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
+The original target is the **exact density** statement at base 2; the repository also contains an all-admissible-integer-base extension. Both targets compiled, and the 1,102-module combined dependency replay passed. The paper remains a draft, and the official JSP review has not begun. This project is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
 
 The archive contains upstream OAI Lean sources and adapted project sources. Source-file notices and applicable upstream licenses remain in force. This repository does not assert a single license over all included material.

@@ -20,6 +20,9 @@ IMPORT = re.compile(
     r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?([^\s/-]+)", re.M
 )
 
+if not __debug__:
+    raise RuntimeError("Replay validation requires Python assertions enabled")
+
 os.chdir(SRC)
 os.environ["PATH"] = str(BASE / "lean/bin") + ":" + os.environ["PATH"]
 os.environ["LEAN_PATH"] = str(DEST) + ":" + (BASE / "libs.txt").read_text().strip()
@@ -76,6 +79,11 @@ def load(module: str) -> None:
     ).hexdigest()
 
 
+check_only = "--check-only" in sys.argv
+if check_only:
+    if sys.argv[1:] != ["--check-only"]:
+        sys.exit("--check-only always checks the full default closure and takes no other arguments")
+    sys.argv.pop()
 cached_only = "--cached-only" in sys.argv
 if cached_only:
     sys.argv.remove("--cached-only")
@@ -145,8 +153,9 @@ jobs = int(os.getenv("ARTIN_REPLAY_JOBS", "1"))
 if jobs < 1:
     raise ValueError("ARTIN_REPLAY_JOBS must be at least 1")
 
-print("Replaying complete dependency closure", len(digests), "with", jobs,
-      "checker process(es)", flush=True)
+if not check_only:
+    print("Replaying complete dependency closure", len(digests), "with", jobs,
+          "checker process(es)", flush=True)
 
 state_path = LOGS / "kernel-replay-passed.tsv"
 failure_path = LOGS / "kernel-replay-failures.log"
@@ -159,6 +168,41 @@ if state_path.is_file():
 pending = [module for module in digests if module not in previously_passed]
 print("Resuming with", len(previously_passed), "source-matched prior passes;",
       len(pending), "modules remain", flush=True)
+if check_only:
+    if len(digests) != 1102:
+        sys.exit(f"Unexpected closure size for this snapshot: {len(digests)}")
+    if pending:
+        sys.exit("Missing or stale replay checkpoints: " + ", ".join(pending[:10]))
+    if failure_path.exists() and failure_path.stat().st_size:
+        sys.exit(f"Review the previous failure log: {failure_path}")
+    required = {
+        "ArtinFormalVerification": [
+            "ArtinFormalVerification.universal_erh_implies_hooley_hypothesis_two",
+        ],
+        "ArtinTwo.FromERH": [
+            "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+            "ArtinTwo.hooley_hypothesis",
+        ],
+        "ArtinTwo": ["ArtinTwo.artin_two_explicit"],
+        "ArtinAllBases": [
+            "ArtinAllBases.artin_all_valid_bases",
+            "ArtinAllBases.artin_all_integers",
+            "ArtinAllBases.artin_all_valid_bases_explicit",
+            "ArtinAllBases.artin_infinite_of_valid",
+            "ArtinAllBases.artin_infinite_iff",
+            "ArtinAllBases.artin_exists_ge_primitive_root",
+        ],
+        "ArtinAllBases.Examples": ["ArtinAllBases.Examples.density_base_" + n
+                                   for n in ("2", "neg_3", "neg_8", "125", "neg_27", "neg_1")],
+    }
+    for module, names in required.items():
+        report = (LOGS / (module + ".log")).read_text()
+        for name in names:
+            if not re.search(r"'" + re.escape(name) + r"'\s+depends on axioms:\s*\[[^\]]*\]", report):
+                sys.exit(f"No axiom report for {name}")
+    print("Checkpoint preflight passed. No module was compiled or replayed.")
+    sys.exit(0)
+
 state_lock = Lock()
 
 def replay_one(module: str) -> tuple[str, int, str]:

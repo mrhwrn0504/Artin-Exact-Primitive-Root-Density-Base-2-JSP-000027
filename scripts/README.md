@@ -11,6 +11,30 @@ These scripts are the memory-bounded runner used for this project snapshot. They
 
 The original runner used `/root/artin-4341` as its Linux workspace. Set `ARTIN_BUILD_ROOT` to another root for `build_proofs.py`. The staging/setup scripts used to create that original machine environment are not included here, so this is a runner snapshot rather than a one-command clean bootstrap.
 
+## Standard Lake clean-checkout reproduction
+
+From a fresh clone (using the Lean `v4.34.1` toolchain with full static libraries for linking Lake's `cache` helper):
+
+```sh
+cd formalization
+lake exe cache get
+lake build
+```
+
+`formalization/lakefile.lean` and `formalization/lake-manifest.json` pin `mathlib4` at commit `d13f23b723b8a846827a245b89c10fc7d3f11612` and mark `ArtinFormalVerification`, `ArtinTwo`, and `ArtinAllBases` as `@[default_target]`. To run the standalone statement and axiom audit after building:
+
+```sh
+cd formalization
+lake env lean ../scripts/statement_audit.lean
+python3 ../scripts/audit_lean_sources.py --root .
+```
+
+The source audit script also supports `--root /path/to/staged-mathlib` for non-standard layouts.
+
+## Read-only checkpoint check
+
+Run `ARTIN_BUILD_ROOT=/path/to/staged-workspace python3 scripts/replay_local.py --check-only` from the repository root. This checks the five default roots, 1,102 source and dependency stamps, output presence, saved axiom reports (including `ArtinFormalVerification`, `ArtinTwo.FromERH`, `ArtinTwo`, `ArtinAllBases`, and `ArtinAllBases.Examples`), and previous replay records. It exits with an error on a missing checkpoint or a nonempty failure log without calling the compiler or checker.
+
 ## Commands
 
 From the staged source directory:

@@ -1,5 +1,6 @@
 .lake/
 lake-packages/
+/formalization/mathlib_src/
 build/
 logs/
 *.olean
