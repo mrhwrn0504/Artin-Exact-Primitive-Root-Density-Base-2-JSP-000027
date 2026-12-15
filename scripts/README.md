@@ -20,7 +20,7 @@ python3 scripts/build_proofs.py ArtinTwo --threads 3
 ARTIN_REPLAY_JOBS=2 python3 scripts/replay_local.py ArtinTwo
 ```
 
-The first command compiles the selected dependency closure in dependency order. The second checks source stamps, scans recorded reports for `sorry` and unexpected axioms, then replays each module with `leanchecker`.
+The first command compiles the selected dependency closure in dependency order. The second checks source stamps, scans recorded reports for `sorry` and unexpected axioms, then replays each module with `leanchecker`. To audit that the staged Mathlib and Lake package Lean sources match their pinned Git commits, run `python3 scripts/audit_lean_sources.py --root /path/to/mathlib`; this check uses GitHub's recursive tree API.
 
 `ARTIN_REPLAY_JOBS` controls the number of independent `leanchecker` processes. The replay script first validates the full dependency closure and its exact source stamps, then records each pass in `logs/kernel-replay-passed.tsv` with its dependency digest. A rerun skips only source-matched passes. Failures are recorded in `logs/kernel-replay-failures.log`. Use a modest worker count appropriate for available memory.
 
