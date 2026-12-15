@@ -10,4 +10,4 @@ Compile with Tectonic (XeTeX engine), or XeLaTeX:
 tectonic -r 2 -k -o . main.tex
 ```
 
-The manuscript uses the standard `ctexart` class; the current PDF has eleven A4 pages. arXiv does not require a dedicated mathematical-paper template. Before submission, finish the formal verification, update the replay checkpoint, check citations, and inspect the generated PDF.
+The manuscript uses the standard `ctexart` class; the current PDF has eleven A4 pages and reflects the earlier `935 / 1,102` replay checkpoint snapshot (no local Tectonic/XeLaTeX engine is installed on the host to regenerate the PDF). For the completed `1,102 / 1,102` kernel replay, standalone `scripts/statement_audit.lean` verification, and standard `Lake` manifest reproduction status, see [../README.md](../README.md) and [../docs/BUILD_STATUS.md](../docs/BUILD_STATUS.md). Before arXiv submission, update the checkpoint in `main.tex`, check citations, and inspect the regenerated PDF.
