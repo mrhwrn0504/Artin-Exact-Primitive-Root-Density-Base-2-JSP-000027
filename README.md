@@ -20,7 +20,7 @@ where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo
 - `docs/BUILD_STATUS.md` — dated local build and verification status.
 - `docs/PROVENANCE.md` — source, revision, and attribution notes.
 - `scripts/` — dependency-ordered build and kernel-replay helpers.
-- `paper/main.tex` and `paper/main.pdf` — bilingual LaTeX draft and its compiled reading copy; neither claims the theorem is complete.
+- `paper/main.tex` and `paper/main.pdf` — bilingual LaTeX manuscript and compiled reading copy.
 
 The source tree is unpacked from the pinned snapshot. Generated build outputs, Mathlib checkout/cache files, and machine-specific logs are excluded. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
 
@@ -38,6 +38,6 @@ The project pins Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f116
 
 ## Scope and attribution
 
-The original target is the **exact density** statement at base 2; the repository also contains an all-admissible-integer-base extension. Both targets compiled, and the 1,102-module combined dependency replay passed. The paper remains a draft, and the official JSP review has not begun. This project is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
+The original target is the **exact density** statement at base 2; the repository also contains an all-admissible-integer-base extension. Both targets compiled, and the 1,102-module combined dependency replay passed. Independent mathematical peer review and the official JSP review remain pending. This project is separate from the infinitude-form submission linked in [TheJustinSunPrize/awards PR #4970](https://github.com/TheJustinSunPrize/awards/pull/4970). No authorship or verification status from that submission is claimed here.
 
 The archive contains upstream OAI Lean sources and adapted project sources. Source-file notices and applicable upstream licenses remain in force. This repository does not assert a single license over all included material.

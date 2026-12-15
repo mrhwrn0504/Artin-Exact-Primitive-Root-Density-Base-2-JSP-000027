@@ -16,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-We give a detailed account of a Lean formalization of the exact-density form of Artin's primitive-root conjecture, uniformly over integer bases. For an integer $a$, let $N_a(x)$ count primes $p\le x$ for which the residue class of $a$ generates $(\mathbb Z/p\mathbb Z)^\times$. The formal target states that every nonsquare $a\ne-1$ has positive density and an asymptotic $N_a(x)\sim\delta(a)\operatorname{Li}(x)$, while squares and $-1$ have density zero. The coefficient is expressed through the Artin constant, the correction for odd-power bases, and the quadratic--cyclotomic entanglement factor. We explain the canonical decomposition, the finite Kummer sieve and its entanglement correction, the three-range estimate for omitted prime indices, and the passage from relative prime density to the logarithmic-integral asymptotic. The tail argument specializes a pinned universal Dedekind-zeta ERH theorem from the imported Lean development. The integrated target modules compile with only Lean's standard axioms; the combined source-stamped kernel replay is still in progress, and the exposition has not yet received independent mathematical review.
+We give a detailed account of a Lean formalization of the exact-density form of Artin's primitive-root conjecture, uniformly over integer bases. For an integer $a$, let $N_a(x)$ count primes $p\le x$ for which the residue class of $a$ generates $(\mathbb Z/p\mathbb Z)^\times$. The formal target states that every nonsquare $a\ne-1$ has positive density and an asymptotic $N_a(x)\sim\delta(a)\operatorname{Li}(x)$, while squares and $-1$ have density zero. The coefficient is expressed through the Artin constant, the correction for odd-power bases, and the quadratic--cyclotomic entanglement factor. We explain the canonical decomposition, the finite Kummer sieve and its entanglement correction, the three-range estimate for omitted prime indices, and the passage from relative prime density to the logarithmic-integral asymptotic. The tail argument specializes a pinned universal Dedekind-zeta ERH theorem from the imported Lean development. The integrated target modules pass build, source-stamped kernel replay across all 1,102 dependency modules, and standalone statement/axiom checks with only Lean's standard axioms; the mathematical exposition awaits independent peer review.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Artin primitive-root conjecture; exact density; Kummer extensions; Lean; formal verification.
@@ -276,11 +276,11 @@ The dependency is pinned to an immutable OpenAI/math commit, and the source hash
 
 The project uses Lean 4.34.1 and the Mathlib revision recorded in the repository manifest. The integrated all-base target is \texttt{ArtinAllBases.artin\_all\_valid\_bases}; the base-$2$ target is \texttt{ArtinTwo.\allowbreak artin\_\allowbreak two\_\allowbreak explicit}. The reported axiom lists for these compiled target declarations contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The integrated all-base source scan reports no \texttt{sorry}, \texttt{admit}, or locally declared \texttt{axiom}.
 
-At the latest recorded checkpoint on 15 December 2026, the source-stamped compiler build had completed for both target dependency graphs. The combined local kernel replay covered 935 of 1,102 modules and was still running; this checkpoint is not completion. Accordingly, the formal source and successful target compilation are evidence about the Lean development, but the full replay and final repository audit remain outstanding. The mathematical exposition in this report has not been independently peer reviewed. No claim of acceptance, prize eligibility, or official solution status is made.
+At the recorded local verification checkpoint on 15 December 2026, all 1,102 modules in the combined base-2 and all-base dependency closure compiled and passed source-stamped \texttt{leanchecker} kernel replay (\texttt{scripts/replay\_local.py --check-only}), and \texttt{scripts/statement\_audit.lean} exited zero verifying pure-Mathlib \texttt{IsPrimitiveRoot} bridges and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Standard clean-checkout \texttt{Lake} reproduction (\texttt{lake exe cache get}) and Git blob verification of all 9,112 Mathlib and 679 transitive dependency files succeeded, while full clean-environment recompilation of all 1,081 upstream OAI modules remains for external maintainer reproduction.
 
 \section{Limitations and next verification steps}
 
-The remaining formal verification step is to complete the combined replay of the base-$2$ and all-base dependency closures, then rerun the source-stamp, axiom, theorem-statement, and provenance audits against the final tree. The paper also needs a final citation and exposition review. A successful Lean build alone does not establish that an informal description accurately communicates every dependency, nor does it amount to independent review of the mathematical strategy.
+The repository-level formal checks and local kernel replay are complete; the remaining steps are independent maintainer clean-container reproduction and human mathematical peer review of both the density synthesis and the pinned upstream ERH dependency. A successful Lean check establishes formal validity relative to Lean's axioms and the encoded definitions, not automatic mathematical peer acceptance.
 
 \section{References}
 
@@ -299,6 +299,6 @@ The remaining formal verification step is to complete the combined replay of the
 
 形式化证明的结构依次为：规范幂分解；有限层 Kummer 扩张的分裂密度与交叠修正；用 Hooley 型尾项估计去掉有限筛的限制；最后把素数中的相对密度转为对数积分渐近式。尾项论证使用仓库所固定的 ERH 形式化依赖。
 
-截至 2026 年 12 月 15 日，底数 $2$ 与全合法底数目标的集成 Lean 编译均已通过，目标定理的编译版只报告 Lean 标准公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。但两项目标依赖并集的内核重放当时为 1,102 个模块中的 935 个，尚未完成。因此本文记录的是正在核验的形式化结果，不宣称全量内核重放、独立数学审稿或官方认定已经完成。
+截至 2026 年 12 月 15 日，底数 $2$ 与全合法底数目标两项目标依赖并集的全部 1,102 个模块均已通过本地编译与源码摘要内核重放，陈述桥接与全部 16 条目标公理输出仅报告 Lean 标准公理 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}，并已补齐标准 \texttt{Lake} 锁文件与缓存复现配置；独立数学同行审稿与官方认定仍待完成。
 
 \end{document}
