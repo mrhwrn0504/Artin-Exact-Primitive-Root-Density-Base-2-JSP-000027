@@ -1283,6 +1283,7 @@ private theorem summable_dualLatticePoint_gaussian
     (L:Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] [Fintype ι]
     (b:Basis ι ℤ L) {a:ℝ} (ha:0 < a) :
     Summable (fun n:ι → ℤ ↦ latticeGaussian (Real.pi ^ 2 / a) (dualLatticePoint L b n)) := by
+  classical
   have hp:0 < Real.pi ^ 2 / a := div_pos (sq_pos_of_pos Real.pi_pos) ha
   have hs := (Equiv.summable_iff (e := (dualLatticeBasis L b).equivFun.toEquiv.symm)).mpr
       (summable_latticeGaussian (dualLattice L) hp)
@@ -2536,11 +2537,13 @@ theorem tsum_fractionalIdeal_mul_unit
    (∑' x:↥(I:Submodule (𝓞 K) K), f ((algebraMap (𝓞 K) K (u:𝓞 K)) * (x:K))) =
      ∑' x:↥(I:Submodule (𝓞 K) K), f (x:K) := by
 
- let e:↥(I:Submodule (𝓞 K) K) ≃ ↥(I:Submodule (𝓞 K) K) := { toFun := fun x =>
+ let e:↥(I:Submodule (𝓞 K) K) ≃ ↥(I:Submodule (𝓞 K) K) :=
+   { toFun := fun x =>
        ⟨algebraMap (𝓞 K) K (u:𝓞 K) * (x:K), by
          rw [← Algebra.smul_def]
          exact Submodule.smul_mem _ _ x.2⟩
-     invFun := fun x => ⟨algebraMap (𝓞 K) K ((u⁻¹:(𝓞 K)ˣ):𝓞 K) * (x:K), by
+     invFun := fun x =>
+       ⟨algebraMap (𝓞 K) K ((u⁻¹:(𝓞 K)ˣ):𝓞 K) * (x:K), by
          rw [← Algebra.smul_def]
          exact Submodule.smul_mem _ _ x.2⟩
      left_inv := fun x => by
@@ -2915,6 +2918,37 @@ theorem surjective_idealElementDecompositionMap
      ((↑((fundamentalUnitForShift z)⁻¹):𝓞 K) * (↑((ζ:(𝓞 K)ˣ)⁻¹):𝓞 K) * ((ζ:(𝓞 K)ˣ):𝓞 K) *
          (fundamentalUnitForShift z:𝓞 K)) * x := by ring
    _ = x := by simp
+
+open Classical in
+theorem injective_idealElementDecompositionMap (J:(Ideal (𝓞 K))⁰) :
+    Function.Injective (idealElementDecompositionMap K J) := by
+  rintro ⟨a, z⟩ ⟨a', z'⟩ h
+  have hval := congrArg (fun t:nonzeroIdealElement K J ↦ (t:𝓞 K)) h
+  change ((fundamentalUnitForShift z)⁻¹:(𝓞 K)ˣ) * idealSetInteger K J a =
+    ((fundamentalUnitForShift z')⁻¹:(𝓞 K)ˣ) * idealSetInteger K J a' at hval
+  let v:(𝓞 K)ˣ := fundamentalUnitForShift z' * (fundamentalUnitForShift z)⁻¹
+  have haeq : (v:𝓞 K) * idealSetInteger K J a = idealSetInteger K J a' := by
+    calc (v:𝓞 K) * idealSetInteger K J a
+        = (fundamentalUnitForShift z':𝓞 K) * (((fundamentalUnitForShift z)⁻¹:(𝓞 K)ˣ) *
+            idealSetInteger K J a) := by simp only [v, Units.val_mul]; ring
+      _ = (fundamentalUnitForShift z':𝓞 K) * (((fundamentalUnitForShift z')⁻¹:(𝓞 K)ˣ) *
+            idealSetInteger K J a') := congrArg _ hval
+      _ = idealSetInteger K J a' := by simp
+  have haembed : mixedEmbedding K ((idealSetInteger K J a:𝓞 K):K) = (a:mixedSpace K) := by
+    rw [idealSetInteger, mixedEmbedding_preimageOfMemIntegerSet, idealSetEquiv_apply]
+  have haembed' : mixedEmbedding K ((idealSetInteger K J a':𝓞 K):K) = (a':mixedSpace K) := by
+    rw [idealSetInteger, mixedEmbedding_preimageOfMemIntegerSet, idealSetEquiv_apply]
+  have hsmul:v • (a:mixedSpace K) = (a':mixedSpace K) := by rw [unitSMul_smul]; grind
+  have hv:v ∈ torsion K := (unit_smul_mem_iff_mem_torsion a.prop.1 v).mp (hsmul ▸ a'.prop.1)
+  have hvshift : v = fundamentalUnitForShift (z' + -z) := by
+    rw [fundamentalUnitForShift_add, fundamentalUnitForShift_neg]
+  have hp : ((⟨v, hv⟩:torsion K), (0:unitShiftIndex K)) = (1, z' + -z) := by
+    apply (unitDecompositionEquiv K).injective; simp_all
+  have:z' = z := by grind
+  subst z'
+  apply Prod.ext
+  · exact idealSetInteger_injective K J (mul_left_cancel₀ (Units.ne_zero _) hval)
+  · simp
 
 open Classical in
 
@@ -5885,7 +5919,7 @@ private theorem periodicCubeIntegral_of_equiv {ι:Type*} [Fintype ι]
     (hperiodic:∀ (z:ι → ℤ) (u:ι → ℝ), f (u + fun i => (z i:ℝ)) = f u)
     (e:(ι → ℝ) ≃ᵐ (ι → ℝ))
     (he:MeasurePreserving e volume volume)
-    (heinv:QuasiMeasurePreserving e.symm volume volume)
+    (heinv:Measure.QuasiMeasurePreserving e.symm volume volume)
     (σ:Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)) ≃
        Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)))
     (heq:∀ (g:Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι))) (x:ι → ℝ), e (g +ᵥ x) = σ g +ᵥ e x) :
@@ -5928,8 +5962,10 @@ theorem periodicCubeIntegral_negation {ι:Type*} [Fintype ι]
       ∫ u in Set.univ.pi (fun _:ι => Set.Ico (0:ℝ) 1), f u :=
   periodicCubeIntegral_of_equiv f hperiodic (MeasurableEquiv.neg (ι → ℝ))
     (Measure.measurePreserving_neg volume)
-    (Measure.measurePreserving_neg volume).quasiMeasurePreserving
-    (Equiv.neg _) (fun g x => by change -(-(g:ι → ℝ) + x) = (g:ι → ℝ) + -x; simp [add_comm])
+    (Measure.measurePreserving_neg (volume : Measure (ι → ℝ))).quasiMeasurePreserving
+    (Equiv.neg _) (fun g x => by
+      change -((g:ι → ℝ) + x) = -(g:ι → ℝ) + -x
+      simp [add_comm, add_left_comm])
 
 end DedekindZetaZeroFree.Hecke
 
@@ -8404,8 +8440,10 @@ open Finset Real Nat Aux BoundingSieve
 namespace SelbergSieve
 variable (s:BoundingSieve)
 section UpperBoundSieve
-structure UpperBoundSieve where mk :: μPlus:ℕ → ℝ
- hμPlus:IsUpperMoebius μPlus
+structure UpperBoundSieve where
+  mk ::
+  μPlus:ℕ → ℝ
+  hμPlus:IsUpperMoebius μPlus
 instance ubToμPlus:CoeFun UpperBoundSieve fun _ => ℕ → ℝ where coe ub := ub.μPlus
 end UpperBoundSieve
 section SieveLemmas
