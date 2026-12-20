@@ -19,14 +19,14 @@ where \(N_2(x)\) counts primes \(p\le x\) for which 2 is a primitive root modulo
 - `docs/MODULE_MAP.md` — proof-chain map for the local Artin modules.
 - `docs/BUILD_STATUS.md` — dated local build and verification status.
 - `docs/PROVENANCE.md` — source, revision, and attribution notes.
-- `scripts/` — dependency-ordered build and kernel-replay helpers.
+- `scripts/` — pure Lean 4 build, kernel-replay, source-audit, and statement-audit helpers (`ArtinTools/`, `build_proofs.lean`, `replay_local.lean`, `audit_lean_sources.lean`, `statement_audit.lean`).
 - `paper/main.tex` and `paper/main.pdf` — bilingual LaTeX manuscript and compiled reading copy.
 
 The source tree is unpacked from the pinned snapshot. Generated build outputs, Mathlib checkout/cache files, and machine-specific logs are excluded. The local modules are grouped under `ArtinTwo/`; upstream ERH modules retain their `OAI/` namespace.
 
 ## Current verification status
 
-The 1,102-module combined dependency closure passed source-stamped kernel replay (`scripts/replay_local.py --check-only`), and all target theorems list only the three standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). A clean-checkout `Lake` reproduction path using the pinned Git Mathlib manifest and `lake exe cache get` has also been configured and tested; remaining details are maintained in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md).
+The 1,102-module combined dependency closure passed source-stamped kernel replay (`lake exe replay_local -- --check-only`), and all target theorems list only the three standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). A clean-checkout `Lake` reproduction path using the pinned Git Mathlib manifest and `lake exe cache get` has also been configured and tested; remaining details are maintained in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md).
 
 See [the provenance notes](docs/PROVENANCE.md) for upstream source pins, attribution, and the scope of external ERH checks.
 

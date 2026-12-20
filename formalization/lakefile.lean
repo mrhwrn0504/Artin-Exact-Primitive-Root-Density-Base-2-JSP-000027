@@ -14,3 +14,19 @@ lean_lib OAI where
 @[default_target] lean_lib ArtinTwo
 
 @[default_target] lean_lib ArtinAllBases
+
+lean_lib ArtinTools where
+  srcDir := "../scripts"
+  globs := #[Glob.submodules `ArtinTools]
+
+lean_exe audit_lean_sources where
+  srcDir := "../scripts"
+  root := `audit_lean_sources
+
+lean_exe build_proofs where
+  srcDir := "../scripts"
+  root := `build_proofs
+
+lean_exe replay_local where
+  srcDir := "../scripts"
+  root := `replay_local
