@@ -1277,13 +1277,13 @@ theorem exp_fourierGaussian_eq_latticeGaussian
  push_cast
  grind
 
+open Classical in
 private theorem summable_dualLatticePoint_gaussian
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     (L:Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] [Fintype ι]
     (b:Basis ι ℤ L) {a:ℝ} (ha:0 < a) :
     Summable (fun n:ι → ℤ ↦ latticeGaussian (Real.pi ^ 2 / a) (dualLatticePoint L b n)) := by
-  classical
   have hp:0 < Real.pi ^ 2 / a := div_pos (sq_pos_of_pos Real.pi_pos) ha
   have hs := (Equiv.summable_iff (e := (dualLatticeBasis L b).equivFun.toEquiv.symm)).mpr
       (summable_latticeGaussian (dualLattice L) hp)
@@ -5922,7 +5922,7 @@ private theorem periodicCubeIntegral_of_equiv {ι:Type*} [Fintype ι]
     (heinv:Measure.QuasiMeasurePreserving e.symm volume volume)
     (σ:Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)) ≃
        Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)))
-    (heq:∀ (g:Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι))) (x:ι → ℝ), e (g +ᵥ x) = σ g +ᵥ e x) :
+    (heq:∀ (g:Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι))) (x:ι → ℝ), e (σ g +ᵥ x) = g +ᵥ e x) :
     (∫ u in Set.univ.pi (fun _:ι => Set.Ico (0:ℝ) 1), f (e u)) =
       ∫ u in Set.univ.pi (fun _:ι => Set.Ico (0:ℝ) 1), f u := by
   classical
@@ -5964,7 +5964,7 @@ theorem periodicCubeIntegral_negation {ι:Type*} [Fintype ι]
     (Measure.measurePreserving_neg volume)
     (Measure.measurePreserving_neg (volume : Measure (ι → ℝ))).quasiMeasurePreserving
     (Equiv.neg _) (fun g x => by
-      change -((g:ι → ℝ) + x) = -(g:ι → ℝ) + -x
+      change -(-(g:ι → ℝ) + x) = (g:ι → ℝ) + -x
       simp [add_comm, add_left_comm])
 
 end DedekindZetaZeroFree.Hecke
