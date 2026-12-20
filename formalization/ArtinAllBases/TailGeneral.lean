@@ -34,7 +34,7 @@ theorem prime_kummer_degree_of_not_pow {a : ℤ} {q : ℕ} (hq : q.Prime)
       (monic_X_pow_sub_C _ hq.ne_zero)).symm
   have hdiv := minpoly.degree_dvd (Algebra.IsIntegral.isIntegral (R := ℚ) α)
   rw [hmin, natDegree_X_pow_sub_C] at hdiv
-  change q ∣ TailArtin.kummerDegree a q at hdiv
+  change q ∣ Artin.kummerDegree a q at hdiv
   rw [hab] at hdiv
   have hd := (hq.dvd_mul.mp hdiv).resolve_left (by
     intro e
@@ -45,6 +45,7 @@ theorem prime_kummer_degree_of_not_pow {a : ℤ} {q : ℕ} (hq : q.Prime)
     (by rw [hα]; exact intCast_mem _ a)
   have he := le_antisymm hle
     (Nat.le_of_dvd (minpoly.natDegree_pos (isIntegral_root (ζ := ζ) (α := α))) hd)
+  change Artin.kummerDegree a q = _
   rw [hab, he, Nat.mul_comm]
 
 /-- Hooley small-range bound for any prime `q` not dividing the power exponent of `a`. -/

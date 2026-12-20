@@ -8266,7 +8266,7 @@ namespace Elliott
 open NumberField Ideal Filter Polynomial
 open scoped Topology Classical
 
-private theorem idealMangoldt_prime_of_splitting (K : Type*) [Field K] [NumberField K]
+theorem idealMangoldt_prime_of_splitting (K : Type*) [Field K] [NumberField K]
     (p : ℕ) (hp : p.Prime) (S : Prop)
     (hS : ∀ P : (Ideal.span {(p : ℤ)}).primesOver (𝓞 K), S ↔ absNorm P.val = p)
     (hu : ∀ P : (Ideal.span {(p : ℤ)}).primesOver (𝓞 K), P.val.ramificationIdx ℤ = 1) :
