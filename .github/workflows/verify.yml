@@ -1,0 +1,117 @@
+name: Verify Lean Proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalization/**'
+      - 'scripts/**'
+      - '.github/workflows/verify.yml'
+  pull_request:
+    paths:
+      - 'formalization/**'
+      - 'scripts/**'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  oai-cache:
+    name: Build & cache upstream OAI (1,081 modules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.34.1
+        working-directory: formalization
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib prebuilt cache
+        working-directory: formalization
+        run: lake exe cache get
+
+      - name: Restore or build OAI library cache
+        id: cache-oai
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/.lake/build/lib/lean/OAI
+            formalization/.lake/build/ir/OAI
+          key: oai-v4.34.1-${{ hashFiles('formalization/lean-toolchain', 'formalization/lake-manifest.json', 'formalization/erh-deps.json') }}
+
+      - name: Build OAI modules (only on cache miss)
+        if: steps.cache-oai.outputs.cache-hit != 'true'
+        working-directory: formalization
+        run: lake build OAI
+
+  verify:
+    name: Build, audit statements/axioms, and verify sources
+    needs: oai-cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.34.1
+        working-directory: formalization
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib prebuilt cache
+        working-directory: formalization
+        run: lake exe cache get
+
+      - name: Restore OAI library cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            formalization/.lake/build/lib/lean/OAI
+            formalization/.lake/build/ir/OAI
+          key: oai-v4.34.1-${{ hashFiles('formalization/lean-toolchain', 'formalization/lake-manifest.json', 'formalization/erh-deps.json') }}
+          fail-on-cache-miss: true
+
+      - name: Build default targets and Examples
+        working-directory: formalization
+        run: |
+          lake build
+          lake build ArtinAllBases.Examples
+
+      - name: Run standalone statement and axiom audit
+        working-directory: formalization
+        run: |
+          set -o pipefail
+          lake env lean ../scripts/statement_audit.lean | tee statement_audit.log
+          test "$(grep -c 'depends on axioms:' statement_audit.log)" -eq 16
+          if grep -E 'sorryAx|native_decide|ofReduceBool|trustCompiler' statement_audit.log; then
+            echo "Unexpected axiom detected" >&2
+            exit 1
+          fi
+
+      - name: Scan local Lean sources for forbidden constructs
+        run: |
+          if grep -rnE '\b(sorry|admit|native_decide|ofReduceBool|trustCompiler|skipKernelTC|unsafe)\b|^\s*(private\s+|protected\s+)?axiom\b' formalization/ArtinFormalVerification.lean formalization/ArtinTwo.lean formalization/ArtinAllBases.lean formalization/ArtinTwo formalization/ArtinAllBases; then
+            echo "Forbidden Lean construct found in local proof files" >&2
+            exit 1
+          fi
+
+      - name: Audit Mathlib and dependency Lean source blobs (pure Lean)
+        working-directory: formalization
+        run: lake exe audit_lean_sources --root .
+
+      - name: Kernel replay top-level modules with leanchecker
+        working-directory: formalization
+        run: |
+          lake env leanchecker ArtinFormalVerification
+          lake env leanchecker ArtinTwo
+          lake env leanchecker ArtinAllBases
+          lake env leanchecker ArtinAllBases.Examples
