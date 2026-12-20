@@ -110,7 +110,10 @@ jobs:
 
       - name: Kernel replay top-level modules with leanchecker
         working-directory: formalization
+        env:
+          LEAN_NUM_THREADS: "1"
         run: |
+          free -h
           for mod in ArtinFormalVerification ArtinTwo ArtinAllBases ArtinAllBases.Examples; do
             echo "=== leanchecker $mod ($(date -u +%H:%M:%SZ)) ==="
             lake env leanchecker "$mod"
