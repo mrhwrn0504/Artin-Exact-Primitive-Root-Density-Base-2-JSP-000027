@@ -51,7 +51,7 @@ jobs:
       - name: Build OAI modules (only on cache miss)
         if: steps.cache-oai.outputs.cache-hit != 'true'
         working-directory: formalization
-        run: lake build OAI
+        run: lake build +OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
 
   verify:
     name: Build, audit statements/axioms, and verify sources
