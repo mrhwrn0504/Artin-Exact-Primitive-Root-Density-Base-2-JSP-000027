@@ -93,8 +93,7 @@ private theorem half_in_order (hm : Odd m) (hθ : θ ^ m = 1)
     simpa [ρ] using congrArg (fun u : (ZMod 2)[X] => u.coeff i) hz
   obtain ⟨w, hw⟩ := hc
   refine ⟨w, ?_⟩
-  have hev : aeval θ (f %ₘ M) = aeval θ f :=
-    eval₂_modByMonic_eq_self_of_root (minpoly.aeval ℤ θ)
+  have hev : aeval θ (f %ₘ M) = aeval θ f := eval₂_modByMonic_eq_self_of_root (minpoly.aeval ℤ θ)
   rw [← hev, hw]
   simp only [map_mul, eval_int, Int.cast_ofNat]
 
@@ -226,8 +225,7 @@ lemma exists_root (ha : a ≠ 0) (hk : k ≠ 0) : ∃ α : KField a k, α ^ k = 
   obtain ⟨⟨α, hα⟩⟩ := this
   exact ⟨α, (mem_rootSet_iff hk).1 hα⟩
 set_option synthInstance.maxHeartbeats 400000 in
-lemma exists_isPrimitiveRoot (ha : a ≠ 0) (hk : k ≠ 0) :
-    ∃ ζ : KField a k, IsPrimitiveRoot ζ k := by
+lemma exists_isPrimitiveRoot (ha : a ≠ 0) (hk : k ≠ 0) : ∃ ζ : KField a k, IsPrimitiveRoot ζ k := by
   have : NeZero k := ⟨hk⟩
   obtain ⟨α, hα⟩ := exists_root ha hk
   have hα0 : α ≠ 0 := by
@@ -305,8 +303,7 @@ lemma pow_natDegree_minpoly_mem (ha : a ≠ 0) (hk : k ≠ 0) (hζ : IsPrimitive
   have hα0 : α ≠ 0 := by
     rintro rfl; rw [zero_pow hk] at hα; exact ha (by exact_mod_cast hα.symm)
   have hmon : (f.map (algebraMap F (KField a k))).Monic := (minpoly.monic isIntegral_root).map _
-  have hdvd : f ∣ (X ^ k - C (a : ℚ)).map (algebraMap ℚ F) :=
-    minpoly.dvd F α (by simp [hα])
+  have hdvd : f ∣ (X ^ k - C (a : ℚ)).map (algebraMap ℚ F) := minpoly.dvd F α (by simp [hα])
   have hsplitP : ((X ^ k - C (a : ℚ)).map (algebraMap ℚ F)).map (algebraMap F (KField a k))
       |>.Splits := by
     rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq]; exact SplittingField.splits _
@@ -591,8 +588,7 @@ namespace Elliott
 open Polynomial Filter
 open scoped Topology Classical
 def splittingDegree (f : ℚ[X]) := Module.finrank ℚ f.SplittingField
-def primeCount (P : ℕ → Prop) (x : ℝ) : ℝ :=
-  ((Nat.primesBelow ⌈x⌉₊).filter P).card
+def primeCount (P : ℕ → Prop) (x : ℝ) : ℝ := ((Nat.primesBelow ⌈x⌉₊).filter P).card
 
 theorem density_congr {P Q : ℕ → Prop} {B : ℕ}
     (h : ∀ p, p.Prime → B < p → (P p ↔ Q p)) {c : ℝ}
@@ -729,15 +725,12 @@ private theorem relativeDensityDiff {S T R : Set ℕ} {s t : ℝ}
   unfold Set.HasDensity at *
   refine (hS.sub hT).congr' (Eventually.of_forall fun b => ?_)
   dsimp [Set.partialDensity]
-  have hcut : ((S \ T) ∩ R) ∩ Set.Iio b =
-      ((S ∩ R) ∩ Set.Iio b) \ ((T ∩ R) ∩ Set.Iio b) := by
+  have hcut : ((S \ T) ∩ R) ∩ Set.Iio b = ((S ∩ R) ∩ Set.Iio b) \ ((T ∩ R) ∩ Set.Iio b) := by
     ext n
     simp only [mem_inter_iff, Set.mem_sdiff]
     tauto
-  have hsub : (T ∩ R) ∩ Set.Iio b ⊆ (S ∩ R) ∩ Set.Iio b :=
-    fun _ hn => ⟨⟨hTS hn.1.1, hn.1.2⟩, hn.2⟩
-  have hfinite : ((S ∩ R) ∩ Set.Iio b).Finite :=
-    (Set.finite_Iio b).subset Set.inter_subset_right
+  have hsub : (T ∩ R) ∩ Set.Iio b ⊆ (S ∩ R) ∩ Set.Iio b := fun _ hn => ⟨⟨hTS hn.1.1, hn.1.2⟩, hn.2⟩
+  have hfinite : ((S ∩ R) ∩ Set.Iio b).Finite := (Set.finite_Iio b).subset Set.inter_subset_right
   have hcard := Set.ncard_sdiff_add_ncard_of_subset hsub hfinite
   have hreal : ((((S ∩ R) ∩ Set.Iio b) \ ((T ∩ R) ∩ Set.Iio b)).ncard : ℝ) +
       ((((T ∩ R) ∩ Set.Iio b).ncard : ℕ) : ℝ) =
@@ -748,8 +741,7 @@ private theorem relativeDensityDiff {S T R : Set ℕ} {s t : ℝ}
 
 private theorem relativeComplementSieve (R : Set ℕ) (E : Nat.Primes → ℕ → Prop)
     (w : Nat.Primes → ℝ) (P : Finset Nat.Primes) :
-    ∀ (A : Set ℕ) (c : ℝ),
-      (∀ Q ⊆ P, {n ∈ A | ∀ q ∈ Q, E q n}.HasDensity (c * ∏ q ∈ Q, w q) R) →
+    ∀ (A : Set ℕ) (c : ℝ), (∀ Q ⊆ P, {n ∈ A | ∀ q ∈ Q, E q n}.HasDensity (c * ∏ q ∈ Q, w q) R) →
       {n ∈ A | ∀ q ∈ P, ¬ E q n}.HasDensity (c * ∏ q ∈ P, (1 - w q)) R := by
   classical
   induction P using Finset.induction_on with
@@ -763,8 +755,7 @@ private theorem relativeComplementSieve (R : Set ℕ) (E : Nat.Primes → ℕ �
     have hB := ih B (c * w q) (by
       intro Q hQP
       have hqQ : q ∉ Q := fun hq' => hq (hQP hq')
-      have hEq : {n ∈ A | ∀ r ∈ insert q Q, E r n} =
-          {n ∈ B | ∀ r ∈ Q, E r n} := by
+      have hEq : {n ∈ A | ∀ r ∈ insert q Q, E r n} = {n ∈ B | ∀ r ∈ Q, E r n} := by
         ext n
         simp only [B, Set.mem_ofPred_eq, Finset.forall_mem_insert]
         tauto
@@ -805,8 +796,7 @@ variable {α : Type*} [Zero α]
 theorem support_id : support (id : α → α) = {0}ᶜ := by
   ext; simp
 
-theorem support_id' {α : Type*} [Zero α] : support (fun x : α ↦ x) = {0}ᶜ :=
-  support_id
+theorem support_id' {α : Type*} [Zero α] : support (fun x : α ↦ x) = {0}ᶜ := support_id
 
 end Function
 
@@ -934,8 +924,7 @@ lemma deriv_scale {f : CS (n + 1) E} : (f.scale R).deriv = R⁻¹ • f.deriv.sc
     exact ((f.hasDerivAt (R⁻¹ • v)).scomp v
       (by simpa using! (hasDerivAt_id v).const_smul R⁻¹)).deriv
 
-lemma deriv_scale' {f : CS (n + 1) E} :
-    (f.scale R).deriv v = R⁻¹ • f.deriv (R⁻¹ • v) := by
+lemma deriv_scale' {f : CS (n + 1) E} : (f.scale R).deriv v = R⁻¹ • f.deriv (R⁻¹ • v) := by
   rw [deriv_scale, smul_apply]
   by_cases hR : R = 0 <;> simp [hR, scale, funscale]
 
@@ -962,8 +951,7 @@ instance : Coe trunc (CS 2 ℝ) where coe := trunc.toCS
 
 lemma nonneg (g : trunc) (x : ℝ) : 0 ≤ g x := (Set.indicator_nonneg (by simp) x).trans (g.h3 x)
 
-lemma le_one (g : trunc) (x : ℝ) : g x ≤ 1 :=
-  (g.h4 x).trans <| Set.indicator_le_self' (by simp) x
+lemma le_one (g : trunc) (x : ℝ) : g x ≤ 1 := (g.h4 x).trans <| Set.indicator_le_self' (by simp) x
 
 lemma zero (g : trunc) : g =ᶠ[𝓝 0] 1 := by
   have : Set.Icc (-1) 1 ∈ 𝓝 (0 : ℝ) := by apply Icc_mem_nhds <;> linarith
@@ -979,8 +967,7 @@ instance : CoeFun (W1 n E) (fun _ => ℝ → E) where coe := W1.toFun
 
 lemma continuous (f : W1 n E) : Continuous f := f.smooth.continuous
 
-lemma differentiable (f : W1 (n + 1) E) : Differentiable ℝ f :=
-  f.smooth.differentiable (by simp)
+lemma differentiable (f : W1 (n + 1) E) : Differentiable ℝ f := f.smooth.differentiable (by simp)
 
 lemma iteratedDeriv_sub {f g : ℝ → E} (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) :
     iteratedDeriv n (f - g) = iteratedDeriv n f - iteratedDeriv n g := by
@@ -1030,11 +1017,9 @@ namespace W21
 
 variable {f : W21}
 
-noncomputable def norm (f : ℝ → ℂ) : ℝ :=
-    (∫ v, ‖f v‖) + (4 * π ^ 2)⁻¹ * (∫ v, ‖deriv (deriv f) v‖)
+noncomputable def norm (f : ℝ → ℂ) : ℝ := (∫ v, ‖f v‖) + (4 * π ^ 2)⁻¹ * (∫ v, ‖deriv (deriv f) v‖)
 
-lemma norm_nonneg {f : ℝ → ℂ} : 0 ≤ norm f :=
-  add_nonneg (integral_nonneg (fun t => by simp))
+lemma norm_nonneg {f : ℝ → ℂ} : 0 ≤ norm f := add_nonneg (integral_nonneg (fun t => by simp))
     (mul_nonneg (by positivity) (integral_nonneg (fun t => by simp)))
 
 noncomputable instance : Norm W21 where norm := norm ∘ W1.toFun
@@ -1245,8 +1230,7 @@ noncomputable def e (u : ℝ) : ℝ →ᵇ ℂ where
 
 end lemmas
 
-theorem fourierIntegral_self_add_deriv_deriv (f : W21) (u : ℝ) :
-    (1 + u ^ 2) * 𝓕 (f : ℝ → ℂ) u =
+theorem fourierIntegral_self_add_deriv_deriv (f : W21) (u : ℝ) : (1 + u ^ 2) * 𝓕 (f : ℝ → ℂ) u =
       𝓕 (fun u : ℝ => (f u - (1 / (4 * π ^ 2)) * deriv^[2] f u : ℂ)) u := by
   have l1 : Integrable (fun x => (((π : ℂ) ^ 2)⁻¹ * 4⁻¹) * deriv (deriv f) x) := by
     apply Integrable.const_mul ; simpa [iteratedDeriv_succ] using f.integrable le_rfl
@@ -1300,8 +1284,7 @@ lemma smooth_urysohn_support_Ioo {a b c d : ℝ} (h1 : a < b) (h3 : c < d) :
   · ext x
     simp only [Function.mem_support, ne_eq, mem_Ioo, ← hΨ0, not_or, not_le]
 
-lemma SmoothExistence :
-    ∃ (ν : ℝ → ℝ), (ContDiff ℝ ∞ ν) ∧ (∀ x, 0 ≤ ν x) ∧
+lemma SmoothExistence : ∃ (ν : ℝ → ℝ), (ContDiff ℝ ∞ ν) ∧ (∀ x, 0 ≤ ν x) ∧
     ν.support ⊆ Icc (1 / 2) 2 ∧ ∫ x in Ici 0, ν x / x = 1 := by
   suffices h : ∃ (ν : ℝ → ℝ), (ContDiff ℝ ∞ ν) ∧ (∀ x, 0 ≤ ν x) ∧
       ν.support ⊆ Set.Icc (1 / 2) 2 ∧ 0 < ∫ x in Set.Ici 0, ν x / x by
@@ -1373,8 +1356,7 @@ def nterm (f : ℕ → ℂ) (σ' : ℝ) (n : ℕ) : ℝ := if n = 0 then 0 else 
 lemma nterm_eq_norm_term {f : ℕ → ℂ} : nterm f σ' n = ‖term f σ' n‖ := by
   by_cases h : n = 0 <;> simp [nterm, term, h]
 
-theorem norm_term_eq_nterm_re (s : ℂ) :
-    ‖term f s n‖ = nterm f (s.re) n := by
+theorem norm_term_eq_nterm_re (s : ℂ) : ‖term f s n‖ = nterm f (s.re) n := by
   simp only [nterm, term, apply_ite (‖·‖), norm_zero, norm_div]
   apply ite_congr rfl (fun _ ↦ rfl)
   intro h
@@ -1575,8 +1557,7 @@ lemma decay_bounds_key (f : W21) (u : ℝ) : ‖𝓕 (f : ℝ → ℂ) u‖ ≤ 
   rw [norm_neg, F_mul, norm_mul, W21.norm]
   gcongr <;> apply VectorFourier.norm_fourierIntegral_le_integral_norm
 
-lemma decay_bounds_cor (ψ : W21) :
-    ∃ C : ℝ, ∀ u, ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ C / (1 + u ^ 2) := by
+lemma decay_bounds_cor (ψ : W21) : ∃ C : ℝ, ∀ u, ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ C / (1 + u ^ 2) := by
   simpa only [div_eq_mul_inv] using ⟨_, decay_bounds_key ψ⟩
 
 lemma continuous_FourierIntegral (ψ : W21) : Continuous (𝓕 (ψ : ℝ → ℂ)) :=
@@ -1584,8 +1565,7 @@ lemma continuous_FourierIntegral (ψ : W21) : Continuous (𝓕 (ψ : ℝ → ℂ
     (by simp only [innerₗ_apply_apply, RCLike.inner_apply', conj_trivial, continuous_mul])
     ψ.hf
 
-lemma W21.integrable_fourier (ψ : W21) (hc : c ≠ 0) :
-    Integrable fun u ↦ 𝓕 (ψ : ℝ → ℂ) (u / c) := by
+lemma W21.integrable_fourier (ψ : W21) (hc : c ≠ 0) : Integrable fun u ↦ 𝓕 (ψ : ℝ → ℂ) (u / c) := by
   have l1 (C) : Integrable (fun u ↦ C / (1 + (u / c) ^ 2)) volume := by
     simpa using! (integrable_inv_one_add_sq.comp_div hc).const_mul C
   have l2 : AEStronglyMeasurable (fun u ↦ 𝓕 (ψ : ℝ → ℂ) (u / c)) volume := by
@@ -1667,8 +1647,7 @@ def shift (u : α → E) (n : α) : E := u (n + 1)
 
 @[simp] lemma cumsum_zero [AddCommMonoid E] {u : ℕ → E} : cumsum u 0 = 0 := by simp [cumsum]
 
-lemma cumsum_succ [AddCommMonoid E] {u : ℕ → E} (n : ℕ) :
-    cumsum u (n + 1) = cumsum u n + u n := by
+lemma cumsum_succ [AddCommMonoid E] {u : ℕ → E} (n : ℕ) : cumsum u (n + 1) = cumsum u n + u n := by
   simp [cumsum, Finset.sum_range_succ]
 
 @[simp] lemma nabla_cumsum [AddCommGroup E] {u : ℕ → E} : nabla (cumsum u) = u := by
@@ -1749,8 +1728,7 @@ lemma BoundedAtFilter.add_const {u : ℕ → ℝ} {c : ℝ} :
 
 lemma BoundedAtFilter.comp_add {u : ℕ → ℝ} {N : ℕ} :
     BoundedAtFilter atTop (fun n => u (n + N)) ↔ BoundedAtFilter atTop u := by
-  simp only [BoundedAtFilter, isBigO_iff, norm_eq_abs, Pi.one_apply,
-    eventually_atTop]
+  simp only [BoundedAtFilter, isBigO_iff, norm_eq_abs, Pi.one_apply, eventually_atTop]
   constructor <;> intro ⟨C, n₀, h⟩ <;> use C
   · refine ⟨n₀ + N, fun n hn => ?_⟩
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (m := N) (n := n) (by grind)
@@ -1943,13 +1921,11 @@ lemma nnabla_bound_aux2 (a : ℝ) {b : ℝ} (hb : 0 < b) :
     ∀ᶠ x in atTop, 0 < x * (a + Real.log (x / b) ^ 2) :=
   (nnabla_bound_aux1 a hb).eventually (eventually_gt_atTop 0)
 
-lemma Real.log_eventually_gt_atTop (a : ℝ) :
-    ∀ᶠ x in atTop, a < Real.log x :=
+lemma Real.log_eventually_gt_atTop (a : ℝ) : ∀ᶠ x in atTop, a < Real.log x :=
   Real.tendsto_log_atTop.eventually (eventually_gt_atTop a)
 
 /-- Should this be a gcongr lemma? -/
-theorem norm_lt_norm_of_nonneg (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) :
-    ‖x‖ ≤ ‖y‖ := by
+theorem norm_lt_norm_of_nonneg (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) : ‖x‖ ≤ ‖y‖ := by
   simp_rw [Real.norm_eq_abs]
   apply abs_le_abs hxy
   linarith
@@ -2027,8 +2003,7 @@ lemma limiting_fourier_lim1_aux (hcheby : cheby f) (hx : 0 < x) (C : ℝ) (hC : 
 
   have l1 : shift (cumsum (‖f ·‖)) =O[atTop] (fun n : ℕ => (↑(n + 1) : ℝ)) :=
     hcheby.comp_tendsto <| tendsto_add_atTop_nat 1
-  have l2 : shift (cumsum (‖f ·‖)) =O[atTop] (fun n => (n : ℝ)) :=
-    l1.trans
+  have l2 : shift (cumsum (‖f ·‖)) =O[atTop] (fun n => (n : ℝ)) := l1.trans
       (by simpa using (isBigO_refl _ _).add <| isBigO_iff.mpr ⟨1, by simpa using ⟨1, by tauto⟩⟩)
   have l5 : BoundedAtFilter atTop (fun n : ℕ => C / (1 + (Real.log (↑n / x) / (2 * π)) ^ 2)) := by
     simp only [BoundedAtFilter]
@@ -2074,8 +2049,7 @@ lemma limiting_fourier_lim1_aux (hcheby : cheby f) (hx : 0 < x) (C : ℝ) (hC : 
       grind
     field_simp
 
-theorem limiting_fourier_lim1 (hcheby : cheby f) (ψ : W21) (hx : 0 < x) :
-    Tendsto (fun σ' : ℝ ↦
+theorem limiting_fourier_lim1 (hcheby : cheby f) (ψ : W21) (hx : 0 < x) : Tendsto (fun σ' : ℝ ↦
         ∑' n, term f σ' n * 𝓕 (ψ : ℝ → ℂ) (1 / (2 * π) * Real.log (n / x))) (𝓝[>] 1)
       (𝓝 (∑' n, f n / n * 𝓕 (ψ : ℝ → ℂ) (1 / (2 * π) * Real.log (n / x)))) := by
 
@@ -3336,8 +3310,7 @@ theorem continuation_of_summatory_bound (b : ℕ → ℂ) {r : ℝ} (hr : 0 ≤ 
     ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G {s | r < s.re} ∧
       ∀ s : ℂ, r < s.re → LSeriesSummable b s → G s = LSeries b s := by
   let B := summatory b
-  have htop : B =O[atTop] (fun t : ℝ ↦ t ^ r) :=
-    (hB.comp_tendsto tendsto_nat_floor_atTop).trans
+  have htop : B =O[atTop] (fun t : ℝ ↦ t ^ r) := (hB.comp_tendsto tendsto_nat_floor_atTop).trans
       (isEquivalent_nat_floor.isBigO.rpow hr (eventually_ge_atTop 0))
   have hloc : LocallyIntegrableOn B (Set.Ioi 0) := by
     have hc : LocallyIntegrableOn (fun _ : ℝ ↦ (1 : ℂ)) (Set.Ici 0) :=
@@ -3391,8 +3364,7 @@ theorem dedekind_summable (K : Type*) [Field K] [NumberField K] {s : ℂ} (hs : 
       Finset.sum_Ioc_add_eq_sum_Icc (n.zero_le),
       ← Finset.card_preimage_eq_sum_card_image_eq (fun k _ ↦ finite_setOfPred_absNorm_eq k)]
     simp [Set.coe_eq_subtype]
-  have hh : LSeriesSummable (fun n ↦ (a n : ℂ)) s :=
-    LSeriesSummable_of_sum_norm_bigO_and_nonneg
+  have hh : LSeriesSummable (fun n ↦ (a n : ℂ)) s := LSeriesSummable_of_sum_norm_bigO_and_nonneg
       (isBigO_atTop_natCast_rpow_of_tendsto_div_rpow (by simpa using hlim))
       (fun _ ↦ Nat.cast_nonneg _) zero_le_one hs
   simpa [a] using hh
@@ -3450,8 +3422,7 @@ theorem euler_product_norm_ge_one {ι : Type*} (a : ι → ℝ) (z : ι → ℂ)
     (hs₀ : Summable (fun i ↦ -log (1 - (a i : ℂ))))
     (hs₁ : Summable (fun i ↦ -log (1 - (a i : ℂ) * z i)))
     (hs₂ : Summable (fun i ↦ -log (1 - (a i : ℂ) * z i ^ 2))) :
-    1 ≤ ‖exp (∑' i, -log (1 - (a i : ℂ))) ^ 3 *
-      exp (∑' i, -log (1 - (a i : ℂ) * z i)) ^ 4 *
+    1 ≤ ‖exp (∑' i, -log (1 - (a i : ℂ))) ^ 3 * exp (∑' i, -log (1 - (a i : ℂ) * z i)) ^ 4 *
       exp (∑' i, -log (1 - (a i : ℂ) * z i ^ 2))‖ := by
   have h₀ := (hasSum_re hs₀.hasSum).summable.mul_left 3
   have h₁ := (hasSum_re hs₁.hasSum).summable.mul_left 4
@@ -3467,8 +3438,7 @@ The three-factor inequality is the arithmetic input from the Euler product. -/
 theorem boundary_nonvanishing (Z : ℂ → ℂ) (t : ℝ)
     (hpole : (fun x : ℝ ↦ Z (1+x)) =O[𝓝[>] 0] fun x ↦ (1 : ℂ) / x)
     (hd : DifferentiableAt ℂ Z (1 + I*t)) (hc : ContinuousAt Z (1 + 2*I*t))
-    (hprod : ∀ x : ℝ, 0 < x →
-      1 ≤ ‖Z (1+x)^3 * Z (1+x+I*t)^4 * Z (1+x+2*I*t)‖) : Z (1+I*t) ≠ 0 := by
+    (hprod : ∀ x : ℝ, 0 < x → 1 ≤ ‖Z (1+x)^3 * Z (1+x+I*t)^4 * Z (1+x+2*I*t)‖) : Z (1+I*t) ≠ 0 := by
   intro hz
   have hzero : (fun x : ℝ ↦ Z (1+x+I*t)) =O[𝓝[>] 0] fun x ↦ (x : ℂ) := by
     simp_rw [add_comm (1 : ℂ), add_assoc]
@@ -3535,8 +3505,7 @@ lemma idealNormMultiplicity_zero : idealNormMultiplicity L 0 = 0 := by
   exact Or.inl ⟨fun ⟨⟨I, hI⟩, hnorm⟩ ↦ hI (Ideal.absNorm_eq_zero_iff.mp hnorm)⟩
 
 lemma dedekindZeta_eq_tsum_idealNormMultiplicity {s : ℂ} (hs : 1 < s.re) :
-    NumberField.dedekindZeta L s =
-      ∑' n : ℕ, (idealNormMultiplicity L n : ℂ) * (n : ℂ) ^ (-s) := by
+    NumberField.dedekindZeta L s = ∑' n : ℕ, (idealNormMultiplicity L n : ℂ) * (n : ℂ) ^ (-s) := by
   unfold NumberField.dedekindZeta LSeries
   refine tsum_congr fun n ↦ ?_
   unfold LSeries.term
@@ -3577,19 +3546,16 @@ lemma sum_idealNormMultiplicity_isBigO :
       exact ⟨fun h ↦ h.2, fun h ↦
         ⟨Nat.one_le_iff_ne_zero.mpr (mt Ideal.absNorm_eq_zero_iff.mp hI), h⟩⟩] at key
     exact key.symm
-  have h_card_bridge : ∀ n : ℕ,
-      Nat.card {I : NonzeroIdeal L // Ideal.absNorm I.1 ≤ n} =
+  have h_card_bridge : ∀ n : ℕ, Nat.card {I : NonzeroIdeal L // Ideal.absNorm I.1 ≤ n} =
       Nat.card {I : (Ideal (𝓞 L))⁰ // ((Ideal.absNorm I.1 : ℕ) : ℝ) ≤ (n : ℝ)} :=
     fun n ↦ Nat.card_congr
-      { toFun := fun ⟨⟨I, hI⟩, hn⟩ ↦
-          ⟨⟨I, mem_nonZeroDivisors_of_ne_zero hI⟩, by exact_mod_cast hn⟩
+      { toFun := fun ⟨⟨I, hI⟩, hn⟩ ↦ ⟨⟨I, mem_nonZeroDivisors_of_ne_zero hI⟩, by exact_mod_cast hn⟩
         invFun := fun ⟨⟨I, hI⟩, hn⟩ ↦
           ⟨⟨I, mem_nonZeroDivisors_iff_ne_zero.mp hI⟩, by exact_mod_cast hn⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   refine Asymptotics.isBigO_atTop_natCast_rpow_of_tendsto_div_rpow
-    (((NumberField.Ideal.tendsto_norm_le_div_atTop₀ L).comp
-      tendsto_natCast_atTop_atTop).congr' ?_)
+    (((NumberField.Ideal.tendsto_norm_le_div_atTop₀ L).comp tendsto_natCast_atTop_atTop).congr' ?_)
   filter_upwards with n
   simp only [Function.comp_apply, Real.rpow_one]
   rw [← Nat.cast_sum, h_sum_card n, h_card_bridge n]
@@ -3612,8 +3578,7 @@ lemma summable_idealNormMultiplicity_mul_cpow_neg {s : ℂ} (hs : 1 < s.re) :
     · subst hn
       simp [idealNormMultiplicity_zero]
     · simp [Complex.cpow_neg, div_eq_mul_inv]
-  exact (h_term_eq ▸ h_lss :
-    Summable fun n ↦ (idealNormMultiplicity L n : ℂ) * (n : ℂ) ^ (-s)).norm
+  exact (h_term_eq ▸ h_lss : Summable fun n ↦ (idealNormMultiplicity L n : ℂ) * (n : ℂ) ^ (-s)).norm
 
 /- ### Sub-lemmas for `dedekindZeta_eq_tprod_primeIdeal`: the finite Euler-factor identity
 
@@ -3639,8 +3604,7 @@ private noncomputable def insertPiEquiv {ι : Type*} [DecidableEq ι] (a : ι) (
 `insertPiEquiv`. -/
 private lemma prodInsertAttach {ι : Type*} [DecidableEq ι] (g : ι → ℂ) (a : ι) (s : Finset ι)
     (ha : a ∉ s) (e : {i // i ∈ insert a s} → ℕ) :
-    ∏ i ∈ (insert a s).attach, g i.1 ^ e i =
-      g a ^ (insertPiEquiv a s ha e).1 *
+    ∏ i ∈ (insert a s).attach, g i.1 ^ e i = g a ^ (insertPiEquiv a s ha e).1 *
         ∏ i ∈ s.attach, g i.1 ^ (insertPiEquiv a s ha e).2 i := by
   rw [insertPiEquiv_fst]
   conv_rhs => rw [show (∏ i ∈ s.attach, g i.1 ^ (insertPiEquiv a s ha e).2 i)
@@ -3689,8 +3653,7 @@ private lemma finsetGeometricProd_summable_and_hasSum {ι : Type*} (g : ι → �
   | insert a s ha ih =>
     obtain ⟨ihsum, ihhas⟩ := ih
     rw [Finset.prod_insert ha]
-    have hgeo : HasSum (fun n : ℕ ↦ g a ^ n) (1 - g a)⁻¹ :=
-      hasSum_geometric_of_norm_lt_one (hg a)
+    have hgeo : HasSum (fun n : ℕ ↦ g a ^ n) (1 - g a)⁻¹ := hasSum_geometric_of_norm_lt_one (hg a)
     have hgeosum : Summable (fun n : ℕ ↦ ‖g a ^ n‖) := by
       simp_rw [norm_pow]
       exact summable_geometric_of_lt_one (norm_nonneg _) (hg a)
@@ -3745,8 +3708,7 @@ lemma norm_absNorm_cpow_neg_lt_one {s : ℂ} (hs : 1 < s.re)
 /-- The norm of `∏_𝔭 𝔭^{e 𝔭}` factors as `∏_𝔭 (N𝔭)^{e 𝔭}`. -/
 theorem absNorm_prod_pow_of_primeIdeal
     (S : Finset {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}) (e : S → ℕ) :
-    Ideal.absNorm (∏ 𝔭 ∈ S.attach, 𝔭.1.1 ^ e 𝔭) =
-      ∏ 𝔭 ∈ S.attach, Ideal.absNorm 𝔭.1.1 ^ e 𝔭 := by
+    Ideal.absNorm (∏ 𝔭 ∈ S.attach, 𝔭.1.1 ^ e 𝔭) = ∏ 𝔭 ∈ S.attach, Ideal.absNorm 𝔭.1.1 ^ e 𝔭 := by
   rw [map_prod]
   exact Finset.prod_congr rfl fun 𝔭 _ ↦ map_pow Ideal.absNorm 𝔭.1.1 (e 𝔭)
 
@@ -3755,8 +3717,7 @@ theorem prod_absNorm_cpow_eq_absNorm_prod_pow_cpow {s : ℂ}
     (S : Finset {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}) (e : S → ℕ) :
     (∏ 𝔭 ∈ S.attach, (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-(e 𝔭 : ℂ) * s)) =
       (Ideal.absNorm (∏ 𝔭 ∈ S.attach, 𝔭.1.1 ^ e 𝔭) : ℂ) ^ (-s) := by
-  have hinner : ∀ 𝔭 ∈ S.attach,
-      (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-(e 𝔭 : ℂ) * s) =
+  have hinner : ∀ 𝔭 ∈ S.attach, (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-(e 𝔭 : ℂ) * s) =
         ((Ideal.absNorm 𝔭.1.1 ^ e 𝔭 : ℕ) : ℂ) ^ (-s) := fun 𝔭 _ ↦ by
     rw [Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul]
     ring_nf
@@ -3912,8 +3873,7 @@ private theorem prod_primePow_count_eq (S : Finset {𝔭 : Ideal (𝓞 L) // �
       = ∏ p ∈ S.image (fun 𝔭 ↦ 𝔭.1), p ^ (normalizedFactors 𝔞.1).count p by
     rw [Finset.prod_image (fun x _ y _ h ↦ Subtype.ext h), ← Finset.prod_attach S
       (fun p ↦ p.1 ^ (normalizedFactors 𝔞.1).count p.1)]]
-  rw [← Finset.prod_subset (s₁ := (normalizedFactors 𝔞.1).toFinset)
-    (s₂ := S.image (fun 𝔭 ↦ 𝔭.1))
+  rw [← Finset.prod_subset (s₁ := (normalizedFactors 𝔞.1).toFinset) (s₂ := S.image (fun 𝔭 ↦ 𝔭.1))
     (fun p hp ↦ by
       rw [Multiset.mem_toFinset] at hp
       obtain ⟨𝔭, h𝔭S, rfl⟩ := hsupp p hp
@@ -3958,8 +3918,7 @@ private theorem weight_prod_primePow (w : Ideal (𝓞 L) → ℂ) (hw_one : w �
     induction T using Finset.induction with
     | empty => simpa using hw_one
     | insert a t ha ih =>
-      rw [Finset.prod_insert ha, Finset.prod_insert ha,
-        hw_mul (pow_ne_zero _ a.1.2.2)
+      rw [Finset.prod_insert ha, Finset.prod_insert ha, hw_mul (pow_ne_zero _ a.1.2.2)
           (Finset.prod_ne_zero_iff.mpr (fun 𝔭 _ ↦ pow_ne_zero _ 𝔭.1.2.2)),
         wpow a.1.1 a.1.2.2, ih]
   exact key S.attach
@@ -3973,12 +3932,10 @@ private theorem weighted_prod_eulerFactor_eq_tsum {s : ℂ} (hs : 1 < s.re)
     (hw_norm : ∀ 𝔞, ‖w 𝔞‖ ≤ 1)
     (S : Finset {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥})
     (idealOfExp : (S →₀ ℕ) → NonzeroIdeal L)
-    (hidealOfExp : ∀ e : S →₀ ℕ,
-      (idealOfExp e).1 = ∏ 𝔭 ∈ S.attach, 𝔭.1.1 ^ e 𝔭)
+    (hidealOfExp : ∀ e : S →₀ ℕ, (idealOfExp e).1 = ∏ 𝔭 ∈ S.attach, 𝔭.1.1 ^ e 𝔭)
     (hinj : Function.Injective idealOfExp) :
     (∏ 𝔭 ∈ S, (1 - w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹)
-      = ∑' 𝔞 : Set.range idealOfExp,
-          w 𝔞.1.1 * (Ideal.absNorm 𝔞.1.1 : ℂ) ^ (-s) := by
+      = ∑' 𝔞 : Set.range idealOfExp, w 𝔞.1.1 * (Ideal.absNorm 𝔞.1.1 : ℂ) ^ (-s) := by
   classical
   have hg : ∀ 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥},
       ‖w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s)‖ < 1 := fun 𝔭 ↦
@@ -3987,12 +3944,10 @@ private theorem weighted_prod_eulerFactor_eq_tsum {s : ℂ} (hs : 1 < s.re)
   have hHS := (finsetGeometricProd_summable_and_hasSum
     (fun 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} ↦
       w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s)) hg S).2
-  have hsummand : ∀ e : S →₀ ℕ,
-      (∏ 𝔭 ∈ S.attach, (w 𝔭.1.1 * (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-s)) ^ e 𝔭)
+  have hsummand : ∀ e : S →₀ ℕ, (∏ 𝔭 ∈ S.attach, (w 𝔭.1.1 * (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-s)) ^ e 𝔭)
         = w (idealOfExp e).1 * (Ideal.absNorm (idealOfExp e).1 : ℂ) ^ (-s) := fun e ↦ by
     simp_rw [mul_pow]
-    rw [Finset.prod_mul_distrib,
-      show (∏ 𝔭 ∈ S.attach, ((Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-s)) ^ e 𝔭)
+    rw [Finset.prod_mul_distrib, show (∏ 𝔭 ∈ S.attach, ((Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-s)) ^ e 𝔭)
         = ∏ 𝔭 ∈ S.attach, (Ideal.absNorm 𝔭.1.1 : ℂ) ^ (-(e 𝔭 : ℂ) * s) from
       Finset.prod_congr rfl fun 𝔭 _ ↦ by
         rw [← Complex.cpow_nat_mul]
@@ -4007,8 +3962,7 @@ private theorem weighted_prod_eulerFactor_eq_tsum {s : ℂ} (hs : 1 < s.re)
     simp only [Function.comp_apply, Finsupp.equivFunOnFinite_apply]
     exact (hsummand e).symm
   rw [← hHS'.tsum_eq]
-  exact (tsum_range
-    (fun 𝔞 : NonzeroIdeal L ↦ w 𝔞.1 * (Ideal.absNorm 𝔞.1 : ℂ) ^ (-s)) hinj).symm
+  exact (tsum_range (fun 𝔞 : NonzeroIdeal L ↦ w 𝔞.1 * (Ideal.absNorm 𝔞.1 : ℂ) ^ (-s)) hinj).symm
 
 open UniqueFactorizationMonoid in
 /-- **Weighted prime-ideal Euler product**: for a completely-multiplicative weight `w` with
@@ -4019,8 +3973,7 @@ theorem weighted_eulerProduct_eq_tsum {s : ℂ} (hs : 1 < s.re)
     (w : Ideal (𝓞 L) → ℂ) (hw_one : w ⊤ = 1)
     (hw_mul : ∀ {𝔞 𝔟 : Ideal (𝓞 L)}, 𝔞 ≠ ⊥ → 𝔟 ≠ ⊥ → w (𝔞 * 𝔟) = w 𝔞 * w 𝔟)
     (hw_norm : ∀ 𝔞, ‖w 𝔞‖ ≤ 1) :
-    (∏' 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥},
-        (1 - w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹)
+    (∏' 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}, (1 - w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹)
       = ∑' 𝔞 : NonzeroIdeal L, w 𝔞.1 * (Ideal.absNorm 𝔞.1 : ℂ) ^ (-s) := by
   classical
   set P := {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}
@@ -4042,12 +3995,10 @@ theorem weighted_eulerProduct_eq_tsum {s : ℂ} (hs : 1 < s.re)
       (∀ p ∈ normalizedFactors 𝔞.1, ∃ 𝔭 ∈ S, 𝔭.1 = p) →
       𝔞 ∈ Set.range (idealOfExp S) := by
     intro S 𝔞 hsupp
-    refine ⟨Finsupp.onFinset S.attach
-      (fun 𝔭 ↦ (normalizedFactors 𝔞.1).count 𝔭.1.1) (by simp), ?_⟩
+    refine ⟨Finsupp.onFinset S.attach (fun 𝔭 ↦ (normalizedFactors 𝔞.1).count 𝔭.1.1) (by simp), ?_⟩
     rw [hidealOfExp, Subtype.ext_iff]
     simpa only [Finsupp.onFinset_apply] using prod_primePow_count_eq L S 𝔞 hsupp
-  have hpartial : ∀ S : Finset P,
-      (∏ 𝔭 ∈ S, (1 - w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹)
+  have hpartial : ∀ S : Finset P, (∏ 𝔭 ∈ S, (1 - w 𝔭.1 * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹)
         = ∑' 𝔞 : Set.range (idealOfExp S), Dw 𝔞.1 := by
     intro S
     exact weighted_prod_eulerFactor_eq_tsum L hs w hw_one hw_mul hw_norm S (idealOfExp S)
@@ -4064,26 +4015,22 @@ theorem weighted_eulerProduct_eq_tsum {s : ℂ} (hs : 1 < s.re)
     obtain ⟨𝔭, h𝔭, rfl⟩ := mem_primeFactorsOf L 𝔞 p hp
     exact ⟨𝔭, hS (Finset.mem_biUnion.mpr ⟨𝔞, h𝔞F, h𝔭⟩), rfl⟩
   rw [dist_eq_norm, hpartial S]
-  have hsplit : ∑' 𝔞 : NonzeroIdeal L, Dw 𝔞 =
-      (∑' 𝔞 : Set.range (idealOfExp S), Dw 𝔞.1) +
+  have hsplit : ∑' 𝔞 : NonzeroIdeal L, Dw 𝔞 = (∑' 𝔞 : Set.range (idealOfExp S), Dw 𝔞.1) +
         ∑' 𝔞 : ↥(Set.range (idealOfExp S))ᶜ, Dw 𝔞.1 :=
     (hnormD.of_norm.tsum_subtype_add_tsum_subtype_compl _).symm
   rw [hsplit, sub_add_cancel_left, norm_neg]
   refine (norm_tsum_le_tsum_norm (hnormD.subtype _)).trans_lt ?_
   refine lt_of_le_of_lt ?_ hF
   refine (hnormD.subtype _).tsum_le_tsum_of_inj
-    (fun 𝔞 : ↥(Set.range (idealOfExp S))ᶜ ↦
-      (⟨𝔞.1, fun h ↦ 𝔞.2 (hF_sub 𝔞.1 h)⟩ : {x // x ∉ F}))
+    (fun 𝔞 : ↥(Set.range (idealOfExp S))ᶜ ↦ (⟨𝔞.1, fun h ↦ 𝔞.2 (hF_sub 𝔞.1 h)⟩ : {x // x ∉ F}))
     (fun x y h ↦ Subtype.ext (congrArg (fun z : {x // x ∉ F} ↦ (z : NonzeroIdeal L)) h))
     (fun _ _ ↦ norm_nonneg _) (fun _ ↦ le_rfl) (hnormD.subtype _)
 
 open UniqueFactorizationMonoid in
 /-- **Prime-ideal Euler product** (Sharifi, *Algebraic Number Theory*, Theorem 7.1.12,
 p. 140): for `1 < Re s`, `ζ_K(s) = ∏_𝔭 (1 - N𝔭^{-s})^{-1}` over the nonzero prime ideals. -/
-theorem dedekindZeta_eq_tprod_primeIdeal {s : ℂ} (hs : 1 < s.re) :
-    NumberField.dedekindZeta L s =
-      ∏' 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥},
-        (1 - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹ := by
+theorem dedekindZeta_eq_tprod_primeIdeal {s : ℂ} (hs : 1 < s.re) : NumberField.dedekindZeta L s =
+      ∏' 𝔭 : {𝔭 : Ideal (𝓞 L) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}, (1 - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))⁻¹ := by
   have hw := weighted_eulerProduct_eq_tsum L hs (fun _ ↦ 1) (by simp) (by simp) (by simp)
   simp only [one_mul] at hw
   exact (hw.trans (hasSum_nonzeroIdeal_absNorm_cpow L hs).tsum_eq).symm
@@ -4097,8 +4044,7 @@ namespace Elliott
 open NumberField Complex
 open scoped Topology
 
-abbrev PrimeIdeal (K : Type*) [Field K] [NumberField K] :=
-  {P : Ideal (𝓞 K) // P.IsPrime ∧ P ≠ ⊥}
+abbrev PrimeIdeal (K : Type*) [Field K] [NumberField K] := {P : Ideal (𝓞 K) // P.IsPrime ∧ P ≠ ⊥}
 
 private theorem summable_primeIdeal_log (K : Type*) [Field K] [NumberField K]
     {s : ℂ} (hs : 1 < s.re) : Summable (fun P : PrimeIdeal K ↦
@@ -4125,8 +4071,7 @@ theorem dedekind_ne_zero (K : Type*) [Field K] [NumberField K] {s : ℂ} (hs : 1
   exact exp_ne_zero _
 
 theorem dedekind_product_bound (K : Type*) [Field K] [NumberField K] (σ t : ℝ) (hσ : 1 < σ) :
-    1 ≤ ‖dedekindZeta K σ ^ 3 * dedekindZeta K (σ + I*t) ^ 4 *
-      dedekindZeta K (σ + 2*I*t)‖ := by
+    1 ≤ ‖dedekindZeta K σ ^ 3 * dedekindZeta K (σ + I*t) ^ 4 * dedekindZeta K (σ + 2*I*t)‖ := by
   let n (P : PrimeIdeal K) := Ideal.absNorm P.val
   let a (P : PrimeIdeal K) := (n P : ℝ) ^ (-σ)
   let z (P : PrimeIdeal K) := (n P : ℂ) ^ (-(I*t))
@@ -4211,8 +4156,7 @@ variable {ι : Type*} [Fintype ι]
 private lemma ceil_natCast_mul_le_ceil_natCast_mul_add (n : ℕ) {a b r : ℝ} (h : a ≤ b + r) :
     (⌈(n : ℝ) * a⌉ : ℤ) ≤ ⌈(n : ℝ) * b⌉ + ⌈(n : ℝ) * r⌉ :=
   calc (⌈(n : ℝ) * a⌉ : ℤ)
-      ≤ ⌈(n : ℝ) * b + (n : ℝ) * r⌉ :=
-        Int.ceil_le_ceil (by nlinarith [Nat.cast_nonneg (α := ℝ) n])
+      ≤ ⌈(n : ℝ) * b + (n : ℝ) * r⌉ := Int.ceil_le_ceil (by nlinarith [Nat.cast_nonneg (α := ℝ) n])
     _ ≤ ⌈(n : ℝ) * b⌉ + ⌈(n : ℝ) * r⌉ := Int.ceil_add_le _ _
 
 private lemma abs_sub_le_one_div_of_ceil_natCast_mul_eq {n : ℕ} (hn : 0 < (n : ℝ)) {a b : ℝ}
@@ -4293,18 +4237,14 @@ theorem ncard_index_image_chart_le {κ : Type*} [Fintype κ] {M : ℝ≥0} {φ :
   classical
   have hne : NeZero n := ⟨Nat.one_le_iff_ne_zero.mp hn⟩
   have hn0 : (0 : ℝ) < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hne.out
-  set q : (κ → ℝ) → (κ → ℤ) :=
-    fun y k ↦ ⌈(n : ℝ) * y k⌉ with hq
-  set T : Finset (κ → ℤ) :=
-    Finset.Icc (0 : κ → ℤ) (fun _ ↦ (n : ℤ)) with hT
-  have hdiam : ∀ v : κ → ℤ,
-      Metric.diam (Set.Icc 0 1 ∩ q ⁻¹' {v}) ≤ 1 / n := by
+  set q : (κ → ℝ) → (κ → ℤ) := fun y k ↦ ⌈(n : ℝ) * y k⌉ with hq
+  set T : Finset (κ → ℤ) := Finset.Icc (0 : κ → ℤ) (fun _ ↦ (n : ℤ)) with hT
+  have hdiam : ∀ v : κ → ℤ, Metric.diam (Set.Icc 0 1 ∩ q ⁻¹' {v}) ≤ 1 / n := by
     intro v
     refine Metric.diam_le_of_forall_dist_le (by positivity) fun y hy y' hy' ↦ ?_
     rw [dist_pi_le_iff (by positivity)]
     intro k
-    have hce : ⌈(n : ℝ) * y k⌉ = ⌈(n : ℝ) * y' k⌉ :=
-      (congrFun hy.2 k).trans (congrFun hy'.2 k).symm
+    have hce : ⌈(n : ℝ) * y k⌉ = ⌈(n : ℝ) * y' k⌉ := (congrFun hy.2 k).trans (congrFun hy'.2 k).symm
     rw [Real.dist_eq]
     exact abs_sub_le_one_div_of_ceil_natCast_mul_eq hn0 hce
   have hcover : index n '' (φ '' Set.Icc 0 1) ⊆
@@ -4323,8 +4263,7 @@ theorem ncard_index_image_chart_le {κ : Type*} [Fintype κ] {M : ℝ≥0} {φ :
         push_cast
         nlinarith [hn0]
     exact Set.mem_biUnion hyT ⟨φ y, ⟨y, ⟨hy, rfl⟩, rfl⟩, rfl⟩
-  have hpiece : ∀ v : κ → ℤ,
-      (index n '' (φ '' (Set.Icc 0 1 ∩ q ⁻¹' {v}))).ncard
+  have hpiece : ∀ v : κ → ℤ, (index n '' (φ '' (Set.Icc 0 1 ∩ q ⁻¹' {v}))).ncard
         ≤ (2 * ⌈(M : ℝ)⌉₊ + 1) ^ Fintype.card ι := by
     intro v
     have hbddφ : Bornology.IsBounded (φ '' (Set.Icc 0 1 ∩ q ⁻¹' {v})) :=
@@ -4334,8 +4273,7 @@ theorem ncard_index_image_chart_le {κ : Type*} [Fintype κ] {M : ℝ≥0} {φ :
         (mul_le_mul_of_nonneg_left (hdiam v) (by positivity))
     refine (ncard_index_image_le_of_diam_le n (by positivity) hdimg hbddφ).trans ?_
     rw [show (n : ℝ) * ((M : ℝ) * (1 / n)) = (M : ℝ) by field_simp]
-  have hfin : ∀ v : κ → ℤ,
-      (index n '' (φ '' (Set.Icc 0 1 ∩ q ⁻¹' {v}))).Finite :=
+  have hfin : ∀ v : κ → ℤ, (index n '' (φ '' (Set.Icc 0 1 ∩ q ⁻¹' {v}))).Finite :=
     fun v ↦ setFinite_index_image_of_isBounded n
       (hφ.isBounded_image ((Metric.isBounded_Icc 0 1).subset Set.inter_subset_left))
   refine (Set.ncard_le_ncard hcover (T.finite_toSet.biUnion fun v _ ↦ hfin v)).trans ?_
@@ -4443,8 +4381,7 @@ theorem abs_card_inter_sub_volume_mul_pow_le {s : Set (ι → ℝ)}
   have hMeetSub : Meet ⊆ index n '' s := by
     rintro ν ⟨x, hxb, hxs⟩
     exact ⟨x, hxs, mem_box_iff_index.mp hxb⟩
-  have hMeetFin : Meet.Finite :=
-    (setFinite_index_image_of_isBounded n hbdd).subset hMeetSub
+  have hMeetFin : Meet.Finite := (setFinite_index_image_of_isBounded n hbdd).subset hMeetSub
   set Tag : Set (ι → ℤ) := {ν | tag n ν ∈ s} with hTag
   have himg : index n '' (s ∩ (n : ℝ)⁻¹ • span ℤ (Set.range (Pi.basisFun ℝ ι))) = Tag := by
     ext ν
@@ -4466,8 +4403,7 @@ theorem abs_card_inter_sub_volume_mul_pow_le {s : Set (ι → ℝ)}
     by_cases hsub : (box n ν : Set (ι → ℝ)) ⊆ s
     · exact Or.inl hsub
     · exact Or.inr (index_mem_image_frontier_of_box_meet_not_subset hν hsub)
-  have hcard_IT : Inside.ncard ≤ Tag.ncard :=
-    Set.ncard_le_ncard hIT (hMeetFin.subset hTM)
+  have hcard_IT : Inside.ncard ≤ Tag.ncard := Set.ncard_le_ncard hIT (hMeetFin.subset hTM)
   have hcard_TM : Tag.ncard ≤ Meet.ncard := Set.ncard_le_ncard hTM hMeetFin
   have hcard_MIB : Meet.ncard ≤ Inside.ncard + Bd.ncard :=
     (Set.ncard_le_ncard hMIB (hInsideFin.union hBdFin)).trans (Set.ncard_union_le _ _)
@@ -4524,8 +4460,7 @@ theorem exists_card_inter_smul_lattice_sub_volume_mul_pow_le
           - volume.real s * (n : ℝ) ^ Fintype.card ι|
         ≤ C * (n : ℝ) ^ (Fintype.card ι - 1) := by
   obtain ⟨m, M, φ, hφ, hcov⟩ := hlip
-  refine ⟨(m * (2 * ⌈(M : ℝ)⌉₊ + 1) ^ Fintype.card ι * 2 ^ (Fintype.card ι - 1) : ℕ),
-    fun n hn ↦ ?_⟩
+  refine ⟨(m * (2 * ⌈(M : ℝ)⌉₊ + 1) ^ Fintype.card ι * 2 ^ (Fintype.card ι - 1) : ℕ), fun n hn ↦ ?_⟩
   refine (abs_card_inter_sub_volume_mul_pow_le hbdd hmeas hn).trans ?_
   refine (Nat.cast_le.mpr (ncard_index_image_frontier_le hφ hcov hn)).trans ?_
   exact le_of_eq (by push_cast; ring)
@@ -4616,8 +4551,7 @@ open scoped NNReal
 def clampUnit (ι : Type*) (c : ι → ℝ) : ι → ℝ := fun i ↦ (Set.projIcc 0 1 zero_le_one (c i) : ℝ)
 
 theorem clampUnit_mem_Icc (ι : Type*) (c : ι → ℝ) : clampUnit ι c ∈ Icc (0 : ι → ℝ) 1 :=
-  ⟨fun i ↦ (Set.projIcc 0 1 zero_le_one (c i)).2.1,
-    fun i ↦ (Set.projIcc 0 1 zero_le_one (c i)).2.2⟩
+  ⟨fun i ↦ (Set.projIcc 0 1 zero_le_one (c i)).2.1, fun i ↦ (Set.projIcc 0 1 zero_le_one (c i)).2.2⟩
 
 theorem clampUnit_eq_self {ι : Type*} {c : ι → ℝ} (hc : c ∈ Icc (0 : ι → ℝ) 1) :
     clampUnit ι c = c :=
@@ -4718,8 +4652,7 @@ the frontier of `expMapBasis '' paramSet K` is contained in the image of the box
 `closure (paramSet K) \ interior (paramSet K)`, together with `{0}` (the escape to norm `0`):
 `closure (expMapBasis '' paramSet K) ⊆ compactSet K = expMapBasis '' closure (paramSet K) ∪ {0}`.
 The abstract content is `frontier_image_subset_of_closure_subset`. -/
-theorem frontier_image_paramSet_subset :
-    frontier (expMapBasis '' paramSet K) ⊆
+theorem frontier_image_paramSet_subset : frontier (expMapBasis '' paramSet K) ⊆
       expMapBasis '' (closure (paramSet K) \ interior (paramSet K)) ∪ {0} :=
   frontier_image_subset_of_closure_subset
     (fun _ hU ↦ expMapBasis.isOpen_image_of_subset_source hU (by simp [expMapBasis_source]))
@@ -4823,8 +4756,7 @@ theorem exists_cubeRelabel_eq {c' : {w : InfinitePlace K // w ≠ w₀} → ℝ}
 (`inr (inl ())`), and the side-face maps `faceMapSide i a` for `i ≠ w₀`, `a ∈ {0,1}`
 (`inr (inr (i, b))`, `a = if b then 1 else 0`), each post-clamped to the unit cube and relabelled
 through `cubeRelabel`. -/
-def frontierCoverFamily :
-    (Unit ⊕ Unit ⊕ ({w : InfinitePlace K // w ≠ w₀} × Bool)) →
+def frontierCoverFamily : (Unit ⊕ Unit ⊕ ({w : InfinitePlace K // w ≠ w₀} × Bool)) →
       (Fin (Fintype.card (InfinitePlace K) - 1) → ℝ) → realSpace K :=
   Sum.elim (fun _ _ ↦ 0)
     (Sum.elim (fun _ ↦ faceMapZero K ∘ clampUnit _ ∘ cubeRelabel K)
@@ -4853,8 +4785,7 @@ theorem exists_lipschitzWith_frontierCoverFamily :
 face image is the corresponding family member after undoing the relabelling
 (`exists_cubeRelabel_eq`) and the clamp (`clampUnit_eq_self`), with `{0}` the value of the zero
 map. -/
-theorem frontier_subset_frontierCoverFamily :
-    frontier (normAtAllPlaces '' normLeOne K) ⊆
+theorem frontier_subset_frontierCoverFamily : frontier (normAtAllPlaces '' normLeOne K) ⊆
       ⋃ s, frontierCoverFamily K s '' Icc 0 1 := by
   classical
   rw [normAtAllPlaces_normLeOne_eq_image]
@@ -4887,8 +4818,7 @@ theorem frontier_subset_frontierCoverFamily :
 the effective lattice-point count `exists_card_inter_smul_lattice_sub_volume_mul_pow_le`,
 specialized to the ideal-counting region: finitely many `M`-Lipschitz maps from
 `[0,1]^{r-1}`, `r = #InfinitePlace K`, whose cube images cover the frontier. -/
-theorem normLeOne_frontier_lipschitz_cover :
-    ∃ (m : ℕ) (M : ℝ≥0)
+theorem normLeOne_frontier_lipschitz_cover : ∃ (m : ℕ) (M : ℝ≥0)
       (φ : Fin m → (Fin (Fintype.card (InfinitePlace K) - 1) → ℝ) → realSpace K),
       (∀ j, LipschitzWith M (φ j)) ∧
         frontier (normAtAllPlaces '' normLeOne K) ⊆ ⋃ j, φ j '' Icc 0 1 := by
@@ -4919,17 +4849,14 @@ theorem lipschitzWith_exp_ofReal_mul_I :
 /-- The phase reparametrization `θ ↦ exp((2π θ − π) i)` is `2π`-Lipschitz: it is the
 unit-circle exponential (`1`-Lipschitz) composed with the `2π`-Lipschitz affine map
 `θ ↦ 2π θ − π`. -/
-theorem lipschitzWith_phase :
-    LipschitzWith (2 * Real.pi).toNNReal
-      (fun t : ℝ ↦
-        Complex.exp ((2 * (Real.pi : ℂ) * (t : ℂ) - (Real.pi : ℂ)) * Complex.I)) := by
+theorem lipschitzWith_phase : LipschitzWith (2 * Real.pi).toNNReal
+      (fun t : ℝ ↦ Complex.exp ((2 * (Real.pi : ℂ) * (t : ℂ) - (Real.pi : ℂ)) * Complex.I)) := by
   have haff : LipschitzWith (2 * Real.pi).toNNReal (fun t : ℝ ↦ 2 * Real.pi * t - Real.pi) := by
     refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
     rw [Real.dist_eq, Real.dist_eq, Real.coe_toNNReal _ (by positivity),
       show 2 * Real.pi * x - Real.pi - (2 * Real.pi * y - Real.pi) = 2 * Real.pi * (x - y) by
         ring, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
-  have hcomp : (fun t : ℝ ↦
-        Complex.exp ((2 * (Real.pi : ℂ) * (t : ℂ) - (Real.pi : ℂ)) * Complex.I))
+  have hcomp : (fun t : ℝ ↦ Complex.exp ((2 * (Real.pi : ℂ) * (t : ℂ) - (Real.pi : ℂ)) * Complex.I))
       = (fun s : ℝ ↦ Complex.exp ((s : ℂ) * Complex.I))
         ∘ (fun t : ℝ ↦ 2 * Real.pi * t - Real.pi) := by
     funext t
@@ -4961,8 +4888,7 @@ theorem dist_mul_exp_phase_le (a b θc θd : ℝ) :
 /-- Polar parametrization of a complex coordinate by a phase in the unit interval: every
 `z : ℂ` equals `‖z‖ · exp((2π θ − π) i)` for some `θ ∈ [0,1]` (`θ = (arg z + π)/(2π)`, lying in
 `(0,1]` since `arg z ∈ (−π, π]`). -/
-theorem exists_phase_mem_Icc_mul_exp (z : ℂ) :
-    ∃ θ : ℝ, θ ∈ Icc (0 : ℝ) 1 ∧
+theorem exists_phase_mem_Icc_mul_exp (z : ℂ) : ∃ θ : ℝ, θ ∈ Icc (0 : ℝ) 1 ∧
       (‖z‖ : ℂ) * Complex.exp ((2 * Real.pi * θ - Real.pi) * Complex.I) = z := by
   refine ⟨(z.arg + Real.pi) / (2 * Real.pi), ⟨?_, ?_⟩, ?_⟩
   · exact div_nonneg (by linarith [Complex.neg_pi_lt_arg z]) (by positivity)
@@ -5009,8 +4935,7 @@ noncomputable def liftToMixed (ψ : (Fin (Fintype.card (InfinitePlace K) - 1) �
       (if ε w then (1 : ℝ) else -1) * ψ (fun i ↦ c ((mixedCubeEquiv K).symm (Sum.inl i))) w.1,
     fun w : {w : InfinitePlace K // IsComplex w} ↦
       (ψ (fun i ↦ c ((mixedCubeEquiv K).symm (Sum.inl i))) w.1 : ℂ) *
-        Complex.exp ((2 * Real.pi * c ((mixedCubeEquiv K).symm (Sum.inr w)) - Real.pi) *
-          Complex.I))
+        Complex.exp ((2 * Real.pi * c ((mixedCubeEquiv K).symm (Sum.inr w)) - Real.pi) * Complex.I))
 
 open scoped Classical in
 /-- If the cover map `ψ` is `M₀`-Lipschitz and uniformly bounded by `B` on the cube image, then
@@ -5069,8 +4994,7 @@ theorem lipschitzWith_liftToMixed {ψ : (Fin (Fintype.card (InfinitePlace K) - 1
 each face map is continuous and is only ever evaluated on the compact cube (the clamp
 `clampUnit` lands in `Icc 0 1`), so its range is bounded; take the supremum over the finitely
 many faces. This is the boundedness hypothesis feeding `lipschitzWith_liftToMixed`. -/
-theorem exists_bound_frontierCoverFamily :
-    ∃ B : ℝ, ∀ s c, ‖frontierCoverFamily K s c‖ ≤ B := by
+theorem exists_bound_frontierCoverFamily : ∃ B : ℝ, ∀ s c, ‖frontierCoverFamily K s c‖ ≤ B := by
   classical
   have hbd : ∀ (g : ({w : InfinitePlace K // w ≠ w₀} → ℝ) → realSpace K),
       Continuous g → ∃ B : ℝ, ∀ c, ‖g (clampUnit _ (cubeRelabel K c))‖ ≤ B := by
@@ -5105,8 +5029,7 @@ theorem mem_iUnion_image_liftToMixed_of_eq
   choose θ hθmem hθeq using fun w : {w : InfinitePlace K // IsComplex w} ↦
     exists_phase_mem_Icc_mul_exp (x.2 w)
   set ε : {w : InfinitePlace K // IsReal w} → Bool := fun w ↦ decide (0 ≤ x.1 w) with hε
-  set c : Fin (Module.finrank ℚ K - 1) → ℝ :=
-    fun k ↦ Sum.elim c' θ (mixedCubeEquiv K k) with hc
+  set c : Fin (Module.finrank ℚ K - 1) → ℝ := fun k ↦ Sum.elim c' θ (mixedCubeEquiv K k) with hc
   have hproj : (fun i ↦ c ((mixedCubeEquiv K).symm (Sum.inl i))) = c' := by
     funext i
     simp [hc]
@@ -5136,15 +5059,13 @@ theorem mem_iUnion_image_liftToMixed_of_eq
 of the frontier of its `realSpace` image: `normLeOne K` is the preimage of its image
 (`normLeOne_eq_preimage_image`), and `normAtAllPlaces` is continuous, so
 `frontier (f ⁻¹' s) ⊆ f ⁻¹' (frontier s)` (`Continuous.frontier_preimage_subset`). -/
-theorem frontier_normLeOne_subset_preimage :
-    frontier (normLeOne K) ⊆
+theorem frontier_normLeOne_subset_preimage : frontier (normLeOne K) ⊆
       normAtAllPlaces ⁻¹' frontier (normAtAllPlaces '' normLeOne K) := by
   conv_lhs => rw [normLeOne_eq_preimage_image K]
   exact (continuous_normAtAllPlaces K).frontier_preimage_subset _
 
 open scoped Classical in
-private theorem frontier_normLeOne_subset_iUnion_image_liftToMixed_aux :
-    frontier (normLeOne K) ⊆
+private theorem frontier_normLeOne_subset_iUnion_image_liftToMixed_aux : frontier (normLeOne K) ⊆
       ⋃ p : (Unit ⊕ Unit ⊕ ({w : InfinitePlace K // w ≠ w₀} × Bool)) ×
         ({w : InfinitePlace K // IsReal w} → Bool),
         liftToMixed K (frontierCoverFamily K p.1) p.2 '' Icc 0 1 := by
@@ -5165,11 +5086,9 @@ open scoped Classical in
 faces, and the complex-place phases supply the extra `r₂` cube coordinates, giving
 `(r − 1) + r₂ = d − 1` coordinates (`d = finrank ℚ K`). This is the `mixedSpace`-level boundary
 regularity needed for the lattice-point count in the mixed embedding. -/
-theorem normLeOne_frontier_lipschitz_cover_mixedSpace :
-    ∃ (m : ℕ) (M : ℝ≥0)
+theorem normLeOne_frontier_lipschitz_cover_mixedSpace : ∃ (m : ℕ) (M : ℝ≥0)
       (φ : Fin m → (Fin (Module.finrank ℚ K - 1) → ℝ) → mixedSpace K),
-      (∀ j, LipschitzWith M (φ j)) ∧
-        frontier (normLeOne K) ⊆ ⋃ j, φ j '' Icc 0 1 := by
+      (∀ j, LipschitzWith M (φ j)) ∧ frontier (normLeOne K) ⊆ ⋃ j, φ j '' Icc 0 1 := by
   obtain ⟨M₀, hM₀⟩ := exists_lipschitzWith_frontierCoverFamily K
   obtain ⟨B, hB⟩ := exists_bound_frontierCoverFamily K
   set S := (Unit ⊕ Unit ⊕ ({w : InfinitePlace K // w ≠ w₀} × Bool)) ×
@@ -5190,8 +5109,7 @@ exact `hlip` regularity hypothesis of `exists_card_coset_inter_smul_sub_volume_m
 `ι = index K`, obtained from `normLeOne_frontier_lipschitz_cover_mixedSpace` by post-composing the
 charts with the continuous-linear `Φ` (Lipschitz, frontier-preserving as a homeomorphism) and
 relabelling the cube dimension via `Fintype.card (index K) − 1 = finrank ℚ K − 1`. -/
-theorem normLeOne_frontier_lipschitz_cover_index :
-    ∃ (m : ℕ) (M : ℝ≥0)
+theorem normLeOne_frontier_lipschitz_cover_index : ∃ (m : ℕ) (M : ℝ≥0)
       (φ : Fin m → (Fin (Fintype.card (index K) - 1) → ℝ) → (index K → ℝ)),
       (∀ j, LipschitzWith M (φ j)) ∧
         frontier ((mixedEmbedding.stdBasis K).equivFunL '' (normLeOne K)) ⊆
@@ -5372,8 +5290,7 @@ private theorem ncard_index1_image_smul_chart_le {M : ℝ≥0}
     intro w
     set S : Set (Fin (Fintype.card ι - 1) → ℝ) :=
       Set.Icc (0 : Fin (Fintype.card ι - 1) → ℝ) 1 ∩ q ⁻¹' {w} with hS
-    have hSbdd : Bornology.IsBounded S :=
-      (Metric.isBounded_Icc 0 1).subset Set.inter_subset_left
+    have hSbdd : Bornology.IsBounded S := (Metric.isBounded_Icc 0 1).subset Set.inter_subset_left
     have hbddφ : Bornology.IsBounded (ψ '' S) := hψbdd S hSbdd
     have hdimg : Metric.diam (ψ '' S) ≤ (M : ℝ) := by
       refine Metric.diam_le_of_forall_dist_le M.coe_nonneg ?_
@@ -5403,13 +5320,11 @@ private theorem ncard_index1_image_smul_chart_le {M : ℝ≥0}
   have hcardT : T.card = (N + 1) ^ (Fintype.card ι - 1) := by
     rw [hT, Pi.card_Icc]
     simp only [Pi.zero_apply]
-    have hk : ∀ k : Fin (Fintype.card ι - 1),
-        (Finset.Icc (0 : ℤ) (N : ℤ)).card = N + 1 := by
+    have hk : ∀ k : Fin (Fintype.card ι - 1), (Finset.Icc (0 : ℤ) (N : ℤ)).card = N + 1 := by
       intro k
       rw [Int.card_Icc]
       simp
-    rw [Finset.prod_congr rfl fun k _ ↦ hk k, Finset.prod_const, Finset.card_univ,
-      Fintype.card_fin]
+    rw [Finset.prod_congr rfl fun k _ ↦ hk k, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   rw [hcardT, Nat.cast_id]
 
 /-- **Translate-uniform, real-scale lattice-point count (explicit constant).** For a bounded
@@ -5580,8 +5495,7 @@ theorem exists_card_coset_inter_smul_sub_volume_mul_rpow_le
       exact Set.image_congr' (fun z ↦ by simp [vadd_eq_add, map_add])
     have h2 : T.symm '' (t • D) = t • D' := by rw [hD', image_smul_set]
     rw [h1, h2, Set.inter_comm]
-    have hbij : ↑(D' ∩ t⁻¹ • ((T.symm ξ) +ᵥ
-          (span ℤ (Set.range (Pi.basisFun ℝ ι)) : Set (ι → ℝ)))) ≃
+    have hbij : ↑(D' ∩ t⁻¹ • ((T.symm ξ) +ᵥ (span ℤ (Set.range (Pi.basisFun ℝ ι)) : Set (ι → ℝ)))) ≃
         ↑(t • D' ∩ ((T.symm ξ) +ᵥ (span ℤ (Set.range (Pi.basisFun ℝ ι)) : Set (ι → ℝ)))) :=
       Equiv.subtypeEquiv (Equiv.smulRight ht0) (fun x ↦ by
         simp_rw [Set.mem_inter_iff, Equiv.smulRight_apply, Set.smul_mem_smul_set_iff₀ ht0,
@@ -5730,8 +5644,7 @@ private theorem card_norm_le_residue_eq_sum_class {K : Type*} [Field K] [NumberF
     (c : ℕ) [NeZero c] (a : ZMod c) (N : ℕ) :
     Nat.card {I : (Ideal (𝓞 K))⁰ // Ideal.absNorm (I : Ideal (𝓞 K)) ≤ N ∧
         ((Ideal.absNorm (I : Ideal (𝓞 K)) : ZMod c)) = a}
-    = ∑ C : ClassGroup (𝓞 K),
-        Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) ≤ N ∧
+    = ∑ C : ClassGroup (𝓞 K), Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) ≤ N ∧
           ((Ideal.absNorm (I : Ideal (𝓞 K)) : ZMod c)) = a) ∧ ClassGroup.mk0 I = C} := by
   classical
   have hbase : Finite {I : (Ideal (𝓞 K))⁰ // Ideal.absNorm (I : Ideal (𝓞 K)) ≤ N} :=
@@ -5877,8 +5790,7 @@ private theorem cone_normLe_eq_smul_normLeOne {K : Type*} [Field K] [NumberField
     refine ⟨(smul_mem_iff_mem htne).mpr hcone, ?_⟩
     rw [mixedEmbedding.norm_smul, abs_of_pos ht0]
     calc t ^ (Module.finrank ℚ K) * mixedEmbedding.norm y
-        ≤ t ^ (Module.finrank ℚ K) * 1 :=
-          mul_le_mul_of_nonneg_left hnorm (by positivity)
+        ≤ t ^ (Module.finrank ℚ K) * 1 := mul_le_mul_of_nonneg_left hnorm (by positivity)
       _ = t ^ (Module.finrank ℚ K) := mul_one _
 
 open NumberField.mixedEmbedding in
@@ -5926,14 +5838,12 @@ parametrise the `card ι - 1` free coordinates affinely by `c ↦ 2R·c - R` (a 
 boundary contribution of an orthant cut, feeding the workhorse's frontier-cover hypothesis. -/
 private theorem exists_lipschitz_cube_cover_hyperplane_slab {ι : Type*} [Fintype ι]
     (j : ι) {R : ℝ} (hR : 0 ≤ R) :
-    ∃ (M : ℝ≥0) (φ : (Fin (Fintype.card ι - 1) → ℝ) → (ι → ℝ)),
-      LipschitzWith M φ ∧
+    ∃ (M : ℝ≥0) (φ : (Fin (Fintype.card ι - 1) → ℝ) → (ι → ℝ)), LipschitzWith M φ ∧
         {x : ι → ℝ | x j = 0 ∧ ∀ i, |x i| ≤ R} ⊆ φ '' Set.Icc 0 1 := by
   classical
   have hcard : Fintype.card {i : ι // i ≠ j} = Fintype.card ι - 1 := by
     rw [Fintype.card_subtype_compl]; simp
-  set σ : Fin (Fintype.card ι - 1) ≃ {i : ι // i ≠ j} :=
-    (Fintype.equivFinOfCardEq hcard).symm
+  set σ : Fin (Fintype.card ι - 1) ≃ {i : ι // i ≠ j} := (Fintype.equivFinOfCardEq hcard).symm
   set φ : (Fin (Fintype.card ι - 1) → ℝ) → (ι → ℝ) :=
     fun c i ↦ if h : i = j then 0 else (2 * R) * c (σ.symm ⟨i, h⟩) - R with hφ
   refine ⟨(2 * R).toNNReal, φ, ?_, ?_⟩
@@ -6008,8 +5918,7 @@ private theorem exists_lipschitz_cover_iUnion {ι : Type*} [Fintype ι] {γ : Ty
   have : Fintype γ := Fintype.ofFinite γ
   choose mf Mf φf hLf hcf using h
   set e := Fintype.equivFin (Σ g, Fin (mf g))
-  set Ψ : (Σ g, Fin (mf g)) → (Fin (Fintype.card ι - 1) → ℝ) → (ι → ℝ) :=
-    fun p ↦ φf p.1 p.2 with hΨ
+  set Ψ : (Σ g, Fin (mf g)) → (Fin (Fintype.card ι - 1) → ℝ) → (ι → ℝ) := fun p ↦ φf p.1 p.2 with hΨ
   refine ⟨Fintype.card (Σ g, Fin (mf g)), Finset.univ.sup Mf, fun j ↦ Ψ (e.symm j), ?_, ?_⟩
   · intro j
     exact (hLf (e.symm j).1 (e.symm j).2).weaken (Finset.le_sup (Finset.mem_univ _))
@@ -6046,8 +5955,7 @@ private theorem frontier_signOrthant_subset {ι κ : Type*} [Finite κ] (g : κ 
     rw [interior_eq_compl_closure_compl]; exact fun hh ↦ hh hy.2
   by_contra hcon
   simp only [Set.mem_iUnion, Set.mem_ofPred_eq, not_exists] at hcon
-  exact hyni (mem_interior.mpr ⟨Os, hsub, hOsopen,
-    ⟨fun k hk ↦ lt_of_le_of_ne (hyO.1 k hk) (hcon k),
+  exact hyni (mem_interior.mpr ⟨Os, hsub, hOsopen, ⟨fun k hk ↦ lt_of_le_of_ne (hyO.1 k hk) (hcon k),
      fun k hk ↦ lt_of_le_of_ne (hyO.2 k hk) (Ne.symm (hcon k))⟩⟩)
 
 /-- **Lipschitz frontier cover of an orthant-cut region.** If `D₀` is bounded with a Lipschitz cube
@@ -6081,8 +5989,7 @@ private theorem exists_frontier_cover_inter_orthant {ι : Type*} [Fintype ι] {�
       exact Set.mem_iUnion.mpr ⟨k, hxk, hRbd x hx.1⟩
   obtain ⟨m, M, φ, hL, hc⟩ := exists_lipschitz_cover_union (frontier D₀)
     (⋃ k : κ, {x : ι → ℝ | x (g k) = 0 ∧ ∀ i, |x i| ≤ R}) hcov
-    (exists_lipschitz_cover_iUnion (fun k ↦ {x : ι → ℝ | x (g k) = 0 ∧ ∀ i, |x i| ≤ R})
-      (fun k ↦ by
+    (exists_lipschitz_cover_iUnion (fun k ↦ {x : ι → ℝ | x (g k) = 0 ∧ ∀ i, |x i| ≤ R}) (fun k ↦ by
         obtain ⟨M, φ, hL, hc⟩ := exists_lipschitz_cube_cover_hyperplane_slab (g k) hR0
         exact ⟨1, M, fun _ ↦ φ, fun _ ↦ hL, hc.trans (Set.subset_iUnion_of_subset 0 subset_rfl)⟩))
   exact ⟨m, M, φ, hL, hsub.trans hc⟩
@@ -6192,8 +6099,7 @@ private theorem exists_card_cell_sub_mul_rpow_le_explicit {ι : Type*} [Fintype 
   classical
   let : Fintype κ := Fintype.ofFinite κ
   set T' : (ι → ℝ) ≃ₗ[ℝ] (ι → ℝ) := (LinearEquiv.smulOfNeZero ℝ (ι → ℝ) (m : ℝ) hm).trans T
-  set Ds : Set (ι → ℝ) :=
-    D₀ ∩ {y : ι → ℝ | (∀ k ∈ s, y (g k) ≤ 0) ∧ (∀ k ∉ s, 0 ≤ y (g k))}
+  set Ds : Set (ι → ℝ) := D₀ ∩ {y : ι → ℝ | (∀ k ∈ s, y (g k) ≤ 0) ∧ (∀ k ∉ s, 0 ≤ y (g k))}
   have hDsbdd : Bornology.IsBounded Ds := hbdd.subset Set.inter_subset_left
   have hOclosed : IsClosed {y : ι → ℝ | (∀ k ∈ s, y (g k) ≤ 0) ∧ (∀ k ∉ s, 0 ≤ y (g k))} := by
     classical
@@ -6255,8 +6161,7 @@ private theorem sub_mem_nsmul_of_coord_eq {K : Type*} [Field K] [NumberField K]
   choose n₁ hn₁ using exists_int_coord_of_mem J T hT hx₁
   choose n₂ hn₂ using exists_int_coord_of_mem J T hT hx₂
   rw [← hΦ] at hn₁ hn₂
-  have hround : ∀ (x : mixedSpace K) (n : index K → ℤ),
-      (∀ i, (T.symm (Φ x)) i = (n i : ℝ)) →
+  have hround : ∀ (x : mixedSpace K) (n : index K → ℤ), (∀ i, (T.symm (Φ x)) i = (n i : ℝ)) →
         ∀ i, round ((T.symm (Φ x)) i) = n i := fun x n h i ↦ by
     rw [h i, round_intCast]
   have hdvd : ∀ i, (m : ℤ) ∣ (n₁ i - n₂ i) := fun i ↦ by
@@ -6561,8 +6466,7 @@ private theorem card_fibre_eq_card_cell {K : Type*} [Field K] [NumberField K]
     refine add_mem ((mem_span_int_basisFun_iff _).mpr (fun i ↦ ⟨(k i).val, rfl⟩)) ?_
     rw [Nat.cast_smul_eq_nsmul]
     exact nsmul_mem hv _
-  have hset : Set.range f =
-      (((T (fun i ↦ ((k i).val : ℝ)) : index K → ℝ) +ᵥ
+  have hset : Set.range f = (((T (fun i ↦ ((k i).val : ℝ)) : index K → ℝ) +ᵥ
         (((LinearEquiv.smulOfNeZero ℝ (index K → ℝ) (m : ℝ) hm).trans T) ''
           (span ℤ (Set.range (Pi.basisFun ℝ (index K))) : Set (index K → ℝ)))) ∩
         t • ((mixedEmbedding.stdBasis K).equivFunL '' (normLeOne K) ∩ Os)) := by
@@ -6574,8 +6478,7 @@ private theorem card_fibre_eq_card_cell {K : Type*} [Field K] [NumberField K]
       exact hreg a ha |>.mpr ⟨hP.1, hP.2.1⟩
     · rintro ⟨hcoset, hregion⟩
       obtain ⟨z, hzlat, hzeq⟩ := hsub hcoset
-      have hzcone : z ∈ idealSet K J :=
-        mem_idealSet_of_chart_mem_smul_cell J ht0 hzlat hzeq hregion
+      have hzcone : z ∈ idealSet K J := mem_idealSet_of_chart_mem_smul_cell J ht0 hzlat hzeq hregion
       refine ⟨z, hzcone, ⟨?_, ?_, ?_⟩, hzeq⟩
       · exact (hreg z hzcone |>.mp (by rw [hzeq]; exact hregion)).1
       · exact (hreg z hzcone |>.mp (by rw [hzeq]; exact hregion)).2
@@ -6607,11 +6510,9 @@ private theorem residue_fibre_const_aux {K : Type*} [Field K] [NumberField K]
     (((intNorm (idealSetEquiv K J a).val : ZMod m) = (b : ZMod m)) ↔
       ((intNorm (idealSetEquiv K J a').val : ZMod m) = (b : ZMod m))) := by
   classical
-  have hsign : ∀ c : idealSet K J,
-      Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
+  have hsign : ∀ c : idealSet K J, Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
         (c : mixedSpace K).1 w < 0) = s →
-      (((intNorm (idealSetEquiv K J c).val : ZMod m) = (b : ZMod m)) ↔
-        (((-1) ^ s.card *
+      (((intNorm (idealSetEquiv K J c).val : ZMod m) = (b : ZMod m)) ↔ (((-1) ^ s.card *
           (Algebra.norm ℤ (preimageOfMemIntegerSet (idealSetMap K J c) : 𝓞 K) : ℤ) : ℤ) :
           ZMod m) = (b : ZMod m)) := by
     intro c hc
@@ -6686,8 +6587,7 @@ private theorem exists_card_residue_fibre_sub_mul_rpow_le_explicit {K : Type*} [
       (((intNorm (idealSetEquiv K J a).val : ZMod m) = (b : ZMod m)) ↔
         ((intNorm (idealSetEquiv K J a').val : ZMod m) = (b : ZMod m))) :=
     fun a a' h1 h2 h3 h4 ↦ residue_fibre_const_aux m b J T hT s k a a' h1 h2 h3 h4
-  by_cases hQ : ∃ a : idealSet K J,
-      (Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
+  by_cases hQ : ∃ a : idealSet K J, (Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
         (a : mixedSpace K).1 w < 0) = s) ∧
       ((fun i ↦ (round ((T.symm (Φ (a : mixedSpace K))) i) : ZMod m)) = k) ∧
       ((intNorm (idealSetEquiv K J a).val : ZMod m) = (b : ZMod m))
@@ -6757,8 +6657,7 @@ private theorem exists_card_residue_fibre_sub_mul_rpow_le {K : Type*} [Field K] 
             (a : mixedSpace K))) i) : ZMod m)) = k} : ℝ) - L * t ^ Module.finrank ℚ K|
         ≤ C * t ^ (Module.finrank ℚ K - 1 : ℕ) := by
   obtain ⟨C, hC⟩ := exists_card_residue_fibre_sub_mul_rpow_le_explicit m hm b J T hT hcov s k
-  exact ⟨if (∃ a : idealSet K J,
-      (Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
+  exact ⟨if (∃ a : idealSet K J, (Finset.univ.filter (fun w : {w : InfinitePlace K // IsReal w} ↦
         (a : mixedSpace K).1 w < 0) = s) ∧
       ((fun i ↦ (round ((T.symm ((mixedEmbedding.stdBasis K).equivFunL
         (a : mixedSpace K))) i) : ZMod m)) = k) ∧
@@ -6810,8 +6709,7 @@ private theorem card_idealSet_residue_eq_sum_cell {K : Type*} [Field K] [NumberF
         ((intNorm (idealSetEquiv K I₀ a).val : ZMod m) = (b : ZMod m))}
       = ∑ p : Finset {w : NumberField.InfinitePlace K // NumberField.InfinitePlace.IsReal w} ×
           (index K → ZMod m),
-        Nat.card {a : idealSet K I₀ //
-          (mixedEmbedding.norm (a : mixedSpace K) ≤ S ∧
+        Nat.card {a : idealSet K I₀ // (mixedEmbedding.norm (a : mixedSpace K) ≤ S ∧
             ((intNorm (idealSetEquiv K I₀ a).val : ZMod m) = (b : ZMod m))) ∧
           (Finset.univ.filter (fun w : {w : NumberField.InfinitePlace K //
             NumberField.InfinitePlace.IsReal w} ↦ (a : mixedSpace K).1 w < 0) = p.1) ∧
@@ -6825,13 +6723,11 @@ private theorem card_idealSet_residue_eq_sum_cell {K : Type*} [Field K] [NumberF
         (index K → ZMod m) :=
     fun a ↦ (Finset.univ.filter (fun w ↦ (a.1 : mixedSpace K).1 w < 0),
       fun i ↦ (round ((Tc.symm (Φ (a.1 : mixedSpace K))) i) : ZMod m))
-  have hfinbase : Finite {a : idealSet K I₀ //
-      mixedEmbedding.norm (a : mixedSpace K) ≤ S} :=
+  have hfinbase : Finite {a : idealSet K I₀ // mixedEmbedding.norm (a : mixedSpace K) ≤ S} :=
     finite_idealSet_norm_le I₀ _
   have : ∀ p : Finset {w : NumberField.InfinitePlace K //
       NumberField.InfinitePlace.IsReal w} × (index K → ZMod m),
-      Finite {a : idealSet K I₀ //
-        (mixedEmbedding.norm (a : mixedSpace K) ≤ S ∧
+      Finite {a : idealSet K I₀ // (mixedEmbedding.norm (a : mixedSpace K) ≤ S ∧
           ((intNorm (idealSetEquiv K I₀ a).val : ZMod m) = (b : ZMod m))) ∧
         (Finset.univ.filter (fun w : {w : NumberField.InfinitePlace K //
           NumberField.InfinitePlace.IsReal w} ↦ (a : mixedSpace K).1 w < 0) = p.1) ∧
@@ -6840,8 +6736,7 @@ private theorem card_idealSet_residue_eq_sum_cell {K : Type*} [Field K] [NumberF
       mixedEmbedding.norm (a : mixedSpace K) ≤ S}))
       (fun x y h ↦ Subtype.ext (by simpa using h))
   rw [← Nat.card_sigma]
-  refine Nat.card_congr ((Equiv.sigmaFiberEquiv cls).symm.trans (Equiv.sigmaCongrRight fun p ↦
-    ?_))
+  refine Nat.card_congr ((Equiv.sigmaFiberEquiv cls).symm.trans (Equiv.sigmaCongrRight fun p ↦ ?_))
   exact {
     toFun := fun a ↦ ⟨a.1.1, ⟨a.1.2, by
         have := a.2; simp only [cls, Prod.ext_iff] at this; exact ⟨this.1, this.2⟩⟩⟩
@@ -6993,8 +6888,7 @@ private theorem exists_card_dvd_principal_residue_eq_sub_mul_rpow_le
     congr 1
     exact Nat.card_congr (Equiv.subtypeEquivRight fun I ↦ by simp only [Nat.cast_le])
   have he : |cnt - κ / torsionOrder K * N| = |cone - κ * N| / torsionOrder K := by
-    rw [eq_div_iff htors.ne', ← hcount,
-      show cnt * torsionOrder K - κ * N
+    rw [eq_div_iff htors.ne', ← hcount, show cnt * torsionOrder K - κ * N
         = torsionOrder K * (cnt - κ / torsionOrder K * N) by field_simp,
       abs_mul, abs_of_pos htors, mul_comm]
   rw [he, div_le_iff₀ htors]
@@ -7021,8 +6915,7 @@ private theorem exists_card_norm_le_residue_class_eq_sub_mul_rpow_le
   classical
   obtain ⟨J, hJ⟩ := ClassGroup.mk0_surjective C⁻¹
   have hNJ : 0 < Ideal.absNorm (J : Ideal (𝓞 K)) := absNorm_pos_of_nonZeroDivisors J
-  have : NeZero (c * Ideal.absNorm (J : Ideal (𝓞 K))) :=
-    ⟨Nat.mul_ne_zero (NeZero.ne c) hNJ.ne'⟩
+  have : NeZero (c * Ideal.absNorm (J : Ideal (𝓞 K))) := ⟨Nat.mul_ne_zero (NeZero.ne c) hNJ.ne'⟩
   obtain ⟨κ, C', hκ⟩ := exists_card_dvd_principal_residue_eq_sub_mul_rpow_le
     (c * Ideal.absNorm (J : Ideal (𝓞 K))) (a.val * Ideal.absNorm (J : Ideal (𝓞 K))) J
   refine ⟨κ, C', fun N hN ↦ ?_⟩
@@ -7093,8 +6986,7 @@ open Filter Ideal NumberField Asymptotics
 open scoped Topology nonZeroDivisors
 
 /-- Weber's bound for the total ideal count, obtained by taking modulus one. -/
-theorem weber_ideal_count (K : Type*) [Field K] [NumberField K] :
-    ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n →
+theorem weber_ideal_count (K : Type*) [Field K] [NumberField K] : ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n →
       |(Nat.card {I : (Ideal (𝓞 K))⁰ // absNorm (I : Ideal (𝓞 K)) ≤ n} : ℝ)
         - dedekindZeta_residue K * n| ≤ C * (n : ℝ) ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹) := by
   obtain ⟨κ, C, h⟩ := exists_card_norm_le_norm_residue_eq_sub_mul_rpow_le K 1 0
@@ -7196,8 +7088,7 @@ ideal Dirichlet series). -/
 theorem summable_primeIdeal_rpow {σ : ℝ} (hσ : 1 < σ) :
     Summable (fun 𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} =>
       (Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ)) := by
-  have hσsum : Summable (fun I : Chebotarev.NonzeroIdeal K =>
-      (Ideal.absNorm I.1 : ℝ) ^ (-σ)) := by
+  have hσsum : Summable (fun I : Chebotarev.NonzeroIdeal K => (Ideal.absNorm I.1 : ℝ) ^ (-σ)) := by
     have h1 := (Chebotarev.hasSum_nonzeroIdeal_absNorm_cpow K
       (s := ((σ : ℝ) : ℂ)) (by simpa using hσ)).summable
     have h1' : Summable (fun I : Chebotarev.NonzeroIdeal K =>
@@ -7252,8 +7143,7 @@ theorem summable_primeIdeal_log_rpow {σ : ℝ} (hσ : 1 < σ) :
 
 /-- Logarithmic derivative of a single Euler factor:
 `(d/dz) log (1 - c^{-z})⁻¹ = -(log c)·c^{-z}/(1 - c^{-z})`. -/
-theorem logDeriv_euler_factor {c : ℂ} (hc : c ≠ 0) (z : ℂ) :
-    logDeriv (fun w => (1 - c ^ (-w))⁻¹) z
+theorem logDeriv_euler_factor {c : ℂ} (hc : c ≠ 0) (z : ℂ) : logDeriv (fun w => (1 - c ^ (-w))⁻¹) z
       = -(Complex.log c * c ^ (-z) / (1 - c ^ (-z))) := by
   have hinner_deriv : HasDerivAt (fun w : ℂ => 1 - c ^ (-w))
       (Complex.log c * c ^ (-z)) z := by
@@ -7337,8 +7227,7 @@ theorem euler_g_bound (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 �
 
 /-- The Euler product over prime ideals is locally uniformly multipliable on the
 half-plane `Re > 1`. -/
-theorem multipliableLocallyUniformlyOn_eulerFactors :
-    MultipliableLocallyUniformlyOn
+theorem multipliableLocallyUniformlyOn_eulerFactors : MultipliableLocallyUniformlyOn
       (fun (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}) (z : ℂ) =>
         (1 - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-z))⁻¹)
       {z : ℂ | 1 < z.re} := by
@@ -7378,8 +7267,7 @@ theorem multipliableLocallyUniformlyOn_eulerFactors :
     left
     intro h0
     have hne0 : Ideal.absNorm 𝔭.1 ≠ 0 := absNorm_ne_zero_of_prime K
-    rw [show ((Ideal.absNorm 𝔭.1 : ℕ) : ℂ) = 0 ↔ Ideal.absNorm 𝔭.1 = 0 from
-      Nat.cast_eq_zero] at h0
+    rw [show ((Ideal.absNorm 𝔭.1 : ℕ) : ℂ) = 0 ↔ Ideal.absNorm 𝔭.1 = 0 from Nat.cast_eq_zero] at h0
     exact hne0 h0
 
 /-- Euler factors do not vanish on `Re > 1`. -/
@@ -7400,8 +7288,7 @@ theorem euler_inv_norm_le_two (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧
   have hsmall : 2 * (Ideal.absNorm 𝔭.1 : ℝ) ^ (-x.re) ≤ 1 :=
     (two_mul_rpow_neg_lt_one K (𝔭 := 𝔭) hx).le
   calc ‖((1 : ℂ) - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-x))⁻¹‖
-      ≤ ‖((1 : ℂ) - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-x))⁻¹ - 1‖ + ‖(1:ℂ)‖ :=
-        norm_le_norm_sub_add _ _
+      ≤ ‖((1 : ℂ) - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-x))⁻¹ - 1‖ + ‖(1:ℂ)‖ := norm_le_norm_sub_add _ _
     _ ≤ 2 * (Ideal.absNorm 𝔭.1 : ℝ) ^ (-x.re) + 1 := by
         rw [norm_one]
         linarith [hb]
@@ -7502,8 +7389,7 @@ theorem neg_logDeriv_dedekindZeta_eq_tsum {s : ℂ} (hs : 1 < s.re) :
 
 /-- Summability of the prime-power family `log(N𝔭)·N𝔭^{-(k+1)σ}` for `σ > 1`. -/
 theorem summable_primeIdeal_pow_log_rpow {σ : ℝ} (hσ : 1 < σ) :
-    Summable (fun pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ =>
-      Real.log (Ideal.absNorm pk.1.1)
+    Summable (fun pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ => Real.log (Ideal.absNorm pk.1.1)
         * (Ideal.absNorm pk.1.1 : ℝ) ^ (-(((pk.2+1 : ℕ)) : ℝ) * σ)) := by
   have hfacts : ∀ 𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥},
       (2:ℝ) ≤ (Ideal.absNorm 𝔭.1 : ℝ) := fun 𝔭 => two_le_absNorm_of_prime_real K
@@ -7516,8 +7402,7 @@ theorem summable_primeIdeal_pow_log_rpow {σ : ℝ} (hσ : 1 < σ) :
       right
       exact Real.one_lt_rpow_iff_of_pos (by linarith [hfacts 𝔭]) |>.mpr
         (Or.inl ⟨by linarith [hfacts 𝔭], by linarith⟩)
-  have hnn : ∀ pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ,
-      0 ≤ Real.log (Ideal.absNorm pk.1.1)
+  have hnn : ∀ pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ, 0 ≤ Real.log (Ideal.absNorm pk.1.1)
         * (Ideal.absNorm pk.1.1 : ℝ) ^ (-(((pk.2+1 : ℕ)) : ℝ) * σ) := by
     intro pk
     have h1 : (1:ℝ) ≤ (Ideal.absNorm pk.1.1 : ℝ) := by linarith [hfacts pk.1]
@@ -7562,13 +7447,11 @@ theorem summable_primeIdeal_pow_log_rpow {σ : ℝ} (hσ : 1 < σ) :
         rw [show (fun k : ℕ => Real.log (Ideal.absNorm 𝔭.1)
             * (Ideal.absNorm 𝔭.1 : ℝ) ^ (-(((k+1 : ℕ)) : ℝ) * σ))
             = fun k : ℕ => Real.log (Ideal.absNorm 𝔭.1)
-              * ((Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ)
-                * ((Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ)) ^ k) from
+              * ((Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ) * ((Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ)) ^ k) from
           funext (fun k => by rw [hexp 𝔭 k, pow_succ'])]
         rw [tsum_mul_left, tsum_mul_left, tsum_geometric_of_lt_one (hr 𝔭).1 (hr 𝔭).2]
       rw [hsum]
-      have hlognn : 0 ≤ Real.log (Ideal.absNorm 𝔭.1) :=
-        Real.log_nonneg (by linarith [hfacts 𝔭])
+      have hlognn : 0 ≤ Real.log (Ideal.absNorm 𝔭.1) := Real.log_nonneg (by linarith [hfacts 𝔭])
       have hinv : (1 - (Ideal.absNorm 𝔭.1 : ℝ) ^ (-σ))⁻¹ ≤ (1 - (2:ℝ) ^ (-σ))⁻¹ := by
         refine (inv_le_inv₀ (by linarith [(hr 𝔭).2]) (by linarith [h2σ, hmono])).mpr ?_
         linarith
@@ -7624,8 +7507,7 @@ theorem summable_primeIdeal_complex_log (s : ℂ) (hs : 1 < s.re) :
 
 theorem neg_logDeriv_dedekindZeta_eq_tsum_prod {s : ℂ} (hs : 1 < s.re) :
     -(logDeriv (NumberField.dedekindZeta K) s)
-      = ∑' pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ,
-          Complex.log (Ideal.absNorm pk.1.1 : ℂ)
+      = ∑' pk : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} × ℕ, Complex.log (Ideal.absNorm pk.1.1 : ℂ)
             * (Ideal.absNorm pk.1.1 : ℂ) ^ (-(((pk.2+1 : ℕ)) : ℂ) * s) := by
   have hfacts : ∀ 𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥},
       2 ≤ Ideal.absNorm 𝔭.1 := fun 𝔭 => two_le_absNorm_of_prime K
@@ -7648,8 +7530,7 @@ theorem neg_logDeriv_dedekindZeta_eq_tsum_prod {s : ℂ} (hs : 1 < s.re) :
       tsum_geometric_of_norm_lt_one hwlt, div_eq_mul_inv]
   have hcpow : ∀ k : ℕ, (Ideal.absNorm 𝔭.1 : ℂ) ^ (-(((k+1 : ℕ)) : ℂ) * s) = w ^ (k+1) := by
     intro k
-    rw [hw, show (-(((k+1 : ℕ)) : ℂ) * s) = (((k+1 : ℕ)) : ℂ) * (-s) by ring,
-      Complex.cpow_nat_mul]
+    rw [hw, show (-(((k+1 : ℕ)) : ℂ) * s) = (((k+1 : ℕ)) : ℂ) * (-s) by ring, Complex.cpow_nat_mul]
   calc Complex.log (Ideal.absNorm 𝔭.1 : ℂ) * (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s)
         / (1 - (Ideal.absNorm 𝔭.1 : ℂ) ^ (-s))
       = Complex.log (Ideal.absNorm 𝔭.1 : ℂ) * (w / (1 - w)) := by
@@ -7794,8 +7675,7 @@ theorem idealMangoldt_le (K : Type*) [Field K] [NumberField K] (n : ℕ) :
     exact Nat.absNorm_under_prime _
   have : Fact p.Prime := ⟨hp'⟩
   have : 𝔭.IsMaximal := Int.ideal_span_isMaximal_of_prime p
-  let inc (u : T) : 𝔭.primesOver (𝓞 K) :=
-    ⟨u.val.1.val, u.val.1.property.1, by
+  let inc (u : T) : 𝔭.primesOver (𝓞 K) := ⟨u.val.1.val, u.val.1.property.1, by
       change u.val.1.val.LiesOver (Ideal.span {(p : ℤ)})
       rw [hp u]
       infer_instance⟩
@@ -8132,8 +8012,7 @@ theorem exists_mul_mem_rootOrder (K : Type*) [Field K] [NumberField K]
   | add x y _ _ hx hy =>
     obtain ⟨d, hd, a, ha, hda⟩ := hx
     obtain ⟨e, he, b, hb, heb⟩ := hy
-    refine ⟨d*e, mul_ne_zero hd he, e*a + d*b,
-      add_mem (mul_mem ((rootOrder K f).intCast_mem _) ha)
+    refine ⟨d*e, mul_ne_zero hd he, e*a + d*b, add_mem (mul_mem ((rootOrder K f).intCast_mem _) ha)
         (mul_mem ((rootOrder K f).intCast_mem _) hb), ?_⟩
     change ((d*e : ℤ) : K) * _ = algebraMap (𝓞 K) K _
     simp only [Int.cast_mul, map_add, map_mul, map_intCast]
@@ -8275,8 +8154,7 @@ theorem idealMangoldt_prime_of_splitting (K : Type*) [Field K] [NumberField K]
   let B := (Ideal.span {(p : ℤ)}).primesOver (𝓞 K)
   let T := {u : PrimeIdeal K × ℕ // primePowerNorm K u = p}
   have hN (u : T) : absNorm u.val.1.val = p ∧ u.val.2+1 = 1 := hp.pow_eq_iff.mp u.property
-  let inc (u : T) : B :=
-    ⟨u.val.1.val, u.val.1.property.1, by
+  let inc (u : T) : B := ⟨u.val.1.val, u.val.1.property.1, by
       have h := primePowerNorm_minFac K u.val
       rw [u.property, hp.minFac_eq] at h
       exact (congrArg (fun m : ℕ ↦ u.val.1.val.LiesOver (Ideal.span {(m : ℤ)})) h).mpr
