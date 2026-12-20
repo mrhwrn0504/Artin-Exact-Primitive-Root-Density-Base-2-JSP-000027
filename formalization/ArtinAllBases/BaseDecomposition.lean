@@ -183,13 +183,6 @@ lemma le_maxOddExponent_of_pow_eq {a b : ℤ} {k : ℕ}
   rw [hdef]
   exact Finset.le_max' _ k hmem
 
-lemma natSquarefreePart_ne_zero {n : ℕ} (hn : n ≠ 0) : natSquarefreePart n ≠ 0 := by
-  have hdef : natSquarefreePart n = ∏ p ∈ n.primeFactors, p ^ (n.factorization p % 2) := by
-    simp [natSquarefreePart, hn]
-  rw [hdef]
-  exact Finset.prod_ne_zero_iff.mpr fun p hp =>
-    pow_ne_zero _ (Nat.prime_of_mem_primeFactors hp).ne_zero
-
 lemma squarefree_natSquarefreePart {n : ℕ} (hn : n ≠ 0) : Squarefree (natSquarefreePart n) := by
   have hdef : natSquarefreePart n = ∏ p ∈ n.primeFactors, p ^ (n.factorization p % 2) := by
     simp [natSquarefreePart, hn]

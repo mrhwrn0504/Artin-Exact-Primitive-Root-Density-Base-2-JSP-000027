@@ -92,37 +92,30 @@ theorem artin_all_integers (a : ℤ) :
     have hne : a ≠ -1 := fun h => hc (Or.inr h)
     exact (artin_all_valid_bases a hnsq hne).2.1
 
+private theorem non_power_density (a a₀ b : ℤ) (ha : a = a₀ * b ^ 2)
+    (hn : ∀ (n : ℤ) (m : ℕ), m ≠ 1 → a ≠ n ^ m) (hs : Squarefree a₀) :
+    (S a).HasDensity (ArtinConstant * entanglementFactor a₀ 1) {p | p.Prime} := by
+  have hnsq : ¬ IsSquare a := by
+    rintro ⟨r, rfl⟩; exact hn r 2 (by decide) (sq r).symm
+  have hne : a ≠ -1 := by
+    rintro rfl; exact hn (-1) 3 (by decide) (by norm_num)
+  have hnp : ∀ (v : ℤ) (u : ℕ), 1 < u → a ≠ v ^ u := fun v u hu => hn v u hu.ne'
+  simpa [powCorrectionFactor_one] using conditional_density_of_decomposition
+    hnsq hne (pow_one a).symm le_rfl (Nat.odd_iff.mpr rfl) hnp ha hs (ArtinTwo.hooley_hypothesis a)
+
 /-- Case 1 (generic non-power, `a₀ ≢ 1 [ZMOD 4]`). -/
 theorem artin_generic (a a₀ b : ℤ) (ha : a = a₀ * b ^ 2)
     (hn : ∀ (n : ℤ) (m : ℕ), m ≠ 1 → a ≠ n ^ m)
     (hs : Squarefree a₀) (hd : ¬ a₀ ≡ 1 [ZMOD 4]) :
     (S a).HasDensity ArtinConstant {p | p.Prime} := by
-  have hnsq : ¬ IsSquare a := by
-    rintro ⟨r, rfl⟩
-    exact hn r 2 (by decide) (sq r).symm
-  have hne : a ≠ -1 := by
-    rintro rfl
-    exact hn (-1) 3 (by decide) (by norm_num)
-  have hnp : ∀ (v : ℤ) (u : ℕ), 1 < u → a ≠ v ^ u := fun v u hu => hn v u hu.ne'
-  have hdens := conditional_density_of_decomposition hnsq hne (pow_one a).symm
-    le_rfl (Nat.odd_iff.mpr rfl) hnp ha hs (ArtinTwo.hooley_hypothesis a)
-  simpa [powCorrectionFactor_one, entanglementFactor_of_not_modEq hd] using hdens
+  simpa [entanglementFactor_of_not_modEq hd] using non_power_density a a₀ b ha hn hs
 
 /-- Case 2 (non-power with `a₀ ≡ 1 [ZMOD 4]`, including negative bases such as `-3`, `-7`). -/
 theorem artin_non_power_modeq_one (a a₀ b : ℤ) (ha : a = a₀ * b ^ 2)
     (hn : ∀ (n : ℤ) (m : ℕ), m ≠ 1 → a ≠ n ^ m)
     (hs : Squarefree a₀) (_hd : a₀ ≡ 1 [ZMOD 4]) :
-    (S a).HasDensity (ArtinConstant * entanglementFactor a₀ 1) {p | p.Prime} := by
-  have hnsq : ¬ IsSquare a := by
-    rintro ⟨r, rfl⟩
-    exact hn r 2 (by decide) (sq r).symm
-  have hne : a ≠ -1 := by
-    rintro rfl
-    exact hn (-1) 3 (by decide) (by norm_num)
-  have hnp : ∀ (v : ℤ) (u : ℕ), 1 < u → a ≠ v ^ u := fun v u hu => hn v u hu.ne'
-  have hdens := conditional_density_of_decomposition hnsq hne (pow_one a).symm
-    le_rfl (Nat.odd_iff.mpr rfl) hnp ha hs (ArtinTwo.hooley_hypothesis a)
-  simpa [powCorrectionFactor_one] using hdens
+    (S a).HasDensity (ArtinConstant * entanglementFactor a₀ 1) {p | p.Prime} :=
+  non_power_density a a₀ b ha hn hs
 
 theorem valid_of_odd_pow_nonpow {a b : ℤ} {m : ℕ}
     (ha : a = b ^ m) (hm1 : 1 ≤ m) (hmodd : Odd m)

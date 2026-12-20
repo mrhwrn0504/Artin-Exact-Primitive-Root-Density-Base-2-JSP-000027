@@ -16,15 +16,6 @@ noncomputable section
 def N₂ (x : ℝ) : ℕ :=
   ((Nat.primesLE ⌊x⌋₊).filter (fun p => orderOf (2 : ZMod p) = p - 1)).card
 
-theorem mem_counted {x : ℝ} {p : ℕ} :
-    p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p => orderOf (2 : ZMod p) = p - 1) ↔
-      p.Prime ∧ (p : ℝ) ≤ x ∧ orderOf (2 : ZMod p) = p - 1 := by
-  rw [Finset.mem_filter, Nat.mem_primesLE]
-  by_cases hp : p.Prime
-  · rw [Nat.le_floor_iff' hp.ne_zero]
-    tauto
-  · simp [hp]
-
 theorem endpoint_gap (x : ℝ) :
     (Nat.primesBelow ⌈x⌉₊).card ≤ (Nat.primesLE ⌊x⌋₊).card ∧
     (Nat.primesLE ⌊x⌋₊).card ≤ (Nat.primesBelow ⌈x⌉₊).card + 1 := by

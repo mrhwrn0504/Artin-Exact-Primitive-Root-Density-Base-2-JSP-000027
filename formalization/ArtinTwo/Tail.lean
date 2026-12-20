@@ -1569,7 +1569,6 @@ section
 
 namespace DedekindZetaZeroFree
 
-
 end DedekindZetaZeroFree
 
 end
@@ -1581,8 +1580,6 @@ noncomputable section
 open scoped ContDiff
 
 namespace DedekindZetaZeroFree.AbelianQuotient.Theta.GaussianSchwartz
-
-
 
 end DedekindZetaZeroFree.AbelianQuotient.Theta.GaussianSchwartz
 
@@ -3036,16 +3033,6 @@ def traceCoordinateCLM (i:mixedEmbedding.index K) :
  (PiLp.proj 2 (fun _:mixedEmbedding.index K ↦ ℝ) i).comp
    (traceCoordinates K).toContinuousLinearEquiv.toContinuousLinearMap
 
-
-def traceRealCoordinateCLM (w:{v:InfinitePlace K // IsReal v}) :
-   euclidean.mixedSpace K →L[ℝ] ℝ :=
- traceCoordinateCLM K (Sum.inl w)
-
-
-
-
-
-
 end DedekindZetaZeroFree.AbelianQuotient.Theta
 
 end
@@ -3187,16 +3174,6 @@ theorem unitDecompositionEquiv_mul
  simp only [unitDecompositionEquiv_apply, fundamentalUnitForShift_add,
    Subgroup.coe_mul]
  ac_rfl
-
-@[simp]
-theorem unitDecompositionEquiv_symm_mul (u v:(𝓞 K)ˣ) :
-   (unitDecompositionEquiv K).symm (u * v) =
-     (((unitDecompositionEquiv K).symm u).1 *
-       ((unitDecompositionEquiv K).symm v).1,
-      ((unitDecompositionEquiv K).symm u).2 +
-       ((unitDecompositionEquiv K).symm v).2) := by
- apply (unitDecompositionEquiv K).injective
- simp only [Equiv.apply_symm_apply, unitDecompositionEquiv_mul]
 
 end DedekindZetaZeroFree.Theta
 
@@ -3548,26 +3525,6 @@ open DedekindZetaZeroFree.Theta
 open mixedEmbedding
 
 variable {K:Type*} [Field K] [NumberField K]
-
-open Classical in
-
-noncomputable def unitCoordinateShiftHom :
-   ({w:InfinitePlace K // w ≠ w₀} → ℤ) →+
-     mixedEmbedding.realSpace K where
- toFun := unitCoordinateShift
- map_zero' := by
-   ext w
-   by_cases hw:w = w₀ <;> simp [unitCoordinateShift, hw]
- map_add' z z' := by
-   ext w
-   by_cases hw:w = w₀ <;> simp [unitCoordinateShift, hw]
-
-open Classical in
-@[simp]
-theorem unitCoordinateShiftHom_apply
-   (z:{w:InfinitePlace K // w ≠ w₀} → ℤ) :
-   unitCoordinateShiftHom (K := K) z = unitCoordinateShift z :=
- rfl
 
 open Classical in
 
@@ -4664,10 +4621,6 @@ open NumberField
 namespace DedekindZetaZeroFree.Odlyzko
 
 variable (K:Type*) [Field K] [NumberField K]
-
-noncomputable def dedekindZetaSummand (s:ℂ) (n:ℕ):ℂ :=
- LSeries.term (fun m ↦ (idealNormCount K m:ℂ)) s n
-
 
 end DedekindZetaZeroFree.Odlyzko
 
@@ -7077,7 +7030,6 @@ def principalTraceDualClassEquiv (F:Type) [Field F] [NumberField F] :
    (C:ClassGroup (𝓞 F)) :
    principalTraceDualClassEquiv F C = (principalTraceDualClass F)⁻¹ * C⁻¹ := rfl
 
-
 theorem mk_traceDual_inverseClassIdealRepresentative (F:Type) [Field F] [NumberField F]
    (C:ClassGroup (𝓞 F)) :
    ClassGroup.mk F
@@ -7133,9 +7085,6 @@ theorem mixedThetaPair_selfdual (F:Type) [Field F] [NumberField F] :
      (fun C ↦ DedekindZetaZeroFree.AbelianQuotient.Theta.mixedAngularAverage F
        (FractionalIdeal.mk0 F
          (DedekindZetaZeroFree.AbelianQuotient.Theta.inverseClassIdealRepresentative F C)) t)
-
-
-
 
 end DedekindZetaZeroFree.Hecke
 
@@ -7289,7 +7238,6 @@ noncomputable def dedekindEntireCompletion:EntireCompletion K := by
    rw [he]
    field_simp [h₀, h₁]
    ring
-
 
 end OMA.DedekindReflection
 
@@ -9270,15 +9218,6 @@ theorem regularZeta_left {s:ℂ} (hs:s.re = -(1/2:ℝ)) :
  rw [hf, norm_div, norm_mul, norm_mul, arch_norm_left K hs]
  field_simp [norm_ne_zero_iff.mpr hA]
 
-theorem kummer_regularZeta_nonvanishing {a:ℤ} (h:ArtinPrimitiveRootsConjecture.HooleyHypothesis a)
-   {q:ℕ} (hq:Squarefree q) {s:ℂ} (hs:1/2 < s.re) :
-   let K := (Polynomial.X ^ q - Polynomial.C (a:ℚ)).SplittingField
-   letI := NumberField.of_module_finite ℚ K
-   regularZeta K s ≠ 0 := by
- let K := (Polynomial.X ^ q - Polynomial.C (a:ℚ)).SplittingField
- let := NumberField.of_module_finite ℚ K
- exact regularZeta_ne_zero K (h q hq) hs
-
 end OMA.HooleyTail
 
 namespace OMA.HooleyTail
@@ -9366,49 +9305,6 @@ theorem logDeriv_continuation {s:ℂ} (hs:s ≠ 1) (hn:regularZeta K s ≠ 0) :
  rw [hl]
  ring
 
-theorem criticalStrip_logDeriv {δ M:ℝ} (hδ:0 < δ) (hδ':δ ≤ 1/4)
-   (hRH:ERH.ExtendedRiemannHypothesis K) (t:ℝ)
-   (hM:∀ w ∈ ball (2+(t:ℂ)*I) (3/2-δ/2),
-     Real.log ‖regularZeta K w / regularZeta K (2+(t:ℂ)*I)‖ ≤ M) :
-   let s:ℂ := ((1/2+δ:ℝ):ℂ)+(t:ℂ)*I
-   ‖-logDeriv (continuedZeta K) s‖ ≤ 4 + 48*M/δ^2 := by
- let s:ℂ := ((1/2+δ:ℝ):ℂ)+(t:ℂ)*I
- let c:ℂ := 2+(t:ℂ)*I
- have hs:s.re = 1/2+δ := by simp [s]
- have hc:c.re = 2 := by simp [c]
- have hr:0 < 3/2-δ/2 := by linarith
- have hz:dist s c = 3/2-δ := by
-   rw [dist_eq_norm]
-   simp only [s, c, add_sub_add_right_eq_sub]
-   rw [show ((1/2+δ:ℝ):ℂ)-2 = (((1/2+δ)-2:ℝ):ℂ) by push_cast; ring,
-     Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith)]
-   ring
- have hn (w:ℂ) (hw:w ∈ ball c (3/2-δ/2)):regularZeta K w ≠ 0 := by
-   apply regularZeta_ne_zero K hRH
-   have hh := Complex.abs_re_le_norm (w-c)
-   rw [sub_re, hc, ← dist_eq_norm] at hh
-   linarith [mem_ball.mp hw, (abs_le.mp hh).1]
- have hM':0 ≤ M := by
-   have hm := hM c (mem_ball_self hr)
-   change Real.log ‖regularZeta K c / regularZeta K c‖ ≤ M at hm
-   simpa only [div_self (hn c (mem_ball_self hr)), norm_one, Real.log_one] using hm
- have hd := logDerivative_disk_bound (show 0 < δ/4 by linarith) hr
-   (z := s) (c := c) (by linarith) (regularZeta_entire K).differentiableOn hn hM
- have hb:1/4 ≤ ‖s-1‖ := by
-   have h := Complex.abs_re_le_norm (s-1)
-   rw [sub_re, hs, one_re] at h
-   linarith [(abs_le.mp h).1]
- have hs1:s ≠ 1 := fun he => by norm_num [he] at hb
- change ‖-logDeriv (continuedZeta K) s‖ ≤ _
- rw [logDeriv_continuation K hs1 (regularZeta_ne_zero K hRH (by rw [hs]; linarith))]
- apply (norm_sub_le ..).trans
- apply add_le_add
- · rw [norm_div, norm_one, div_le_iff₀ (by linarith:0 < ‖s-1‖)]
-   linarith
- · apply hd.trans
-   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-   nlinarith [mul_nonneg (mul_nonneg hδ.le (sq_nonneg δ)) hM']
-
 end OMA.HooleyTail
 
 end
@@ -9416,54 +9312,6 @@ end
 namespace OMA.HooleyTail
 open Filter Set Real
 open scoped Topology
-
-theorem largeRange_partialDensity (a:ℤ) (ha:1 < a.natAbs) (ε:ℝ) (hε:0 < ε) :
-   ∀ᶠ x:ℕ in atTop,
-     {p:ℕ | p.Prime ∧ ∃ q:Nat.Primes,
-       √(x:ℝ)*(log x)^2 < q.val ∧ q.val ∣ p-1 ∧ (a:ZMod p)^((p-1)/q.val) = 1}.partialDensity
-       {p | p.Prime} x < ε := by
- apply eventually_atTop.mpr
- obtain ⟨N,hN⟩ := eventually_atTop.mp (largeRange_relative a ha ε hε)
- refine ⟨N+2, ?_⟩
- intro x hx
- obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show x ≠ 0 by omega)
- have hn:1 ≤ n := by omega
- have hn':1 ≤ (n:ℝ) := by exact_mod_cast hn
- have hden:({p:ℕ | p.Prime} ∩ Iio (n+1)) = (n.primesLE:Set ℕ) := by
-   ext p
-   simp [Nat.mem_primesLE, and_comm]
- have hmono:√(n:ℝ)*(log n)^2 ≤ √((n+1:ℕ):ℝ)*(log (n+1:ℕ))^2 := by
-   have he:(n:ℝ) ≤ ((n+1:ℕ):ℝ) := by simp
-   exact mul_le_mul (Real.sqrt_le_sqrt he)
-     (pow_le_pow_left₀ (Real.log_nonneg hn') (Real.log_le_log (by positivity) he) 2)
-     (sq_nonneg _) (Real.sqrt_nonneg _)
- apply lt_of_le_of_lt _ (hN n (by omega))
- rw [Set.partialDensity, hden, Set.ncard_coe_finset, Nat.primesLE_card_eq_primeCounting]
- apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
- rw [← Set.ncard_coe_finset]
- exact_mod_cast Set.ncard_le_ncard (t := (largeRange a n:Set ℕ)) (by
-   rintro p ⟨⟨⟨hp,q,hq,hd,he⟩,_⟩,hlt⟩
-   classical
-   exact Finset.mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨by exact Nat.le_of_lt_succ hlt,hp⟩,
-     q,hmono.trans_lt hq,hd,by simpa using he⟩) (Finset.finite_toSet _)
-
-theorem largeRange_tail (a:ℤ) (hn:∀ (n:ℤ) (m:ℕ), m ≠ 1 → a ≠ n^m)
-   (ε:ℝ) (hε:0 < ε):∀ᶠ x:ℕ in atTop, ∀ P:Finset Nat.Primes,
-     {p:ℕ | p.Prime ∧ (a:ZMod p) ≠ 0 ∧ ∃ q:Nat.Primes, q ∉ P ∧
-       √(x:ℝ)*(log x)^2 < q.val ∧ q.val ∣ p-1 ∧ (a:ZMod p)^((p-1)/q.val) = 1}.partialDensity
-       {p | p.Prime} x < ε := by
- have ha:1 < a.natAbs := by
-   have h0 := hn 0 2 (by decide)
-   have h1 := hn 1 2 (by decide)
-   have hm := hn (-1) 3 (by decide)
-   norm_num at h0 h1 hm
-   omega
- filter_upwards [largeRange_partialDensity a ha ε hε] with x hx
- intro P
- apply lt_of_le_of_lt _ hx
- apply OMA.R_ArtinPrimitiveRootsConjecture_conditional_artin_primitive_roots_parts_ii_R1.pd_mono
- rintro p ⟨hp, _, q, _, hq, hd, he⟩
- exact ⟨hp, q, hq, hd, he⟩
 
 end OMA.HooleyTail
 noncomputable section
@@ -9745,12 +9593,6 @@ theorem regularZeta_disk_ratio (hRH:ERH.ExtendedRiemannHypothesis K) {δ:ℝ}
  simp only [Nat.cast_add, Nat.cast_one] at hlog
  dsimp [diskMajorant]
  linarith
-
-theorem critical_line_bound (hRH:ERH.ExtendedRiemannHypothesis K) {δ:ℝ}
-   (hδ:0 < δ) (hδ':δ ≤ 1/4) (t:ℝ) :
-   ‖-logDeriv (continuedZeta K) (((1/2+δ:ℝ):ℂ)+(t:ℂ)*I)‖ ≤
-     4 + 48 * diskMajorant K t / δ^2 :=
- criticalStrip_logDeriv K hδ hδ' hRH t (regularZeta_disk_ratio K hRH hδ t)
 
 end OMA.HooleyTail
 end

@@ -30,7 +30,7 @@ The 1,102-module combined dependency closure passed source-stamped kernel replay
 
 See [the provenance notes](docs/PROVENANCE.md) for upstream source pins, attribution, and the scope of external ERH checks.
 
-An all-valid-integer-base extension is included in `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`. Its build, axiom, and replay status is tracked in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). `formalization/ArtinTwo/GeneralBase.lean` remains an earlier generic-constant experiment outside the replay closure.
+An all-valid-integer-base extension is included in `formalization/ArtinAllBases.lean` and `formalization/ArtinAllBases/`. Its build, axiom, and replay status is tracked in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md).
 
 ## Reproduction notes
 
